@@ -100,7 +100,7 @@ export default function AtlasIndex({ objects }: AtlasIndexProps) {
                                 {/* Faixa de câmara escura no topo do card */}
                             <div
                                 data-surface="darkroom"
-                                className="relative flex h-24 items-center justify-between overflow-hidden border-b-2 border-ink px-5"
+                                className="relative flex h-24 items-center justify-between overflow-hidden border-b-2 border-ink bg-chamber px-5"
                             >
                                 {obj.hero_image_path && (
                                     <>

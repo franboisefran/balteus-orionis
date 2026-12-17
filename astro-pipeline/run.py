@@ -271,5 +271,141 @@ def main() -> None:
     print(f"✓ Manifesto salvo em {manifest_path} ({len(layers)} camadas)")
 
 
+DEFAULT_FOV_BY_TYPE: dict[str, float] = {
+    "nebula": 0.6,
+    "remnant": 0.25,
+    "star": 0.35,
+    "black_hole": 0.25,
+}
+
+
+def process_target(
+    *,
+    slug: str,
+    query: str,
+    fov: float,
+    bands: list[str],
+    ra: float | None,
+    dec: float | None,
+    width: int,
+    height: int,
+    output_root: Path,
+    skip_simbad: bool = False,
+) -> None:
+    started_at = datetime.now(timezone.utc)
+    print(f"\n=== Balteus astro-pipeline · {slug} ({query}) ===")
+
+    if ra is not None and dec is not None and skip_simbad:
+        target: dict[str, Any] = {
+            "query": query,
+            "ra_deg": round(float(ra), 6),
+            "dec_deg": round(float(dec), 6),
+            "simbad_main_id": None,
+            "simbad_otype": None,
+        }
+    else:
+        target = resolve_target(query, ra, dec)
+
+    print(f"  Coordenadas ICRS: RA {target['ra_deg']}° · DEC {target['dec_deg']}°")
+
+    layers: list[dict[str, Any]] = []
+    for band_key in bands:
+        spec = SURVEYS.get(band_key)
+        if spec is None:
+            print(f"  ! Banda desconhecida ignorada: {band_key}")
+            continue
+
+        result = fetch_survey_layer(
+            spec=spec,
+            slug=slug,
+            ra_deg=target["ra_deg"],
+            dec_deg=target["dec_deg"],
+            fov_deg=fov,
+            width=width,
+            height=height,
+            output_root=output_root,
+        )
+        if result is not None:
+            layers.append(result)
+
+    finished_at = datetime.now(timezone.utc)
+
+    manifest = {
+        "pipeline_name": "hips_multispectral_v1",
+        "slug": slug,
+        "target_query": query,
+        "fov_deg": fov,
+        "started_at": started_at.isoformat(),
+        "finished_at": finished_at.isoformat(),
+        "target": target,
+        "layers": layers,
+    }
+
+    manifest_path = output_root / slug / "manifest.json"
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"✓ Manifesto salvo em {manifest_path} ({len(layers)} camadas)")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Balteus Orionis · astro-pipeline multi-espectro")
+    parser.add_argument("--slug", help="Slug do objeto no Postgres (ex.: m42-orion-nebula)")
+    parser.add_argument("--query", help="Identificador astronômico (ex.: M42, M1, 'Barnard 33')")
+    parser.add_argument("--batch", type=Path, help="Arquivo JSON com lista de alvos para processar em lote")
+    parser.add_argument("--force", action="store_true", help="Reprocessa mesmo se já existir manifest.json")
+    parser.add_argument("--skip-simbad", action="store_true", help="Pula consulta extra no SIMBAD quando RA/DEC já existem")
+    parser.add_argument("--fov", type=float, default=0.5, help="Campo de visão em graus (ex.: 0.75)")
+    parser.add_argument("--bands", nargs="+", default=["optical", "infrared_near", "infrared_mid", "radio"])
+    parser.add_argument("--ra", type=float, default=None, help="Override opcional de RA em graus")
+    parser.add_argument("--dec", type=float, default=None, help="Override opcional de DEC em graus")
+    parser.add_argument("--width", type=int, default=1200)
+    parser.add_argument("--height", type=int, default=900)
+    parser.add_argument("--output", type=Path, default=Path("/output"))
+    args = parser.parse_args()
+
+    if args.batch:
+        items = json.loads(args.batch.read_text(encoding="utf-8"))
+        for item in items:
+            slug = item["slug"]
+            manifest_path = args.output / slug / "manifest.json"
+            if manifest_path.exists() and not args.force:
+                print(f"↷ Pulando {slug} (manifest.json já existe; use --force para refazer)")
+                continue
+
+            fov = float(item.get("fov") or DEFAULT_FOV_BY_TYPE.get(item.get("object_type", ""), args.fov))
+            try:
+                process_target(
+                    slug=slug,
+                    query=item["query"],
+                    fov=fov,
+                    bands=args.bands,
+                    ra=item.get("ra"),
+                    dec=item.get("dec"),
+                    width=args.width,
+                    height=args.height,
+                    output_root=args.output,
+                    skip_simbad=args.skip_simbad,
+                )
+            except Exception as exc:  # noqa: BLE001
+                print(f"✗ Erro ao processar {slug}: {exc}")
+        return
+
+    if not args.slug or not args.query:
+        parser.error("Informe --batch <arquivo.json> ou --slug e --query")
+
+    process_target(
+        slug=args.slug,
+        query=args.query,
+        fov=args.fov,
+        bands=args.bands,
+        ra=args.ra,
+        dec=args.dec,
+        width=args.width,
+        height=args.height,
+        output_root=args.output,
+        skip_simbad=args.skip_simbad,
+    )
+
+
 if __name__ == "__main__":
     main()
