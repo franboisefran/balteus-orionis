@@ -6,8 +6,8 @@
     <title inertia>{{ config('app.name', 'Balteus Orionis') }}</title>
 
     {{-- Favicons adaptativos ao tema do navegador --}}
-    <link rel="icon" type="image/svg+xml" href="/brand/balteus-monogram-light-raspberry.svg" media="(prefers-color-scheme: light)">
-    <link rel="icon" type="image/svg+xml" href="/brand/balteus-monogram-dark-raspberry.svg" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml" href="/brand/balteus-icon-transparent-light-raspberry.svg" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/svg+xml" href="/brand/balteus-icon-transparent-dark-raspberry.svg" media="(prefers-color-scheme: dark)">
 
     {{-- Tipografia: Fraunces, Space Grotesk, Plus Jakarta Sans e IBM Plex Mono --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
