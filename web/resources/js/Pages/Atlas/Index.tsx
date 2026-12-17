@@ -2,7 +2,9 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import AppLayout from '../../Layouts/AppLayout';
 import {
+    formatConstellation,
     OBJECT_TYPE_LABELS,
+    OBJECT_TYPE_PLURAL_LABELS,
     pickLocale,
     type Locale,
     type SharedPageProps,
@@ -62,7 +64,7 @@ export default function AtlasIndex({ objects }: AtlasIndexProps) {
                         onClick={() => setSelectedType('all')}
                         className={`cursor-pointer border-2 border-ink px-3.5 py-1.5 font-mono text-xs transition-all ${
                             selectedType === 'all'
-                                ? 'bg-ink text-cream shadow-brutal-sm'
+                                ? 'bg-raspberry text-paper shadow-brutal-sm'
                                 : 'bg-paper text-ink hover:-translate-y-0.5 hover:shadow-brutal-sm'
                         }`}
                     >
@@ -80,58 +82,86 @@ export default function AtlasIndex({ objects }: AtlasIndexProps) {
                                     : 'bg-paper text-ink hover:-translate-y-0.5 hover:shadow-brutal-sm'
                             }`}
                         >
-                            {pickLocale(OBJECT_TYPE_LABELS[type], locale)} ({count})
+                            {pickLocale(OBJECT_TYPE_PLURAL_LABELS[type], locale)} ({count})
                         </button>
                     ))}
                 </section>
 
                 <section className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {filteredObjects.map((obj) => (
-                        <Link
-                            key={obj.id}
-                            href={`/atlas/${obj.slug}`}
-                            className="group flex flex-col justify-between border-2 border-ink bg-paper p-6 shadow-brutal-sm transition-all hover:-translate-y-1 hover:shadow-brutal"
-                        >
-                            <div>
-                                <div className="flex items-center justify-between gap-2 font-mono text-xs">
-                                    <span className="border border-raspberry px-2 py-0.5 font-medium text-raspberry">
-                                        {obj.catalog_id}
-                                    </span>
-                                    <span className="text-muted">
-                                        {pickLocale(OBJECT_TYPE_LABELS[obj.object_type], locale)}
-                                    </span>
+                    {filteredObjects.map((obj) => {
+                        const layersCount = obj.spectral_layers_count ?? 0;
+
+                        return (
+                            <Link
+                                key={obj.id}
+                                href={`/atlas/${obj.slug}`}
+                                className="group flex flex-col border-2 border-ink bg-paper shadow-brutal-sm transition-all hover:-translate-y-1 hover:shadow-brutal"
+                            >
+                                {/* Faixa de câmara escura no topo do card */}
+                                <div
+                                    data-surface="darkroom"
+                                    className="relative flex h-24 items-center justify-between overflow-hidden border-b-2 border-ink px-5"
+                                >
+                                    <div className="flex items-center gap-3.5">
+                                        <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-raspberry/50">
+                                            <div className="h-5 w-5 rounded-full border border-dashed border-starlight/30" />
+                                            <div className="absolute h-1.5 w-1.5 rounded-full bg-raspberry" />
+                                        </div>
+                                        <div className="font-mono text-[11px] leading-tight text-starlight/75">
+                                            <span className="block font-medium text-starlight">
+                                                {obj.catalog_id}
+                                            </span>
+                                            <span className="mt-0.5 block text-starlight/55">
+                                                {obj.ra_deg !== null && obj.dec_deg !== null
+                                                    ? `${obj.ra_deg.toFixed(1)}° · ${obj.dec_deg.toFixed(1)}°`
+                                                    : obj.spectral_class ?? '—'}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    {layersCount > 0 ? (
+                                        <span className="border border-emerald/60 bg-chamber px-2 py-0.5 font-mono text-[10px] text-emerald">
+                                            {layersCount}{' '}
+                                            {locale === 'pt'
+                                                ? layersCount === 1
+                                                    ? 'camada'
+                                                    : 'camadas'
+                                                : layersCount === 1
+                                                  ? 'layer'
+                                                  : 'layers'}
+                                        </span>
+                                    ) : (
+                                        <span className="font-mono text-[10px] text-starlight/40">
+                                            {obj.spectral_class ?? '—'}
+                                        </span>
+                                    )}
                                 </div>
 
-                                <h2 className="mt-4 font-editorial text-2xl font-bold tracking-tight text-ink group-hover:text-raspberry">
-                                    {pickLocale(obj.name, locale)}
-                                </h2>
+                                <div className="flex flex-1 flex-col justify-between p-6">
+                                    <div>
+                                        <p className="font-mono text-xs text-muted">
+                                            {pickLocale(OBJECT_TYPE_LABELS[obj.object_type], locale)}
+                                        </p>
 
-                                {obj.tagline && (
-                                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                                        {pickLocale(obj.tagline, locale)}
-                                    </p>
-                                )}
-                            </div>
+                                        <h2 className="mt-2 font-editorial text-2xl font-bold tracking-tight text-ink group-hover:text-raspberry">
+                                            {pickLocale(obj.name, locale)}
+                                        </h2>
 
-                            <div className="mt-6 flex items-center justify-between border-t border-ink/15 pt-4 font-mono text-xs text-ink/75">
-                                <span>{obj.constellation ?? '—'}</span>
-                                <span>{pickLocale(obj.distance_label, locale, '—')}</span>
-                            </div>
+                                        {obj.tagline && (
+                                            <p className="mt-2 text-sm leading-relaxed text-muted">
+                                                {pickLocale(obj.tagline, locale)}
+                                            </p>
+                                        )}
+                                    </div>
 
-                            {(obj.spectral_layers_count ?? 0) > 0 && (
-                                <p className="mt-2 font-mono text-[11px] text-emerald">
-                                    {obj.spectral_layers_count}{' '}
-                                    {locale === 'pt'
-                                        ? obj.spectral_layers_count === 1
-                                            ? 'camada espectral'
-                                            : 'camadas espectrais'
-                                        : obj.spectral_layers_count === 1
-                                          ? 'spectral layer'
-                                          : 'spectral layers'}
-                                </p>
-                            )}
-                        </Link>
-                    ))}
+                                    <div className="mt-6 flex items-center justify-between border-t border-ink/15 pt-4 font-mono text-xs text-ink/75">
+                                        <span>{formatConstellation(obj.constellation, locale)}</span>
+                                        <span>{pickLocale(obj.distance_label, locale, '—')}</span>
+                                    </div>
+                                </div>
+                            </Link>
+                        );
+                    })}
                 </section>
             </main>
         </AppLayout>

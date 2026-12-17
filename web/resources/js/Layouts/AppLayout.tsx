@@ -23,7 +23,7 @@ const NAV_ITEMS: NavItem[] = [
         href: '/genesis',
         matchPrefix: '/genesis',
         star: 'ε',
-        starColor: 'text-amber',
+        starColor: 'text-amber-ink'
     },
     {
         label: { pt: 'Expedições', en: 'Expeditions' },
@@ -45,7 +45,7 @@ export default function AppLayout({ children }: PropsWithChildren) {
 
     return (
         <div className="flex min-h-screen flex-col bg-cream text-ink">
-            <header className="sticky top-0 z-30 border-b-2 border-ink bg-cream/95 backdrop-blur-xs">
+            <header className="sticky top-0 z-30 border-b-2 border-ink bg-cream">
                 <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3.5">
                     <Link href="/" className="group flex items-center gap-3">
                         <img

@@ -3,6 +3,7 @@ import AppLayout from '../../Layouts/AppLayout';
 import {
     formatLifespan,
     formatNumber,
+    lowercaseFirst,
     pickLocale,
     STELLAR_REMNANT_LABELS,
     type Locale,
@@ -24,7 +25,7 @@ export default function GenesisIndex({ models }: GenesisIndexProps) {
 
             <main className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
                 <header className="max-w-3xl">
-                    <div className="inline-flex items-center gap-2 border-2 border-ink bg-paper px-3 py-1 font-mono text-xs tracking-[0.12em] text-amber shadow-brutal-sm">
+                    <div className="inline-flex items-center gap-2 border-2 border-ink bg-paper px-3 py-1 font-mono text-xs tracking-[0.12em] text-amber-ink shadow-brutal-sm">
                         <span>ε ORI · Alnilam</span>
                     </div>
 
@@ -47,59 +48,65 @@ export default function GenesisIndex({ models }: GenesisIndexProps) {
                             <Link
                                 key={model.id}
                                 href={`/genesis/${model.slug}`}
-                                className="group flex flex-col justify-between border-2 border-ink bg-paper p-6 shadow-brutal-sm transition-all hover:-translate-y-1 hover:shadow-brutal"
+                                className="group flex flex-col border-2 border-ink bg-paper shadow-brutal-sm transition-all hover:-translate-y-1 hover:shadow-brutal"
                             >
-                                <div>
-                                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                                        <span className="border border-amber px-2 py-0.5 font-medium text-amber">
-                                            {formatNumber(model.initial_mass_solar, locale)} M☉
-                                        </span>
-                                        <span className="text-muted">
-                                            {locale === 'pt' ? 'Destino' : 'Remnant'}:{' '}
-                                            {pickLocale(STELLAR_REMNANT_LABELS[model.final_remnant], locale)}
-                                        </span>
+                                {/* Mini trilha evolutiva na câmara escura */}
+                                <div
+                                    data-surface="darkroom"
+                                    className="flex h-20 items-center justify-between border-b-2 border-ink px-6"
+                                >
+                                    <div className="flex items-center gap-2.5">
+                                        {stages.map((stage, idx) => (
+                                            <div key={stage.id} className="flex items-center gap-2.5">
+                                                <span
+                                                    title={pickLocale(stage.title, locale)}
+                                                    className="inline-block h-4 w-4 rounded-full"
+                                                    style={{
+                                                        backgroundColor: stage.color_hex,
+                                                        boxShadow: `0 0 12px ${stage.color_hex}70`,
+                                                    }}
+                                                />
+                                                {idx < stages.length - 1 && (
+                                                    <span className="h-px w-6 bg-starlight/25" />
+                                                )}
+                                            </div>
+                                        ))}
                                     </div>
 
-                                    <h2 className="mt-4 font-editorial text-2xl font-bold tracking-tight text-ink group-hover:text-amber sm:text-3xl">
-                                        {pickLocale(model.name, locale)}
-                                    </h2>
-
-                                    {model.summary && (
-                                        <p className="mt-2 text-sm leading-relaxed text-muted">
-                                            {pickLocale(model.summary, locale)}
-                                        </p>
-                                    )}
-
-                                    {stages.length > 0 && (
-                                        <div className="mt-6 flex items-center gap-2">
-                                            {stages.map((stage, idx) => (
-                                                <div key={stage.id} className="flex items-center gap-2">
-                                                    <span
-                                                        title={pickLocale(stage.title, locale)}
-                                                        className="inline-block h-4 w-4 rounded-full border border-ink/40"
-                                                        style={{ backgroundColor: stage.color_hex }}
-                                                    />
-                                                    {idx < stages.length - 1 && (
-                                                        <span className="h-px w-5 bg-ink/25" />
-                                                    )}
-                                                </div>
-                                            ))}
-                                            <span className="ml-2 font-mono text-[11px] text-muted">
-                                                {stages.length}{' '}
-                                                {locale === 'pt' ? 'estágios' : 'stages'}
-                                            </span>
-                                        </div>
-                                    )}
+                                    <span className="border border-amber/70 bg-chamber px-2.5 py-0.5 font-mono text-xs text-amber">
+                                        {formatNumber(model.initial_mass_solar, locale)} M☉
+                                    </span>
                                 </div>
 
-                                <div className="mt-6 flex items-center justify-between border-t border-ink/15 pt-4 font-mono text-xs text-ink/75">
-                                    <span>
-                                        {locale === 'pt' ? 'Vida útil' : 'Lifespan'}:{' '}
-                                        {formatLifespan(model.lifespan_myr, locale)}
-                                    </span>
-                                    <span className="text-amber group-hover:translate-x-0.5 transition-transform">
-                                        {locale === 'pt' ? 'Abrir trilha →' : 'Open track →'}
-                                    </span>
+                                <div className="flex flex-1 flex-col justify-between p-6">
+                                    <div>
+                                        <p className="font-mono text-xs text-muted">
+                                            {locale === 'pt' ? 'Destino' : 'Remnant'}:{' '}
+                                            {lowercaseFirst(
+                                                pickLocale(STELLAR_REMNANT_LABELS[model.final_remnant], locale),
+                                            )}
+                                        </p>
+
+                                        <h2 className="mt-2 font-editorial text-2xl font-bold tracking-tight text-ink group-hover:text-amber-ink sm:text-3xl">
+                                            {pickLocale(model.name, locale)}
+                                        </h2>
+
+                                        {model.summary && (
+                                            <p className="mt-2 text-sm leading-relaxed text-muted">
+                                                {pickLocale(model.summary, locale)}
+                                            </p>
+                                        )}
+                                    </div>
+
+                                    <div className="mt-6 flex items-center justify-between border-t border-ink/15 pt-4 font-mono text-xs text-ink/75">
+                                        <span>
+                                            {locale === 'pt' ? 'Vida útil' : 'Lifespan'}:{' '}
+                                            {formatLifespan(model.lifespan_myr, locale)}
+                                        </span>
+                                        <span className="font-medium text-amber-ink transition-transform group-hover:translate-x-0.5">
+                                            {locale === 'pt' ? 'Abrir trilha →' : 'Open track →'}
+                                        </span>
+                                    </div>
                                 </div>
                             </Link>
                         );

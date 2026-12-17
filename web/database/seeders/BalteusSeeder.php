@@ -184,6 +184,72 @@ class BalteusSeeder extends Seeder
                 'physical_metrics' => ['mass_solar' => 4300000, 'schwarzschild_radius_km' => 12700000],
                 'is_featured' => true,
             ],
+            [
+                'slug' => 'ic434-horsehead-nebula',
+                'catalog_id' => 'IC 434',
+                'name' => ['pt' => 'Nebulosa Cabeça de Cavalo', 'en' => 'Horsehead Nebula'],
+                'tagline' => [
+                    'pt' => 'Uma torre densa de poeira recortada contra o brilho rosado do hidrogênio em Órion',
+                    'en' => 'A dense tower of dark dust silhouetted against glowing hydrogen in Orion',
+                ],
+                'object_type' => CelestialObjectType::Nebula,
+                'constellation' => 'Orion',
+                'ra_deg' => 85.2458,
+                'dec_deg' => -2.4583,
+                'distance_ly' => 1375.0,
+                'distance_label' => ['pt' => '~1.375 anos-luz', 'en' => '~1,375 light-years'],
+                'apparent_magnitude' => null,
+                'spectral_class' => 'H II · B33',
+                'physical_metrics' => ['diameter_ly' => 3.5, 'mass_solar' => 27],
+                'layers_content' => [
+                    'intro' => [
+                        'pt' => 'Logo abaixo de Alnitak, uma coluna escura de gás frio e poeira se ergue em silhueta contra a cortina brilhante da nebulosa IC 434',
+                        'en' => 'Just south of Alnitak, a dark column of cold gas and dust rises in silhouette against the glowing curtain of nebula IC 434',
+                    ],
+                    'conceptual' => [
+                        'pt' => 'A forma de cavalo é na verdade a nebulosa escura Barnard 33 bloqueando a luz que vem de trás. A radiação ultravioleta de estrelas vizinhas vai erodindo esse pilar aos poucos, até dissipá-lo em alguns milhões de anos',
+                        'en' => 'The horsehead silhouette is actually the dark nebula Barnard 33 blocking light from behind. Ultraviolet radiation from neighboring stars is slowly eroding the pillar, which should dissipate within a few million years',
+                    ],
+                    'technical' => [
+                        'pt' => 'Nuvem molecular densa (Barnard 33) na borda da nuvem Orion B, fotoevaporada sobretudo pelo sistema múltiplo σ Orionis e marcada por uma região de fotodissociação (PDR) nítida no infravermelho',
+                        'en' => 'Dense molecular cloud (Barnard 33) along the edge of the Orion B complex, photoevaporated primarily by the σ Orionis multiple system and edged by a sharp infrared photodissociation region (PDR)',
+                    ],
+                ],
+                'is_featured' => false,
+            ],
+            [
+                'slug' => 'm1-crab-nebula',
+                'catalog_id' => 'M1',
+                'name' => ['pt' => 'Nebulosa do Caranguejo', 'en' => 'Crab Nebula'],
+                'tagline' => [
+                    'pt' => 'Os destroços em expansão de uma supernova registrada no céu em 1054',
+                    'en' => 'The expanding wreckage of a supernova recorded in the sky in 1054',
+                ],
+                'object_type' => CelestialObjectType::SupernovaRemnant,
+                'constellation' => 'Taurus',
+                'ra_deg' => 83.6331,
+                'dec_deg' => 22.0145,
+                'distance_ly' => 6500.0,
+                'distance_label' => ['pt' => '~6.500 anos-luz', 'en' => '~6,500 light-years'],
+                'apparent_magnitude' => 8.4,
+                'spectral_class' => 'SNR · PSR',
+                'physical_metrics' => ['diameter_ly' => 11, 'mass_solar' => 4.6, 'expansion_km_s' => 1500],
+                'layers_content' => [
+                    'intro' => [
+                        'pt' => 'Em julho de 1054, astrônomos chineses registraram uma "estrela convidada" tão brilhante que podia ser vista de dia. Hoje observamos a teia de gás lançada por aquela explosão',
+                        'en' => 'In July 1054, Chinese astronomers recorded a "guest star" bright enough to be seen in daylight. Today we observe the expanding web of gas cast off by that detonation',
+                    ],
+                    'conceptual' => [
+                        'pt' => 'No centro da nuvem gira o pulsar do Caranguejo, uma estrela de nêutrons que completa 30 rotações por segundo e injeta vento relativístico suficiente para iluminar a nebulosa do rádio aos raios gama',
+                        'en' => 'At the heart of the cloud spins the Crab pulsar, a neutron star rotating 30 times per second and driving a relativistic wind that powers the nebula from radio waves to gamma rays',
+                    ],
+                    'technical' => [
+                        'pt' => 'Remanescente da supernova SN 1054 alimentado por uma nebulosa de vento de pulsar (PSR B0531+21), combinando emissão síncrotron no interior e filamentos térmicos ricos em hélio, oxigênio e enxofre',
+                        'en' => 'Supernova remnant of SN 1054 powered by a pulsar wind nebula (PSR B0531+21), combining interior synchrotron emission with thermal filaments rich in helium, oxygen, and sulfur',
+                    ],
+                ],
+                'is_featured' => false,
+            ],
         ];
 
         $objects = [];
@@ -209,8 +275,8 @@ class BalteusSeeder extends Seeder
                 'wavelength_label' => '435–850 nm',
                 'title' => ['pt' => 'Luz visível (Hubble)', 'en' => 'Visible light (Hubble)'],
                 'description' => [
-                    'pt' => 'Filamentos de gás ionizado e paredes densas de poeira esculpidas por ventos estelares.',
-                    'en' => 'Ionized gas filaments and dense dust walls carved by fierce stellar winds.',
+                    'pt' => 'Filamentos de gás ionizado e paredes densas de poeira esculpidas por ventos estelares',
+                    'en' => 'Ionized gas filaments and dense dust walls carved by fierce stellar winds',
                 ],
                 'image_path' => '/atlas/m42/optical-placeholder.webp',
                 'credit' => 'NASA, ESA, M. Robberto (STScI/ESA)',
@@ -226,8 +292,8 @@ class BalteusSeeder extends Seeder
                 'wavelength_label' => '0.9–4.7 μm',
                 'title' => ['pt' => 'Infravermelho próximo (JWST)', 'en' => 'Near-infrared (JWST)'],
                 'description' => [
-                    'pt' => 'Atravessa a poeira fria revelando protoestrelas, objetos de massa planetária e a barra de Órion em detalhe extremo.',
-                    'en' => 'Pierces cold dust to expose protostars, planetary-mass objects, and the Orion Bar in crisp detail.',
+                    'pt' => 'Atravessa a poeira fria revelando protoestrelas, objetos de massa planetária e a barra de Órion em detalhe extremo',
+                    'en' => 'Pierces cold dust to expose protostars, planetary-mass objects, and the Orion Bar in crisp detail',
                 ],
                 'image_path' => '/atlas/m42/infrared-placeholder.webp',
                 'credit' => 'NASA, ESA, CSA, PDRs4All ERS Team',
@@ -240,7 +306,7 @@ class BalteusSeeder extends Seeder
         $solarModel = StellarModel::updateOrCreate(
             ['slug' => 'solar-mass-1m'],
             [
-                'name' => ['pt' => 'Estrela tipo solar (1 M☉)', 'en' => 'Sun-like star (1 M☉)'],
+                'name' => ['pt' => 'Estrela tipo solar', 'en' => 'Sun-like star'],
                 'summary' => [
                     'pt' => 'Dez bilhões de anos de queima calma até inflar em gigante vermelha e deixar uma anã branca',
                     'en' => 'Ten billion years of steady fusion before swelling into a red giant and leaving a white dwarf',
@@ -328,7 +394,7 @@ class BalteusSeeder extends Seeder
         $massiveModel = StellarModel::updateOrCreate(
             ['slug' => 'red-supergiant-18m'],
             [
-                'name' => ['pt' => 'Supergigante massiva (18 M☉)', 'en' => 'Massive supergiant (18 M☉)'],
+                'name' => ['pt' => 'Supergigante massiva', 'en' => 'Massive supergiant'],
                 'summary' => [
                     'pt' => 'Vida curta e intensa no ritmo de Betelgeuse: queima de elementos até o ferro e colapso em supernova',
                     'en' => 'A brief, fierce life like Betelgeuse: fusing heavier shells up to iron before core-collapse supernova',
@@ -485,6 +551,93 @@ class BalteusSeeder extends Seeder
         foreach ($waypoints as $waypoint) {
             ExpeditionWaypoint::updateOrCreate(
                 ['expedition_id' => $expedition->id, 'step_order' => $waypoint['step_order']],
+                $waypoint,
+            );
+        }
+
+        // 4. Expedições — escala de VY Canis Majoris
+        $scaleExpedition = Expedition::updateOrCreate(
+            ['slug' => 'scale-of-vy-cma'],
+            [
+                'title' => ['pt' => 'A escala de VY Canis Majoris', 'en' => 'The scale of VY Canis Majoris'],
+                'tagline' => [
+                    'pt' => 'O que acontece quando você troca o Sol por uma das maiores estrelas conhecidas',
+                    'en' => 'What happens when you swap the Sun for one of the largest known stars',
+                ],
+                'summary' => [
+                    'pt' => 'Uma comparação de escala partindo do Sol até a fotosfera colossal de uma hipergigante vermelha',
+                    'en' => 'A scale comparison from the Sun out to the colossal photosphere of a red hypergiant',
+                ],
+                'category' => ExpeditionCategory::CosmicScale,
+                'accent' => BrandAccent::Emerald,
+                'target_object_id' => $objects['vy-canis-majoris']->id,
+                'estimated_minutes' => 5,
+                'sort_order' => 2,
+                'status' => PublicationStatus::Published,
+                'published_at' => $now,
+            ],
+        );
+
+        $scaleWaypoints = [
+            [
+                'step_order' => 1,
+                'title' => ['pt' => 'O Sol como referência', 'en' => 'The Sun as baseline'],
+                'distance_label' => ['pt' => '1 R☉ (~696 mil km)', 'en' => '1 R☉ (~696 thousand km)'],
+                'telemetry' => [
+                    'radius_solar' => 1,
+                    'light_orbit_label' => ['pt' => '14,6 segundos', 'en' => '14.6 seconds'],
+                    'scale_ratio' => '1×',
+                ],
+                'narrative' => [
+                    'pt' => 'Nosso ponto de partida já é gigantesco para padrões humanos: caberiam cerca de 1,3 milhão de Terras dentro do Sol, mas a luz dá a volta em seu equador em menos de 15 segundos',
+                    'en' => 'Our baseline is already huge by human standards: roughly 1.3 million Earths fit inside the Sun, yet light circles its equator in under 15 seconds',
+                ],
+                'deep_dive' => [
+                    'pt' => 'Mesmo concentrando 99,86% de toda a massa do sistema solar, o Sol vira um grão quase invisível ao lado das hipergigantes vermelhas',
+                    'en' => 'Even while holding 99.86% of the solar system\'s mass, the Sun shrinks to a near-invisible speck beside red hypergiants',
+                ],
+            ],
+            [
+                'step_order' => 2,
+                'title' => ['pt' => 'Órbita da Terra', 'en' => 'Earth\'s orbit'],
+                'distance_label' => ['pt' => '215 R☉ (~150 milhões de km)', 'en' => '215 R☉ (~150 million km)'],
+                'telemetry' => [
+                    'radius_solar' => 215,
+                    'light_orbit_label' => ['pt' => '52 minutos', 'en' => '52 minutes'],
+                    'scale_ratio' => '215×',
+                ],
+                'narrative' => [
+                    'pt' => 'A 1 unidade astronômica do centro, já estamos onde a Terra orbita — e ainda assim estamos profundamente enterrados dentro do envelope gasoso de VY Canis Majoris',
+                    'en' => 'At 1 astronomical unit from the center, we reach Earth\'s orbit — yet we are still buried deep inside VY Canis Majoris\'s gaseous envelope',
+                ],
+                'deep_dive' => [
+                    'pt' => 'Mercúrio, Vênus, Terra e Marte ficariam completamente submersos em plasma quente se a hipergigante ocupasse o centro do sistema solar',
+                    'en' => 'Mercury, Venus, Earth, and Mars would all sit completely submerged in hot plasma if the hypergiant replaced the Sun',
+                ],
+            ],
+            [
+                'step_order' => 3,
+                'title' => ['pt' => 'Fotosfera da hipergigante', 'en' => 'Hypergiant photosphere'],
+                'distance_label' => ['pt' => '~1.420 R☉ (~6,6 UA)', 'en' => '~1,420 R☉ (~6.6 AU)'],
+                'telemetry' => [
+                    'radius_solar' => 1420,
+                    'light_orbit_label' => ['pt' => '~5,7 horas', 'en' => '~5.7 hours'],
+                    'scale_ratio' => '1.420×',
+                ],
+                'narrative' => [
+                    'pt' => 'A superfície externa ultrapassa a órbita de Júpiter. Um avião comercial voando sem parar a 900 km/h levaria quase 790 anos para dar uma única volta completa ao redor dela',
+                    'en' => 'Its outer surface reaches beyond Jupiter\'s orbit. A commercial jet flying nonstop at 900 km/h would take nearly 790 years to complete a single lap',
+                ],
+                'deep_dive' => [
+                    'pt' => 'Apesar do volume quase 3 bilhões de vezes maior que o do Sol, a estrela tem apenas ~17 massas solares — suas camadas externas são mais rarefeitas que o vácuo de muitos laboratórios na Terra',
+                    'en' => 'Despite holding nearly 3 billion times the Sun\'s volume, it weighs only ~17 solar masses — its outer layers are far more tenuous than Earth-bound lab vacuums',
+                ],
+            ],
+        ];
+
+        foreach ($scaleWaypoints as $waypoint) {
+            ExpeditionWaypoint::updateOrCreate(
+                ['expedition_id' => $scaleExpedition->id, 'step_order' => $waypoint['step_order']],
                 $waypoint,
             );
         }

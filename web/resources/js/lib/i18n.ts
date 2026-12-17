@@ -49,6 +49,7 @@ export const METRIC_LABELS: Record<string, LocalizedText> = {
     surface_temp_k: { pt: 'Temperatura efetiva (K)', en: 'Effective temp (K)' },
     luminosity_solar: { pt: 'Luminosidade (L☉)', en: 'Luminosity (L☉)' },
     schwarzschild_radius_km: { pt: 'Raio de Schwarzschild (km)', en: 'Schwarzschild radius (km)' },
+    expansion_km_s: { pt: 'Velocidade de expansão (km/s)', en: 'Expansion velocity (km/s)' },
 };
 
 export function formatNumber(value: unknown, locale: Locale): string {
@@ -97,5 +98,32 @@ export function formatLifespan(myr: number, locale: Locale): string {
     }
 
     return `${formatNumber(myr, locale)} ${locale === 'pt' ? 'milhões de anos' : 'million years'}`;
+}
+
+export const OBJECT_TYPE_PLURAL_LABELS: Record<CelestialObjectType, LocalizedText> = {
+    nebula: { pt: 'Nebulosas', en: 'Nebulae' },
+    supernova_remnant: { pt: 'Remanescentes', en: 'Remnants' },
+    star: { pt: 'Estrelas', en: 'Stars' },
+    black_hole: { pt: 'Buracos negros', en: 'Black holes' },
+    galaxy: { pt: 'Galáxias', en: 'Galaxies' },
+    star_cluster: { pt: 'Aglomerados', en: 'Star clusters' },
+};
+
+const CONSTELLATION_LABELS: Record<string, LocalizedText> = {
+    Orion: { pt: 'Órion', en: 'Orion' },
+    'Canis Major': { pt: 'Cão Maior', en: 'Canis Major' },
+    Sagittarius: { pt: 'Sagitário', en: 'Sagittarius' },
+    Taurus: { pt: 'Touro', en: 'Taurus' },
+};
+
+export function formatConstellation(name: string | null | undefined, locale: Locale): string {
+    if (!name) return '—';
+    const mapped = CONSTELLATION_LABELS[name];
+    return mapped ? mapped[locale] : name;
+}
+
+export function lowercaseFirst(text: string): string {
+    if (!text) return '';
+    return text.charAt(0).toLowerCase() + text.slice(1);
 }
 

@@ -7,6 +7,7 @@ import {
     OBJECT_TYPE_LABELS,
     pickLocale,
     SPECTRAL_BAND_LABELS,
+    formatConstellation,
     type Locale,
     type SharedPageProps,
 } from '../../lib/i18n';
@@ -79,7 +80,7 @@ export default function AtlasShow({ object }: AtlasShowProps) {
                         </span>
                         {object.constellation && (
                             <span className="border border-ink/25 bg-paper px-2.5 py-0.5 text-muted">
-                                {object.constellation}
+                                {formatConstellation(object.constellation, locale)}
                             </span>
                         )}
                         {object.spectral_class && (

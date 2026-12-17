@@ -21,6 +21,7 @@
   --color-emerald: #0E8A6A;
   --color-emerald-bright: #2AD1A3;
   --color-amber: #C97A10;
+  --color-amber-ink: #B45309;
   --color-amber-bright: #F5B041;
   --color-cobalt: #0369A1;
   --color-cobalt-bright: #38BDF8;
@@ -30,7 +31,7 @@
 }
 
 [data-surface="darkroom"] {
-  background-color: var(--color-night);
-  color: var(--color-starlight);
-  border-color: var(--color-gridline);
+  --color-emerald: #2AD1A3;
+  --color-cobalt: #38BDF8;
+  --color-amber: #FBBF24;
 }

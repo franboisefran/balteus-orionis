@@ -82,7 +82,7 @@ export default function GenesisShow({ model }: GenesisShowProps) {
             <main className="mx-auto max-w-6xl px-6 py-10 sm:py-14">
                 <Link
                     href="/genesis"
-                    className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-amber"
+                    className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-amber-ink"
                 >
                     <span>←</span>
                     <span>{locale === 'pt' ? 'Voltar para Gênese' : 'Back to Genesis'}</span>
@@ -90,7 +90,7 @@ export default function GenesisShow({ model }: GenesisShowProps) {
 
                 <header className="mt-6">
                     <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                        <span className="border-2 border-ink bg-paper px-2.5 py-0.5 font-medium text-amber shadow-brutal-sm">
+                        <span className="border-2 border-ink bg-paper px-2.5 py-0.5 font-medium text-amber-ink shadow-brutal-sm">
                             {formatNumber(model.initial_mass_solar, locale)} M☉
                         </span>
                         <span className="border border-ink/25 bg-paper px-2.5 py-0.5 text-ink">
