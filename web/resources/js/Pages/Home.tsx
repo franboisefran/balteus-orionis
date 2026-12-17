@@ -1,35 +1,54 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
+import AppLayout from '../Layouts/AppLayout';
+import type { Locale, SharedPageProps } from '../lib/i18n';
 
 const PILLARS = [
     {
         star: 'ζ ORI · Alnitak',
-        title: 'Atlas',
-        desc: 'Nebulosas e remanescentes dissecados em infravermelho, luz visível e raios-X',
+        title: { pt: 'Atlas', en: 'Atlas' },
+        desc: {
+            pt: 'Nebulosas e remanescentes dissecados em infravermelho, luz visível e raios-X',
+            en: 'Nebulae and remnants dissected across infrared, visible light, and X-rays',
+        },
+        href: '/atlas',
         accent: 'border-raspberry text-raspberry',
     },
     {
         star: 'ε ORI · Alnilam',
-        title: 'Genesis',
-        desc: 'Evolução e colapso de estrelas reais sem precisar resolver uma única integral',
+        title: { pt: 'Gênese', en: 'Genesis' },
+        desc: {
+            pt: 'Evolução e colapso de estrelas reais sem precisar resolver uma única integral',
+            en: 'Evolution and collapse of real stars without solving a single integral',
+        },
+        href: null,
         accent: 'border-amber text-amber',
     },
     {
         star: 'δ ORI · Mintaka',
-        title: 'Expedições',
-        desc: 'Sondas teóricas testando dilatação temporal, espaguetificação e escalas cósmicas',
+        title: { pt: 'Expedições', en: 'Expeditions' },
+        desc: {
+            pt: 'Sondas teóricas testando dilatação temporal, espaguetificação e escalas cósmicas',
+            en: 'Theoretical probes testing time dilation, spaghettification, and cosmic scales',
+        },
+        href: null,
         accent: 'border-cobalt text-cobalt',
     },
 ];
 
 export default function Home() {
-    return (
-        <>
-            <Head title="Observatório" />
+    const { props } = usePage<SharedPageProps>();
+    const locale: Locale = props.locale === 'en' ? 'en' : 'pt';
 
-            <main className="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6 py-16">
+    return (
+        <AppLayout>
+            <Head title={locale === 'pt' ? 'Observatório' : 'Observatory'} />
+
+            <main className="mx-auto flex max-w-6xl flex-col justify-center px-6 py-16 sm:py-24">
                 <div className="mb-8 inline-flex w-fit items-center gap-3 border-2 border-ink bg-paper px-4 py-1.5 font-mono text-xs tracking-[0.14em] text-raspberry shadow-brutal-sm">
                     <span>δ · ε · ζ ORI</span>
-                    <span className="text-muted">FASE 0 · ONLINE</span>
+                    <span className="text-muted">
+                        {locale === 'pt' ? 'ATLAS ONLINE' : 'ATLAS ONLINE'}
+                    </span>
                 </div>
 
                 <h1 className="font-editorial text-5xl font-bold tracking-tight text-ink sm:text-7xl">
@@ -37,35 +56,69 @@ export default function Home() {
                 </h1>
 
                 <p className="mt-4 max-w-2xl font-display text-xl font-semibold text-ink/90 sm:text-2xl">
-                    Onde o universo faz sentido — e de vez em quando explode
+                    {locale === 'pt'
+                        ? 'Onde o universo faz sentido — e de vez em quando explode'
+                        : 'Where the universe makes sense — and occasionally explodes'}
                 </p>
 
                 <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
-                    Um atlas vivo de nebulosas, estrelas e buracos negros (meus favoritos)
+                    {locale === 'pt'
+                        ? 'Um atlas vivo de nebulosas, estrelas e buracos negros. Astrofísica de verdade, construída em camadas de profundidade'
+                        : 'A living atlas of nebulae, stars, and black holes. Real astrophysics, built in layers of depth'}
                 </p>
+
+                <div className="mt-8">
+                    <Link
+                        href="/atlas"
+                        className="inline-flex items-center gap-2 border-2 border-ink bg-raspberry px-5 py-2.5 font-display text-sm font-bold text-paper shadow-brutal-sm transition-all hover:-translate-y-0.5 hover:shadow-brutal"
+                    >
+                        <span>{locale === 'pt' ? 'Explorar o Atlas' : 'Explore the Atlas'}</span>
+                        <span aria-hidden="true">→</span>
+                    </Link>
+                </div>
 
                 <section
                     data-surface="darkroom"
-                    className="mt-10 grid gap-4 border-2 border-ink p-6 shadow-brutal sm:grid-cols-3"
+                    className="mt-12 grid gap-4 border-2 border-ink p-6 shadow-brutal sm:grid-cols-3"
                 >
-                    {PILLARS.map((pillar) => (
-                        <article
-                            key={pillar.star}
-                            className="border border-gridline bg-chamber p-5"
-                        >
-                            <p className={`inline-block border px-2 py-0.5 font-mono text-xs ${pillar.accent}`}>
-                                {pillar.star}
-                            </p>
-                            <h2 className="mt-4 font-display text-lg font-bold text-starlight">
-                                {pillar.title}
-                            </h2>
-                            <p className="mt-2 text-sm leading-relaxed text-starlight/75">
-                                {pillar.desc}
-                            </p>
-                        </article>
-                    ))}
+                    {PILLARS.map((pillar) => {
+                        const cardContent = (
+                            <>
+                                <p className={`inline-block border px-2 py-0.5 font-mono text-xs ${pillar.accent}`}>
+                                    {pillar.star}
+                                </p>
+                                <h2 className="mt-4 font-display text-lg font-bold text-starlight">
+                                    {pillar.title[locale]}
+                                </h2>
+                                <p className="mt-2 text-sm leading-relaxed text-starlight/75">
+                                    {pillar.desc[locale]}
+                                </p>
+                            </>
+                        );
+
+                        if (pillar.href) {
+                            return (
+                                <Link
+                                    key={pillar.star}
+                                    href={pillar.href}
+                                    className="block border border-gridline bg-chamber p-5 transition-colors hover:border-raspberry"
+                                >
+                                    {cardContent}
+                                </Link>
+                            );
+                        }
+
+                        return (
+                            <article
+                                key={pillar.star}
+                                className="border border-gridline bg-chamber p-5 opacity-75"
+                            >
+                                {cardContent}
+                            </article>
+                        );
+                    })}
                 </section>
             </main>
-        </>
+        </AppLayout>
     );
 }

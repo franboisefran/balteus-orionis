@@ -37,7 +37,7 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            //
+            'locale' => fn (): string => (string) $request->session()->get('locale', 'pt'),
         ];
     }
 }
