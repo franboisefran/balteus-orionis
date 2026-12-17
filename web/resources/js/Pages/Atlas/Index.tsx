@@ -98,37 +98,50 @@ export default function AtlasIndex({ objects }: AtlasIndexProps) {
                                 className="group flex flex-col border-2 border-ink bg-paper shadow-brutal-sm transition-all hover:-translate-y-1 hover:shadow-brutal"
                             >
                                 {/* Faixa de câmara escura no topo do card */}
-                                <div
-                                    data-surface="darkroom"
-                                    className="relative flex h-24 items-center justify-between overflow-hidden border-b-2 border-ink px-5"
-                                >
-                                    <div className="flex items-center gap-3.5">
-                                        <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-raspberry/50">
-                                            <div className="h-5 w-5 rounded-full border border-dashed border-starlight/30" />
-                                            <div className="absolute h-1.5 w-1.5 rounded-full bg-raspberry" />
-                                        </div>
-                                        <div className="font-mono text-[11px] leading-tight text-starlight/75">
-                                            <span className="block font-medium text-starlight">
-                                                {obj.catalog_id}
-                                            </span>
-                                            <span className="mt-0.5 block text-starlight/55">
-                                                {obj.ra_deg !== null && obj.dec_deg !== null
-                                                    ? `${obj.ra_deg.toFixed(1)}° · ${obj.dec_deg.toFixed(1)}°`
-                                                    : obj.spectral_class ?? '—'}
-                                            </span>
-                                        </div>
-                                    </div>
+                            <div
+                                data-surface="darkroom"
+                                className="relative flex h-24 items-center justify-between overflow-hidden border-b-2 border-ink px-5"
+                            >
+                                {obj.hero_image_path && (
+                                    <>
+                                        <img
+                                            src={obj.hero_image_path}
+                                            alt=""
+                                            aria-hidden="true"
+                                            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-500 group-hover:scale-105"
+                                        />
+                                        <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-[#0B0E14]/90 via-[#0B0E14]/65 to-[#0B0E14]/45" />
+                                    </>
+                                )}
 
+                                <div className="relative z-10 flex items-center gap-3.5">
+                                    <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-raspberry/50 bg-chamber/60">
+                                        <div className="h-5 w-5 rounded-full border border-dashed border-starlight/30" />
+                                        <div className="absolute h-1.5 w-1.5 rounded-full bg-raspberry" />
+                                    </div>
+                                    <div className="font-mono text-[11px] leading-tight text-starlight/75">
+                                        <span className="block font-medium text-starlight">
+                                            {obj.catalog_id}
+                                        </span>
+                                        <span className="mt-0.5 block text-starlight/55">
+                                            {obj.ra_deg !== null && obj.dec_deg !== null
+                                                ? `${obj.ra_deg.toFixed(1)}° · ${obj.dec_deg.toFixed(1)}°`
+                                                : obj.spectral_class ?? '—'}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div className="relative z-10">
                                     {layersCount > 0 ? (
-                                        <span className="border border-emerald/60 bg-chamber px-2 py-0.5 font-mono text-[10px] text-emerald">
+                                        <span className="border border-emerald/60 bg-chamber/85 px-2 py-0.5 font-mono text-[10px] text-emerald">
                                             {layersCount}{' '}
                                             {locale === 'pt'
                                                 ? layersCount === 1
                                                     ? 'camada'
                                                     : 'camadas'
                                                 : layersCount === 1
-                                                  ? 'layer'
-                                                  : 'layers'}
+                                                ? 'layer'
+                                                : 'layers'}
                                         </span>
                                     ) : (
                                         <span className="font-mono text-[10px] text-starlight/40">
@@ -136,6 +149,7 @@ export default function AtlasIndex({ objects }: AtlasIndexProps) {
                                         </span>
                                     )}
                                 </div>
+                            </div>
 
                                 <div className="flex flex-1 flex-col justify-between p-6">
                                     <div>

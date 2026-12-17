@@ -111,12 +111,12 @@ export default function AtlasShow({ object }: AtlasShowProps) {
                             <p className="font-mono text-xs uppercase tracking-[0.14em] text-raspberry">
                                 {locale === 'pt' ? 'Câmara escura' : 'Darkroom'}
                             </p>
-                            <h2 className="mt-1 font-display text-xl font-bold text-starlight">
+                            <h2 className="mt-1 font-display text-xl font-bold text-ink">
                                 {activeLayer
                                     ? pickLocale(activeLayer.title, locale)
                                     : locale === 'pt'
-                                      ? 'Placa de coordenadas'
-                                      : 'Coordinate plate'}
+                                    ? 'Placa de coordenadas'
+                                    : 'Coordinate plate'}
                             </h2>
                         </div>
 
@@ -200,8 +200,9 @@ export default function AtlasShow({ object }: AtlasShowProps) {
                                     </div>
 
                                     {activeLayer.credit && (
-                                        <p className="mt-6 border-t border-gridline pt-3 font-mono text-[11px] text-starlight/50">
-                                            {locale === 'pt' ? 'Crédito' : 'Credit'}: {activeLayer.credit}
+                                        <p className="mt-auto border-t border-starlight/15 pt-3 font-mono text-[11px] leading-relaxed text-starlight/70">
+                                            {locale === 'pt' ? 'Crédito: ' : 'Credit: '}
+                                            {activeLayer.credit}
                                         </p>
                                     )}
                                 </>

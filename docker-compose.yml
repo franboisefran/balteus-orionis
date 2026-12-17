@@ -95,8 +95,12 @@ services:
     user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - ./astro-pipeline:/workspace
+      - ./web/public/media/atlas:/output
     networks:
       - balteus-net
+    dns:
+    - 1.1.1.1
+    - 8.8.8.8
 
 networks:
   balteus-net:
