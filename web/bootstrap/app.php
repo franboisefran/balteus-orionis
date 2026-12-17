@@ -15,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             HandleInertiaRequests::class,
         ]);
+
+        $middleware->redirectGuestsTo('/studio/login');
+        $middleware->redirectUsersTo('/studio');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

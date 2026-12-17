@@ -111,7 +111,13 @@ export default function AppLayout({ children }: PropsWithChildren) {
 
             <footer className="mt-20 border-t-2 border-ink bg-paper">
                 <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-6 py-6 font-mono text-xs text-muted sm:flex-row sm:items-center">
-                    <span>Balteus Orionis · δ · ε · ζ ORI</span>
+                    <div className="flex items-center gap-3">
+                        <span>Balteus Orionis · δ · ε · ζ ORI</span>
+                        <span aria-hidden="true">·</span>
+                        <Link href="/studio" className="transition-colors hover:text-raspberry">
+                            Studio
+                        </Link>
+                    </div>
                     <span>
                         {locale === 'pt'
                             ? 'Onde o universo faz sentido — e de vez em quando explode'
