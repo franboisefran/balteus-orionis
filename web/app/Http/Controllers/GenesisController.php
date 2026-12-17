@@ -15,7 +15,7 @@ class GenesisController extends Controller
     {
         $models = StellarModel::query()
             ->published()
-            ->with(['evolutionStages', 'referenceObject:id,slug,name,catalog_id'])
+            ->with(['evolutionStages', 'referenceObject:id,slug,name,catalog_id,hero_image_path'])
             ->orderBy('initial_mass_solar')
             ->get();
 
@@ -28,10 +28,18 @@ class GenesisController extends Controller
     {
         abort_unless($stellarModel->status === PublicationStatus::Published, 404);
 
-        $stellarModel->load(['evolutionStages', 'referenceObject:id,slug,name,catalog_id']);
+        $stellarModel->load(['evolutionStages', 'referenceObject.spectralLayers']);
+
+        $comparisonModels = StellarModel::query()
+            ->published()
+            ->whereKeyNot($stellarModel->id)
+            ->with('evolutionStages')
+            ->orderBy('initial_mass_solar')
+            ->get();
 
         return Inertia::render('Genesis/Show', [
             'model' => $stellarModel,
+            'comparisonModels' => $comparisonModels,
         ]);
     }
 }

@@ -16,7 +16,7 @@ class ExpeditionController extends Controller
         $expeditions = Expedition::query()
             ->published()
             ->withCount('waypoints')
-            ->with('targetObject:id,slug,name,catalog_id')
+            ->with('targetObject:id,slug,name,catalog_id,hero_image_path')
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get();
@@ -30,7 +30,7 @@ class ExpeditionController extends Controller
     {
         abort_unless($expedition->status === PublicationStatus::Published, 404);
 
-        $expedition->load(['waypoints', 'targetObject:id,slug,name,catalog_id']);
+        $expedition->load(['waypoints', 'targetObject.spectralLayers']);
 
         return Inertia::render('Expeditions/Show', [
             'expedition' => $expedition,

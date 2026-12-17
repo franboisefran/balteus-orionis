@@ -43,6 +43,7 @@ export default function GenesisIndex({ models }: GenesisIndexProps) {
                 <section className="mt-10 grid gap-6 md:grid-cols-2">
                     {models.map((model) => {
                         const stages = model.evolution_stages ?? [];
+                        const heroImage = model.reference_object?.hero_image_path ?? null;
 
                         return (
                             <Link
@@ -50,12 +51,23 @@ export default function GenesisIndex({ models }: GenesisIndexProps) {
                                 href={`/genesis/${model.slug}`}
                                 className="group flex flex-col border-2 border-ink bg-paper shadow-brutal-sm transition-all hover:-translate-y-1 hover:shadow-brutal"
                             >
-                                {/* Mini trilha evolutiva na câmara escura */}
                                 <div
                                     data-surface="darkroom"
-                                    className="flex h-20 items-center justify-between border-b-2 border-ink px-6"
+                                    className="relative flex h-24 items-center justify-between overflow-hidden border-b-2 border-ink bg-chamber px-6"
                                 >
-                                    <div className="flex items-center gap-2.5">
+                                    {heroImage && (
+                                        <>
+                                            <img
+                                                src={heroImage}
+                                                alt=""
+                                                aria-hidden="true"
+                                                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 transition-transform duration-500 group-hover:scale-105"
+                                            />
+                                            <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-[#0B0E14]/90 via-[#0B0E14]/70 to-[#0B0E14]/55" />
+                                        </>
+                                    )}
+
+                                    <div className="relative z-10 flex items-center gap-2.5">
                                         {stages.map((stage, idx) => (
                                             <div key={stage.id} className="flex items-center gap-2.5">
                                                 <span
@@ -67,13 +79,13 @@ export default function GenesisIndex({ models }: GenesisIndexProps) {
                                                     }}
                                                 />
                                                 {idx < stages.length - 1 && (
-                                                    <span className="h-px w-6 bg-starlight/25" />
+                                                    <span className="h-px w-6 bg-starlight/30" />
                                                 )}
                                             </div>
                                         ))}
                                     </div>
 
-                                    <span className="border border-amber/70 bg-chamber px-2.5 py-0.5 font-mono text-xs text-amber">
+                                    <span className="relative z-10 border border-amber/70 bg-chamber/90 px-2.5 py-0.5 font-mono text-xs text-amber">
                                         {formatNumber(model.initial_mass_solar, locale)} M☉
                                     </span>
                                 </div>
