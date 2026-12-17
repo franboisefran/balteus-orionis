@@ -4,15 +4,34 @@ import type { Locale, SharedPageProps } from '../lib/i18n';
 
 interface NavItem {
     label: Record<Locale, string>;
-    href: string | null;
-    matchPrefix?: string;
+    href: string;
+    matchPrefix: string;
     star: string;
+    starColor: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
-    { label: { pt: 'Atlas', en: 'Atlas' }, href: '/atlas', matchPrefix: '/atlas', star: 'ζ' },
-    { label: { pt: 'Gênese', en: 'Genesis' }, href: null, star: 'ε' },
-    { label: { pt: 'Expedições', en: 'Expeditions' }, href: null, star: 'δ' },
+    {
+        label: { pt: 'Atlas', en: 'Atlas' },
+        href: '/atlas',
+        matchPrefix: '/atlas',
+        star: 'ζ',
+        starColor: 'text-raspberry',
+    },
+    {
+        label: { pt: 'Gênese', en: 'Genesis' },
+        href: '/genesis',
+        matchPrefix: '/genesis',
+        star: 'ε',
+        starColor: 'text-amber',
+    },
+    {
+        label: { pt: 'Expedições', en: 'Expeditions' },
+        href: '/expeditions',
+        matchPrefix: '/expeditions',
+        star: 'δ',
+        starColor: 'text-cobalt',
+    },
 ];
 
 export default function AppLayout({ children }: PropsWithChildren) {
@@ -46,20 +65,7 @@ export default function AppLayout({ children }: PropsWithChildren) {
 
                     <nav aria-label="Principal" className="flex items-center gap-1 sm:gap-2">
                         {NAV_ITEMS.map((item) => {
-                            const isActive = item.matchPrefix ? url.startsWith(item.matchPrefix) : false;
-
-                            if (!item.href) {
-                                return (
-                                    <span
-                                        key={item.star}
-                                        title={locale === 'pt' ? 'Em breve' : 'Coming soon'}
-                                        className="inline-flex cursor-not-allowed items-center gap-1.5 border border-transparent px-3 py-1.5 font-display text-sm font-semibold text-muted/60"
-                                    >
-                                        <span className="font-mono text-xs">{item.star}</span>
-                                        <span>{item.label[locale]}</span>
-                                    </span>
-                                );
-                            }
+                            const isActive = url.startsWith(item.matchPrefix);
 
                             return (
                                 <Link
@@ -71,7 +77,7 @@ export default function AppLayout({ children }: PropsWithChildren) {
                                             : 'border-transparent text-ink/80 hover:border-ink hover:bg-paper'
                                     }`}
                                 >
-                                    <span className="font-mono text-xs text-raspberry">{item.star}</span>
+                                    <span className={`font-mono text-xs ${item.starColor}`}>{item.star}</span>
                                     <span>{item.label[locale]}</span>
                                 </Link>
                             );

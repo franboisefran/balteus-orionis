@@ -1,4 +1,11 @@
-import type { CelestialObjectType, LocalizedText, SpectralBand } from '../types/domain';
+import type {
+    CelestialObjectType,
+    EvolutionPhase,
+    ExpeditionCategory,
+    LocalizedText,
+    SpectralBand,
+    StellarRemnant,
+} from '../types/domain';
 
 export type Locale = 'pt' | 'en';
 
@@ -50,3 +57,45 @@ export function formatNumber(value: unknown, locale: Locale): string {
         maximumFractionDigits: 2,
     }).format(value);
 }
+
+export const STELLAR_REMNANT_LABELS: Record<StellarRemnant, LocalizedText> = {
+    white_dwarf: { pt: 'Anã branca', en: 'White dwarf' },
+    neutron_star: { pt: 'Estrela de nêutrons', en: 'Neutron star' },
+    black_hole: { pt: 'Buraco negro', en: 'Black hole' },
+    pair_instability_sn: { pt: 'Sem remanescente (instabilidade de pares)', en: 'No remnant (pair-instability)' },
+};
+
+export const EVOLUTION_PHASE_LABELS: Record<EvolutionPhase, LocalizedText> = {
+    protostar: { pt: 'Protoestrela', en: 'Protostar' },
+    main_sequence: { pt: 'Sequência principal', en: 'Main sequence' },
+    subgiant: { pt: 'Subgigante', en: 'Subgiant' },
+    red_giant: { pt: 'Gigante vermelha', en: 'Red giant' },
+    red_supergiant: { pt: 'Supergigante vermelha', en: 'Red supergiant' },
+    blue_supergiant: { pt: 'Supergigante azul', en: 'Blue supergiant' },
+    planetary_nebula: { pt: 'Nebulosa planetária', en: 'Planetary nebula' },
+    supernova: { pt: 'Supernova', en: 'Supernova' },
+    remnant: { pt: 'Remanescente', en: 'Remnant' },
+};
+
+export const EXPEDITION_CATEGORY_LABELS: Record<ExpeditionCategory, LocalizedText> = {
+    black_hole: { pt: 'Buraco negro', en: 'Black hole' },
+    cosmic_scale: { pt: 'Escala cósmica', en: 'Cosmic scale' },
+    relativistic_time: { pt: 'Tempo relativístico', en: 'Relativistic time' },
+    stellar_death: { pt: 'Morte estelar', en: 'Stellar death' },
+};
+
+export function formatLifespan(myr: number, locale: Locale): string {
+    if (myr >= 1000) {
+        const gyr = myr / 1000;
+        const unit = locale === 'pt' ? (gyr === 1 ? 'bilhão de anos' : 'bilhões de anos') : 'billion years';
+        return `${formatNumber(gyr, locale)} ${unit}`;
+    }
+
+    if (myr < 0.01) {
+        const years = Math.max(1, Math.round(myr * 1_000_000));
+        return `${formatNumber(years, locale)} ${locale === 'pt' ? 'anos' : 'years'}`;
+    }
+
+    return `${formatNumber(myr, locale)} ${locale === 'pt' ? 'milhões de anos' : 'million years'}`;
+}
+
