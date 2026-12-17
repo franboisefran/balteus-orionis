@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -172,10 +173,27 @@ def fetch_survey_layer(
     }
 
     print(f"  → Buscando {req_format.upper()} [{spec.key}] {spec.hips_id} (FOV {fov_deg}°)...")
-    response = requests.get(HIPS2FITS_URL, params=params, timeout=60)
-    if response.status_code != 200:
-        print(f"    ! Ignorado ({spec.key}): HTTP {response.status_code}")
+
+    response: requests.Response | None = None
+    for attempt in range(1, 5):
+        try:
+            response = requests.get(HIPS2FITS_URL, params=params, timeout=60)
+            if response.status_code == 200:
+                break
+            print(f"    ! Tentativa {attempt}/4 ({spec.key}): HTTP {response.status_code}")
+        except requests.RequestException as exc:
+            print(f"    ! Tentativa {attempt}/4 ({spec.key}): erro de rede ({exc.__class__.__name__})")
+
+        if attempt < 4:
+            wait_s = 2 ** attempt
+            print(f"      aguardando {wait_s}s antes de tentar novamente...")
+            time.sleep(wait_s)
+
+    if response is None or response.status_code != 200:
+        print(f"    ! Ignorado ({spec.key}): falhou após 4 tentativas")
         return None
+
+    time.sleep(1.0)
 
     filename = f"{spec.key}.webp"
     out_path = output_root / slug / filename

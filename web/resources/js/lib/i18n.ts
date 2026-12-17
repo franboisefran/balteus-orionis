@@ -110,10 +110,17 @@ export const OBJECT_TYPE_PLURAL_LABELS: Record<CelestialObjectType, LocalizedTex
 };
 
 const CONSTELLATION_LABELS: Record<string, LocalizedText> = {
-    Orion: { pt: 'Órion', en: 'Orion' },
+    Andromeda: { pt: 'Andrômeda', en: 'Andromeda' },
+    'Canes Venatici': { pt: 'Cães de Caça', en: 'Canes Venatici' },
     'Canis Major': { pt: 'Cão Maior', en: 'Canis Major' },
+    Cassiopeia: { pt: 'Cassiopeia', en: 'Cassiopeia' },
+    Hercules: { pt: 'Hércules', en: 'Hercules' },
+    Lyra: { pt: 'Lira', en: 'Lyra' },
+    Orion: { pt: 'Órion', en: 'Orion' },
     Sagittarius: { pt: 'Sagitário', en: 'Sagittarius' },
+    Serpens: { pt: 'Serpente', en: 'Serpens' },
     Taurus: { pt: 'Touro', en: 'Taurus' },
+    Virgo: { pt: 'Virgem', en: 'Virgo' },
 };
 
 export function formatConstellation(name: string | null | undefined, locale: Locale): string {
