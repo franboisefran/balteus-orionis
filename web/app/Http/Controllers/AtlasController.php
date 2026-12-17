@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Enums\PipelineRunStatus;
 use App\Enums\PublicationStatus;
 use App\Models\CelestialObject;
+use App\Models\PipelineRun;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -31,8 +33,41 @@ class AtlasController extends Controller
 
         $celestialObject->load('spectralLayers');
 
+        $latestRun = PipelineRun::query()
+            ->where('celestial_object_id', $celestialObject->id)
+            ->where('status', PipelineRunStatus::Completed)
+            ->latest('finished_at')
+            ->first();
+
+        $telemetry = null;
+
+        if ($latestRun && is_array($latestRun->output_manifest)) {
+            $manifest = $latestRun->output_manifest;
+            $layersMeta = [];
+
+            foreach (($manifest['layers'] ?? []) as $layer) {
+                if (! is_array($layer) || empty($layer['image_path'])) {
+                    continue;
+                }
+
+                $layersMeta[(string) $layer['image_path']] = [
+                    'key' => $layer['key'] ?? null,
+                    'fits_source_url' => $layer['fits_source_url'] ?? null,
+                    'fits_stats' => is_array($layer['fits_stats'] ?? null) ? $layer['fits_stats'] : null,
+                ];
+            }
+
+            $telemetry = [
+                'pipeline_name' => (string) ($manifest['pipeline_name'] ?? $latestRun->pipeline_name),
+                'fov_deg' => isset($manifest['fov_deg']) ? (float) $manifest['fov_deg'] : null,
+                'finished_at' => $latestRun->finished_at?->toIso8601String(),
+                'layers' => $layersMeta,
+            ];
+        }
+
         return Inertia::render('Atlas/Show', [
             'object' => $celestialObject,
+            'telemetry' => $telemetry,
         ]);
     }
 }
