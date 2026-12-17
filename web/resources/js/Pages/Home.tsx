@@ -3,20 +3,20 @@ import { Head } from '@inertiajs/react';
 const PILLARS = [
     {
         star: 'ζ ORI · Alnitak',
-        title: 'Atlas Multi-espectro',
-        desc: 'Nebulosas e remanescentes dissecados em infravermelho, luz visível e raios-X.',
+        title: 'Atlas',
+        desc: 'Nebulosas e remanescentes dissecados em infravermelho, luz visível e raios-X',
         accent: 'border-raspberry text-raspberry',
     },
     {
         star: 'ε ORI · Alnilam',
-        title: 'Fábrica Estelar',
-        desc: 'Evolução e colapso de estrelas reais sem precisar resolver uma única integral.',
+        title: 'Genesis',
+        desc: 'Evolução e colapso de estrelas reais sem precisar resolver uma única integral',
         accent: 'border-amber text-amber',
     },
     {
         star: 'δ ORI · Mintaka',
-        title: 'Expedições Extremas',
-        desc: 'Sondas teóricas testando dilatação temporal, espaguetificação e escalas cósmicas.',
+        title: 'Expedições',
+        desc: 'Sondas teóricas testando dilatação temporal, espaguetificação e escalas cósmicas',
         accent: 'border-cobalt text-cobalt',
     },
 ];
@@ -37,12 +37,11 @@ export default function Home() {
                 </h1>
 
                 <p className="mt-4 max-w-2xl font-display text-xl font-semibold text-ink/90 sm:text-2xl">
-                    Onde o universo faz sentido — e de vez em quando explode.
+                    Onde o universo faz sentido — e de vez em quando explode
                 </p>
 
                 <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
-                    Um atlas vivo de nebulosas, estrelas e buracos negros. Astrofísica de verdade,
-                    construída em camadas de profundidade.
+                    Um atlas vivo de nebulosas, estrelas e buracos negros (meus favoritos)
                 </p>
 
                 <section
