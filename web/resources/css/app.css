@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --font-editorial: "Fraunces", Georgia, serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-cream: #F5F1E6;
+  --color-paper: #FFFDF7;
+  --color-ink: #12141A;
+  --color-muted: #525866;
+
+  --color-night: #090B10;
+  --color-chamber: #131722;
+  --color-starlight: #E8ECF4;
+  --color-gridline: #2A3142;
+
+  --color-raspberry: #D93878;
+  --color-raspberry-bright: #FF5C9E;
+  --color-emerald: #0E8A6A;
+  --color-emerald-bright: #2AD1A3;
+  --color-amber: #C97A10;
+  --color-amber-bright: #F5B041;
+  --color-cobalt: #0369A1;
+  --color-cobalt-bright: #38BDF8;
+
+  --shadow-brutal: 4px 4px 0px #12141A;
+  --shadow-brutal-sm: 2px 2px 0px #12141A;
+}
+
+[data-surface="darkroom"] {
+  background-color: var(--color-night);
+  color: var(--color-starlight);
+  border-color: var(--color-gridline);
+}

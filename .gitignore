@@ -1,0 +1,31 @@
+# Ambiente
+.env
+web/.env
+astro-pipeline/.env
+
+# Sistema/WSL/IDE
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+.idea/
+.vscode/
+*.swp
+
+# Laravel/Node
+web/vendor/
+web/node_modules/
+web/public/build/
+web/public/hot
+web/storage/*.key
+web/bootstrap/cache/*.php
+
+# Python
+astro-pipeline/.venv/
+astro-pipeline/__pycache__/
+astro-pipeline/**/*.pyc
+astro-pipeline/.pytest_cache/
+astro-pipeline/output/*
+!astro-pipeline/output/.gitkeep
+*.fits
+*.fit
+*.fts
