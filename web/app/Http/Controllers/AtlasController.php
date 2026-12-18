@@ -17,6 +17,7 @@ class AtlasController extends Controller
     {
         $objects = CelestialObject::query()
             ->published()
+            ->with('spectralLayers:id,celestial_object_id,band,mission,image_path,is_default,sort_order')
             ->withCount('spectralLayers')
             ->orderByDesc('is_featured')
             ->orderBy('id')
