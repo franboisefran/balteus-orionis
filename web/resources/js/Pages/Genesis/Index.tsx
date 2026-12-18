@@ -24,7 +24,7 @@ export default function GenesisIndex({ models }: GenesisIndexProps) {
             <Head title={locale === 'pt' ? 'Gênese' : 'Genesis'} />
 
             <main className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
-                <header className="max-w-3xl">
+                <header>
                     <div className="inline-flex items-center gap-2 border-2 border-ink bg-paper px-3 py-1 font-mono text-xs tracking-[0.12em] text-amber-ink shadow-brutal-sm">
                         <span>ε ORI · Alnilam</span>
                     </div>

@@ -62,12 +62,12 @@ export default function ExpeditionShow({ expedition }: ExpeditionShowProps) {
                         )}
                     </div>
 
-                    <h1 className="mt-4 font-editorial text-4xl font-bold tracking-tight text-ink sm:text-6xl">
+                    <h1 className="mt-4 text-balance font-editorial text-4xl font-bold tracking-tight text-ink sm:text-6xl">
                         {expeditionTitle}
                     </h1>
 
                     {expedition.tagline && (
-                        <p className="mt-3 max-w-3xl font-display text-lg font-semibold text-ink/85 sm:text-xl">
+                        <p className="mt-3 font-display text-lg font-semibold text-ink/85 sm:text-xl">
                             {pickLocale(expedition.tagline, locale)}
                         </p>
                     )}

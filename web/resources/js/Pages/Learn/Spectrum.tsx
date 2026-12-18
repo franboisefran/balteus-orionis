@@ -21,12 +21,12 @@ const BANDS: SpectrumBandGuide[] = [
         accent: 'text-amber',
         title: { pt: 'Ultravioleta extremo', en: 'Extreme ultraviolet' },
         whatItSees: {
-            pt: 'Plasma superaquecido de 50 mil a 6 milhões de Kelvin na cromosfera e corona solar, desenhando arcos magnéticos e flares.',
-            en: 'Superheated plasma from 50,000 to 6 million Kelvin in the solar chromosphere and corona, tracing magnetic loops and flares.',
+            pt: 'Plasma superaquecido de 50 mil a 6 milhões de Kelvin na cromosfera e corona solar, desenhando arcos magnéticos e flares',
+            en: 'Superheated plasma from 50,000 to 6 million Kelvin in the solar chromosphere and corona, tracing magnetic loops and flares',
         },
         whatDisappears: {
-            pt: 'A fotosfera calma de 5.800 K praticamente some no fundo escuro — só o gás magneticamente aquecido brilha.',
-            en: 'The calmer 5,800 K photosphere fades into darkness — only magnetically heated plasma shines.',
+            pt: 'A fotosfera calma de 5.800 K praticamente some no fundo escuro — só o gás magneticamente aquecido brilha',
+            en: 'The calmer 5,800 K photosphere fades into darkness — only magnetically heated plasma shines',
         },
         tryWith: [{ slug: 'sun', label: 'O Sol (SDO)' }],
     },
@@ -37,12 +37,12 @@ const BANDS: SpectrumBandGuide[] = [
         accent: 'text-starlight',
         title: { pt: 'Luz visível (Óptico)', en: 'Visible light (Optical)' },
         whatItSees: {
-            pt: 'Estrelas comuns, braços espirais de galáxias e gás ionizado (hidrogênio Hα avermelhado e oxigênio esverdeado).',
-            en: 'Ordinary stars, galaxy spiral arms, and ionized gas (crimson Hα hydrogen and teal oxygen).',
+            pt: 'Estrelas comuns, braços espirais de galáxias e gás ionizado (hidrogênio Hα avermelhado e oxigênio esverdeado)',
+            en: 'Ordinary stars, galaxy spiral arms, and ionized gas (crimson Hα hydrogen and teal oxygen)',
         },
         whatDisappears: {
-            pt: 'Poeira densa bloqueia a visão completamente: berçários estelares e o centro da Via Láctea viram manchas pretas.',
-            en: 'Dense dust blocks the view completely: stellar nurseries and the Milky Way core turn into dark silhouettes.',
+            pt: 'Poeira densa bloqueia a visão completamente: berçários estelares e o centro da Via Láctea viram manchas pretas',
+            en: 'Dense dust blocks the view completely: stellar nurseries and the Milky Way core turn into dark silhouettes',
         },
         tryWith: [
             { slug: 'm42-orion-nebula', label: 'M42 · Órion' },
@@ -56,12 +56,12 @@ const BANDS: SpectrumBandGuide[] = [
         accent: 'text-emerald',
         title: { pt: 'Infravermelho próximo', en: 'Near-infrared' },
         whatItSees: {
-            pt: 'Atravessa cortinas de poeira interestelar como raio-X em neblina, revelando estrelas jovens e gigantes vermelhas escondidas.',
-            en: 'Cuts straight through interstellar dust like fog lights, unveiling hidden young stars and red supergiants.',
+            pt: 'Atravessa cortinas de poeira interestelar como raio-X em neblina, revelando estrelas jovens e gigantes vermelhas escondidas',
+            en: 'Cuts straight through interstellar dust like fog lights, unveiling hidden young stars and red supergiants',
         },
         whatDisappears: {
-            pt: 'O brilho difuso do gás ionizado enfraquece e a poeira opaca fica quase transparente.',
-            en: 'Diffuse ionized gas fades while opaque dust curtains turn nearly transparent.',
+            pt: 'O brilho difuso do gás ionizado enfraquece e a poeira opaca fica quase transparente',
+            en: 'Diffuse ionized gas fades while opaque dust curtains turn nearly transparent',
         },
         tryWith: [
             { slug: 'nml-cygni', label: 'NML Cygni' },
@@ -75,12 +75,12 @@ const BANDS: SpectrumBandGuide[] = [
         accent: 'text-raspberry',
         title: { pt: 'Infravermelho médio', en: 'Mid-infrared' },
         whatItSees: {
-            pt: 'Não apenas atravessa a poeira — faz a própria poeira aquecida e moléculas orgânicas (PAHs) brilharem intensamente.',
-            en: 'Not only pierces dust — it makes warm dust grains and organic PAH molecules glow fiercely themselves.',
+            pt: 'Não apenas atravessa a poeira — faz a própria poeira aquecida e moléculas orgânicas (PAHs) brilharem intensamente',
+            en: 'Not only pierces dust — it makes warm dust grains and organic PAH molecules glow fiercely themselves',
         },
         whatDisappears: {
-            pt: 'Estrelas comuns de temperatura moderada perdem protagonismo para anéis de poeira, casulos estelares e núcleos ativos.',
-            en: 'Ordinary moderate stars step back while dust rings, stellar cocoons, and obscured active cores dominate.',
+            pt: 'Estrelas comuns de temperatura moderada perdem protagonismo para anéis de poeira, casulos estelares e núcleos ativos',
+            en: 'Ordinary moderate stars step back while dust rings, stellar cocoons, and obscured active cores dominate',
         },
         tryWith: [
             { slug: 'm104-sombrero-galaxy', label: 'M104 · Sombreiro' },
@@ -94,12 +94,12 @@ const BANDS: SpectrumBandGuide[] = [
         accent: 'text-cobalt',
         title: { pt: 'Ondas de rádio', en: 'Radio waves' },
         whatItSees: {
-            pt: 'Elétrons relativísticos espiralando em campos magnéticos (radiação síncrotron): jatos de quasares, radiogaláxias e ondas de choque de supernovas.',
-            en: 'Relativistic electrons spiraling in magnetic fields (synchrotron radiation): quasar jets, radio galaxies, and supernova shock shells.',
+            pt: 'Elétrons relativísticos espiralando em campos magnéticos (radiação síncrotron): jatos de quasares, radiogaláxias e ondas de choque de supernovas',
+            en: 'Relativistic electrons spiraling in magnetic fields (synchrotron radiation): quasar jets, radio galaxies, and supernova shock shells',
         },
         whatDisappears: {
-            pt: 'Praticamente todas as estrelas normais somem — o céu inteiro fica escuro, exceto pelos eventos mais energéticos.',
-            en: 'Virtually all ordinary stars vanish — the entire sky turns dark except for its most energetic engines.',
+            pt: 'Praticamente todas as estrelas normais somem — o céu inteiro fica escuro, exceto pelos eventos mais energéticos',
+            en: 'Virtually all ordinary stars vanish — the entire sky turns dark except for its most energetic engines',
         },
         tryWith: [
             { slug: 'cygnus-a', label: 'Cygnus A' },
@@ -117,7 +117,7 @@ export default function LearnSpectrum() {
             <Head title={locale === 'pt' ? 'Leitura do espectro · Caderno' : 'Reading the spectrum · Field Guide'} />
 
             <main className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
-                <header className="max-w-3xl">
+                <header>
                     <div className="inline-flex items-center gap-2 border-2 border-ink bg-paper px-3 py-1 font-mono text-xs tracking-[0.12em] text-emerald shadow-brutal-sm">
                         <span>02 · {locale === 'pt' ? 'Astronomia multi-espectro' : 'Multispectral astronomy'}</span>
                     </div>
@@ -128,8 +128,8 @@ export default function LearnSpectrum() {
 
                     <p className="mt-3 font-display text-lg font-semibold text-ink/85">
                         {locale === 'pt'
-                            ? 'Nossos olhos enxergam uma fatia minúscula da luz. Trocar de banda no Atlas muda completamente a física que aparece na imagem.'
-                            : 'Human eyes see only a tiny sliver of light. Switching bands in the Atlas reveals completely different physics in the same patch of sky.'}
+                            ? 'Nossos olhos enxergam uma fatia minúscula da luz. Trocar de banda no Atlas muda completamente a física que aparece na imagem'
+                            : 'Human eyes see only a tiny sliver of light. Switching bands in the Atlas reveals completely different physics in the same patch of sky'}
                     </p>
                 </header>
 

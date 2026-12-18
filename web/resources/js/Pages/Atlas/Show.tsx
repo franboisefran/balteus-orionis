@@ -76,12 +76,12 @@ export default function AtlasShow({ object, telemetry = null }: AtlasShowProps) 
                         )}
                     </div>
 
-                    <h1 className="mt-4 font-editorial text-4xl font-bold tracking-tight text-ink sm:text-6xl">
+                    <h1 className="mt-4 text-balance font-editorial text-4xl font-bold tracking-tight text-ink sm:text-6xl">
                         {objectName}
                     </h1>
 
                     {object.tagline && (
-                        <p className="mt-3 max-w-3xl font-display text-lg font-semibold text-ink/85 sm:text-xl">
+                        <p className="mt-3 font-display text-lg font-semibold text-ink/85 sm:text-xl">
                             {pickLocale(object.tagline, locale)}
                         </p>
                     )}

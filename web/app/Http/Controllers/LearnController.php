@@ -69,20 +69,32 @@ class LearnController extends Controller
         $validated = $request->validate([
             'q' => ['required', 'string', 'min:2', 'max:100'],
             'page' => ['nullable', 'integer', 'min:1', 'max:20'],
+            'year_start' => ['nullable', 'integer', 'min:1920', 'max:2030'],
+            'year_end' => ['nullable', 'integer', 'min:1920', 'max:2030'],
         ]);
 
         $query = trim($validated['q']);
         $page = (int) ($validated['page'] ?? 1);
+        $pageSize = 12;
+
+        $params = [
+            'q' => $query,
+            'media_type' => 'image',
+            'page' => $page,
+            'page_size' => $pageSize,
+        ];
+
+        if (isset($validated['year_start'])) {
+            $params['year_start'] = (int) $validated['year_start'];
+        }
+        if (isset($validated['year_end'])) {
+            $params['year_end'] = (int) $validated['year_end'];
+        }
 
         try {
             $response = Http::timeout(12)
                 ->withHeaders(['User-Agent' => 'BalteusOrionis/1.0'])
-                ->get('https://images-api.nasa.gov/search', [
-                    'q' => $query,
-                    'media_type' => 'image',
-                    'page' => $page,
-                    'page_size' => 12,
-                ]);
+                ->get('https://images-api.nasa.gov/search', $params);
         } catch (\Throwable) {
             return response()->json([
                 'message' => 'Não foi possível conectar à NASA Image Library agora.',
@@ -144,6 +156,7 @@ class LearnController extends Controller
             'query' => $query,
             'page' => $page,
             'total_hits' => $totalHits,
+            'has_more' => ($page * $pageSize) < $totalHits && $page < 20,
             'items' => $items,
         ]);
     }

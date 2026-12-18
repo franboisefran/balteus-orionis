@@ -197,7 +197,7 @@ export default function AtlasIndex({ objects }: AtlasIndexProps) {
 
             <main className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
                 <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-                    <div className="max-w-xl">
+                    <div className="min-w-0 flex-1">
                         <div className="inline-flex items-center gap-2 border-2 border-ink bg-paper px-3 py-1 font-mono text-xs tracking-[0.12em] text-raspberry shadow-brutal-sm">
                             <span>ζ ORI · Alnitak</span>
                         </div>

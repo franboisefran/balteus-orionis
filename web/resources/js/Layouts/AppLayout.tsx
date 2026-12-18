@@ -1,14 +1,16 @@
+import LearnSidebar from '../Components/Learn/LearnSidebar';
 import { Link, router, usePage } from '@inertiajs/react';
 import type { PropsWithChildren } from 'react';
 import type { Locale, SharedPageProps } from '../lib/i18n';
-import LearnSidebar from '../Components/Learn/LearnSidebar';
+
+type OrionStar = 'zeta' | 'epsilon' | 'delta';
 
 interface NavItem {
     label: Record<Locale, string>;
     href: string;
     matchPrefix: string;
-    star: string;
-    starColor: string;
+    star: OrionStar;
+    starClass: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
@@ -16,24 +18,47 @@ const NAV_ITEMS: NavItem[] = [
         label: { pt: 'Atlas', en: 'Atlas' },
         href: '/atlas',
         matchPrefix: '/atlas',
-        star: 'ζ',
-        starColor: 'text-raspberry',
+        star: 'zeta',
+        starClass: 'text-raspberry',
     },
     {
         label: { pt: 'Gênese', en: 'Genesis' },
         href: '/genesis',
         matchPrefix: '/genesis',
-        star: 'ε',
-        starColor: 'text-amber-ink',
+        star: 'epsilon',
+        starClass: 'text-amber-ink',
     },
     {
         label: { pt: 'Expedições', en: 'Expeditions' },
         href: '/expeditions',
         matchPrefix: '/expeditions',
-        star: 'δ',
-        starColor: 'text-cobalt',
+        star: 'delta',
+        starClass: 'text-cobalt',
     },
 ];
+
+function StarGlyph({ star, className }: { star: OrionStar; className: string }) {
+    const paths: Record<OrionStar, string> = {
+        zeta: 'M 5 4 C 7 2.5 10.5 4.8 13.2 3.2 C 9.2 6.8 5 9.8 5 13 C 5 14.8 7.5 15 10.2 15 C 12 15 12.6 16.4 10.8 18',
+        epsilon: 'M 13 5.5 C 10.5 4 5.5 4.5 5.5 7.4 C 5.5 9.3 7.8 10 10.8 10 C 7.8 10 5 10.8 5 13.1 C 5 15.8 10.5 16.2 13.2 14.6',
+        delta: 'M 12.5 4.2 C 10.5 2.4 6.5 2.6 6.2 4.8 C 6 6.8 13 8.4 13 12.2 C 13 14.6 11 16 8.5 16 C 6 16 4.5 14.4 4.5 12.2 C 4.5 9.8 6.5 8.4 10.2 8.3',
+    };
+
+    return (
+        <svg
+            viewBox="0 0 18 20"
+            aria-hidden="true"
+            className={`h-4.5 w-4 shrink-0 ${className}`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <path d={paths[star]} />
+        </svg>
+    );
+}
 
 export default function AppLayout({ children }: PropsWithChildren) {
     const { url, props } = usePage<SharedPageProps>();
@@ -71,8 +96,10 @@ export default function AppLayout({ children }: PropsWithChildren) {
                                             : 'border-transparent text-ink/80 hover:border-ink hover:bg-paper'
                                     }`}
                                 >
-                                    <span className={`font-mono text-lg font-bold leading-none ${item.starColor}`}>
-                                        {item.star}
+                                    <span
+                                        className={`inline-block font-mono font-bold leading-none ${item.starClass}`}
+                                    >
+                                        <StarGlyph star={item.star} className={item.starClass} />
                                     </span>
                                     <span>{item.label[locale]}</span>
                                 </Link>
@@ -119,10 +146,10 @@ export default function AppLayout({ children }: PropsWithChildren) {
 
             <div className="flex flex-1">
                 <LearnSidebar />
-                <div className="min-w-0 flex-1">{children}</div>
+                <div className="min-w-0 flex-1 pb-20">{children}</div>
             </div>
 
-            <footer className="mt-20 border-t-2 border-ink bg-paper">
+            <footer className="border-t-2 border-ink bg-paper">
                 <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-6 py-6 font-mono text-xs text-muted sm:flex-row sm:items-center">
                     <div className="flex items-center gap-3">
                         <span>Balteus Orionis · δ · ε · ζ ORI</span>

@@ -101,7 +101,7 @@ export function AtlasFilterControls({
     return (
         <div
             aria-label={locale === 'pt' ? 'Busca e filtros avançados' : 'Search and advanced filters'}
-            className="flex w-full flex-col gap-2.5 lg:w-[490px] lg:shrink-0"
+            className="flex w-full flex-col gap-2.5 lg:w-122.5 lg:shrink-0"
         >
             <div>
                 <label htmlFor="atlas-search" className="sr-only">

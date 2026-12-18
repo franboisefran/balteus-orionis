@@ -11,83 +11,83 @@ interface GlossaryEntry {
 
 const TERMS: GlossaryEntry[] = [
     {
-        term: { pt: 'Ascensão Reta e Declinação (RA / DEC)', en: 'Right Ascension & Declination (RA / DEC)' },
+        term: { pt: 'Ascensão Reta e Declinação (RA/DEC)', en: 'Right Ascension & Declination (RA/DEC)' },
         symbol: 'α / δ',
         definition: {
-            pt: 'O sistema de coordenadas do céu (ICRS), equivalente à longitude e latitude da Terra projetadas na esfera celeste.',
-            en: 'The sky’s coordinate grid (ICRS), equivalent to Earth’s longitude and latitude projected onto the celestial sphere.',
+            pt: 'O sistema de coordenadas do céu (ICRS), equivalente à longitude e latitude da Terra projetadas na esfera celeste',
+            en: 'The sky’s coordinate grid (ICRS), equivalent to Earth’s longitude and latitude projected onto the celestial sphere',
         },
     },
     {
         term: { pt: 'Ano-luz', en: 'Light-year' },
         symbol: 'ly',
         definition: {
-            pt: 'Unidade de distância (não de tempo): o espaço que a luz percorre no vácuo em um ano (~9,46 trilhões de km).',
-            en: 'A unit of distance (not time): how far light travels through a vacuum in one year (~9.46 trillion km).',
+            pt: 'Unidade de distância (não de tempo): o espaço que a luz percorre no vácuo em um ano (~9,46 trilhões de km)',
+            en: 'A unit of distance (not time): how far light travels through a vacuum in one year (~9.46 trillion km)',
         },
     },
     {
         term: { pt: 'Unidade Astronômica', en: 'Astronomical Unit' },
         symbol: 'UA / AU',
         definition: {
-            pt: 'Distância média entre a Terra e o Sol (~149,6 milhões de km), usada para escalas dentro de sistemas planetários e horizontes de buracos negros gigantes.',
-            en: 'Average Earth–Sun distance (~149.6 million km), used for planetary-system scales and ultramassive black hole horizons.',
+            pt: 'Distância média entre a Terra e o Sol (~149,6 milhões de km), usada para escalas dentro de sistemas planetários e horizontes de buracos negros gigantes',
+            en: 'Average Earth–Sun distance (~149.6 million km), used for planetary-system scales and ultramassive black hole horizons',
         },
     },
     {
         term: { pt: 'Magnitude aparente', en: 'Apparent magnitude' },
         symbol: 'mᵥ',
         definition: {
-            pt: 'Escala logarítmica invertida de brilho visto da Terra: quanto menor (ou mais negativo) o número, mais brilhante o objeto. O olho nu alcança até ~6.',
-            en: 'An inverted logarithmic brightness scale as seen from Earth: lower (or negative) numbers mean brighter objects. The naked eye reaches about ~6.',
+            pt: 'Escala logarítmica invertida de brilho visto da Terra: quanto menor (ou mais negativo) o número, mais brilhante o objeto. O olho nu alcança até ~6',
+            en: 'An inverted logarithmic brightness scale as seen from Earth: lower (or negative) numbers mean brighter objects. The naked eye reaches about ~6',
         },
     },
     {
         term: { pt: 'Paralaxe', en: 'Parallax' },
         symbol: 'mas',
         definition: {
-            pt: 'Pequeno deslocamento aparente de uma estrela próxima quando a Terra muda de lado na órbita ao redor do Sol — permite medir distâncias diretamente por trigonometria.',
-            en: 'Tiny apparent shift of a nearby star as Earth orbits the Sun — letting astronomers measure distances directly by trigonometry.',
+            pt: 'Pequeno deslocamento aparente de uma estrela próxima quando a Terra muda de lado na órbita ao redor do Sol — permite medir distâncias diretamente por trigonometria',
+            en: 'Tiny apparent shift of a nearby star as Earth orbits the Sun — letting astronomers measure distances directly by trigonometry',
         },
     },
     {
         term: { pt: 'Desvio para o vermelho (Redshift)', en: 'Redshift' },
         symbol: 'z',
         definition: {
-            pt: 'Estiramento do comprimento de onda da luz causado pela expansão do Universo. Quanto maior z, mais distante e mais jovem era o Universo quando a luz partiu.',
-            en: 'Stretching of light’s wavelength caused by cosmic expansion. Higher z means farther away and further back in cosmic time.',
+            pt: 'Estiramento do comprimento de onda da luz causado pela expansão do Universo. Quanto maior z, mais distante e mais jovem era o Universo quando a luz partiu',
+            en: 'Stretching of light’s wavelength caused by cosmic expansion. Higher z means farther away and further back in cosmic time',
         },
     },
     {
         term: { pt: 'Campo de Visão (FOV)', en: 'Field of View (FOV)' },
         symbol: '°',
         definition: {
-            pt: 'Largura angular do recorte do céu exibido na imagem. Para comparação, a Lua cheia ocupa cerca de 0,5° no céu.',
-            en: 'Angular width of the sky patch shown in an image. For reference, the full Moon spans roughly 0.5° across.',
+            pt: 'Largura angular do recorte do céu exibido na imagem. Para comparação, a Lua cheia ocupa cerca de 0,5° no céu',
+            en: 'Angular width of the sky patch shown in an image. For reference, the full Moon spans roughly 0.5° across',
         },
     },
     {
         term: { pt: 'FITS & HiPS', en: 'FITS & HiPS' },
         symbol: 'CDS',
         definition: {
-            pt: 'FITS é o formato científico padrão de imagens astronômicas (guarda fluxo real e coordenadas); HiPS é o mosaico hierárquico usado pelo CDS para recortar qualquer ponto do céu.',
-            en: 'FITS is the scientific standard for astronomical imagery (preserving real flux and coordinates); HiPS is the hierarchical sky tiling used by CDS.',
+            pt: 'FITS é o formato científico padrão de imagens astronômicas (guarda fluxo real e coordenadas); HiPS é o mosaico hierárquico usado pelo CDS para recortar qualquer ponto do céu',
+            en: 'FITS is the scientific standard for astronomical imagery (preserving real flux and coordinates); HiPS is the hierarchical sky tiling used by CDS',
         },
     },
     {
         term: { pt: 'Raio de Schwarzschild', en: 'Schwarzschild radius' },
         symbol: 'rₛ',
         definition: {
-            pt: 'O raio do horizonte de eventos de um buraco negro sem rotação — a fronteira a partir da qual a velocidade de escape supera a da luz.',
-            en: 'The event-horizon radius of a non-rotating black hole — the boundary where escape velocity exceeds the speed of light.',
+            pt: 'O raio do horizonte de eventos de um buraco negro sem rotação — a fronteira a partir da qual a velocidade de escape supera a da luz',
+            en: 'The event-horizon radius of a non-rotating black hole — the boundary where escape velocity exceeds the speed of light',
         },
     },
     {
         term: { pt: 'Massa Solar & Raio Solar', en: 'Solar Mass & Solar Radius' },
-        symbol: 'M☉ / R☉',
+        symbol: 'M☉/R☉',
         definition: {
-            pt: 'Réguas padrão da astrofísica baseadas no nosso Sol (1 M☉ ≈ 1,99 × 10³⁰ kg; 1 R☉ ≈ 696.340 km).',
-            en: 'Standard astrophysical yardsticks anchored to our Sun (1 M☉ ≈ 1.99 × 10³⁰ kg; 1 R☉ ≈ 696,340 km).',
+            pt: 'Réguas padrão da astrofísica baseadas no nosso Sol (1 M☉ ≈ 1,99 × 10³⁰ kg; 1 R☉ ≈ 696.340 km)',
+            en: 'Standard astrophysical yardsticks anchored to our Sun (1 M☉ ≈ 1.99 × 10³⁰ kg; 1 R☉ ≈ 696,340 km)',
         },
     },
 ];
@@ -112,7 +112,7 @@ export default function LearnGlossary() {
             <Head title={locale === 'pt' ? 'Glossário · Caderno' : 'Glossary · Field Guide'} />
 
             <main className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
-                <header className="max-w-3xl">
+                <header>
                     <div className="inline-flex items-center gap-2 border-2 border-ink bg-paper px-3 py-1 font-mono text-xs tracking-[0.12em] text-raspberry shadow-brutal-sm">
                         <span>05 · {locale === 'pt' ? 'Vocabulário do observatório' : 'Observatory vocabulary'}</span>
                     </div>

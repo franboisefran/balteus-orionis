@@ -46,7 +46,7 @@ export default function ExpeditionsIndex({ expeditions }: ExpeditionsIndexProps)
             <Head title={locale === 'pt' ? 'Expedições' : 'Expeditions'} />
 
             <main className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
-                <header className="max-w-3xl">
+                <header>
                     <div className="inline-flex items-center gap-2 border-2 border-ink bg-paper px-3 py-1 font-mono text-xs tracking-[0.12em] text-cobalt shadow-brutal-sm">
                         <span>δ ORI · Mintaka</span>
                     </div>

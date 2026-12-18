@@ -219,7 +219,7 @@ export default function DarkroomViewer({ object, telemetry, locale }: DarkroomVi
                         onPointerMove={handleSplitPointerMove}
                         onPointerUp={handleSplitPointerUp}
                         onPointerCancel={handleSplitPointerUp}
-                        className={`relative flex aspect-[4/3] w-full select-none items-center justify-center overflow-hidden border border-gridline bg-chamber ${
+                        className={`relative flex aspect-4/3 w-full select-none items-center justify-center overflow-hidden border border-gridline bg-chamber ${
                             effectiveMode === 'split' ? 'cursor-ew-resize touch-none' : ''
                         }`}
                     >
@@ -360,7 +360,7 @@ export default function DarkroomViewer({ object, telemetry, locale }: DarkroomVi
 
                     {effectiveMode === 'blend' && compareLayer && (
                         <div className="flex flex-wrap items-center justify-between gap-3 border border-gridline bg-chamber px-4 py-2.5 font-mono text-xs text-starlight/80">
-                            <div className="flex min-w-[200px] flex-1 items-center gap-3">
+                            <div className="flex min-w-50 flex-1 items-center gap-3">
                                 <span className="text-emerald">
                                     {locale === 'pt' ? 'Opacidade B' : 'Overlay B'}
                                 </span>

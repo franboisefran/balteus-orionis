@@ -20,8 +20,8 @@ const SOURCES: SourceEntry[] = [
         category: 'catalog',
         tag: 'Estrasburgo · HiPS2FITS',
         description: {
-            pt: 'Centro de Dados Astronômicos de Estrasburgo — base oficial de coordenadas, classificações espectrais e recortes FITS/HiPS usados no pipeline do Balteus Orionis.',
-            en: 'Strasbourg Astronomical Data Center — authoritative hub for coordinates, spectral types, and HiPS2FITS sky cutouts powering our pipeline.',
+            pt: 'Centro de Dados Astronômicos de Estrasburgo — base oficial de coordenadas, classificações espectrais e recortes FITS/HiPS usados no pipeline do Balteus Orionis',
+            en: 'Strasbourg Astronomical Data Center — authoritative hub for coordinates, spectral types, and HiPS2FITS sky cutouts powering our pipeline',
         },
     },
     {
@@ -30,8 +30,8 @@ const SOURCES: SourceEntry[] = [
         category: 'agency',
         tag: 'NASA',
         description: {
-            pt: 'Portal oficial de astrofísica da NASA com artigos revisados, missões ativas (Webb, Hubble, Chandra, Roman) e visualizações abertas.',
-            en: 'NASA’s official astrophysics portal featuring peer-reviewed explainers, active missions (Webb, Hubble, Chandra, Roman), and open visuals.',
+            pt: 'Portal oficial de astrofísica da NASA com artigos revisados, missões ativas (Webb, Hubble, Chandra, Roman) e visualizações abertas',
+            en: 'NASA’s official astrophysics portal featuring peer-reviewed explainers, active missions (Webb, Hubble, Chandra, Roman), and open visuals',
         },
     },
     {
@@ -40,8 +40,8 @@ const SOURCES: SourceEntry[] = [
         category: 'observatory',
         tag: 'Sol em tempo real',
         description: {
-            pt: 'Imagens diárias em múltiplas bandas ópticas e ultravioleta extremo do Sol — fonte direta das camadas solares do nosso Atlas.',
-            en: 'Daily multi-wavelength optical and extreme-UV imagery of the Sun — direct source of our Atlas solar layers.',
+            pt: 'Imagens diárias em múltiplas bandas ópticas e ultravioleta extremo do Sol — fonte direta das camadas solares do nosso Atlas',
+            en: 'Daily multi-wavelength optical and extreme-UV imagery of the Sun — direct source of our Atlas solar layers',
         },
     },
     {
@@ -50,8 +50,8 @@ const SOURCES: SourceEntry[] = [
         category: 'observatory',
         tag: 'JWST · HST',
         description: {
-            pt: 'Arquivo europeu do Telescópio Espacial James Webb e do Hubble, com imagens em altíssima resolução em domínio aberto e notas científicas.',
-            en: 'European Space Agency archives for JWST and Hubble, offering full-resolution open-license imagery and science releases.',
+            pt: 'Arquivo europeu do Telescópio Espacial James Webb e do Hubble, com imagens em altíssima resolução em domínio aberto e notas científicas',
+            en: 'European Space Agency archives for JWST and Hubble, offering full-resolution open-license imagery and science releases',
         },
     },
     {
@@ -60,8 +60,8 @@ const SOURCES: SourceEntry[] = [
         category: 'observatory',
         tag: 'Atacama · VLT / ALMA',
         description: {
-            pt: 'Observatórios no deserto do Atacama (VLT, ALMA, ELT) com excelente acervo de fotos do céu do hemisfério sul e vídeos explicativos.',
-            en: 'Atacama Desert observatories (VLT, ALMA, ELT) featuring outstanding southern-sky imagery and science explainers.',
+            pt: 'Observatórios no deserto do Atacama (VLT, ALMA, ELT) com excelente acervo de fotos do céu do hemisfério sul e vídeos explicativos',
+            en: 'Atacama Desert observatories (VLT, ALMA, ELT) featuring outstanding southern-sky imagery and science explainers',
         },
     },
     {
@@ -70,8 +70,8 @@ const SOURCES: SourceEntry[] = [
         category: 'observatory',
         tag: 'Raios-X · Harvard/SAO',
         description: {
-            pt: 'Referência mundial em astronomia de raios-X: buracos negros, supernovas, aglomerados de galáxias e composições multi-espectro.',
-            en: 'World reference in X-ray astronomy: black holes, supernova remnants, galaxy clusters, and multi-wavelength composites.',
+            pt: 'Referência mundial em astronomia de raios-X: buracos negros, supernovas, aglomerados de galáxias e composições multi-espectro',
+            en: 'World reference in X-ray astronomy: black holes, supernova remnants, galaxy clusters, and multi-wavelength composites',
         },
     },
     {
@@ -80,8 +80,8 @@ const SOURCES: SourceEntry[] = [
         category: 'catalog',
         tag: 'Caltech · Galáxias & Quasares',
         description: {
-            pt: 'Base científica de referência para redshifts, distâncias extragalácticas, galáxias e quasares como TON 618 e 3C 273.',
-            en: 'Reference scientific database for redshifts, extragalactic distances, galaxies, and quasars such as TON 618 and 3C 273.',
+            pt: 'Base científica de referência para redshifts, distâncias extragalácticas, galáxias e quasares como TON 618 e 3C 273',
+            en: 'Reference scientific database for redshifts, extragalactic distances, galaxies, and quasars such as TON 618 and 3C 273',
         },
     },
     {
@@ -90,8 +90,8 @@ const SOURCES: SourceEntry[] = [
         category: 'agency',
         tag: 'Nomenclatura oficial',
         description: {
-            pt: 'Entidade responsável pelas 88 constelações oficiais, nomes próprios de estrelas (como Betelgeuse, Rigel e Polaris) e padrões internacionais.',
-            en: 'Authority defining the 88 official constellations, proper star names (Betelgeuse, Rigel, Polaris), and international standards.',
+            pt: 'Entidade responsável pelas 88 constelações oficiais, nomes próprios de estrelas (como Betelgeuse, Rigel e Polaris) e padrões internacionais',
+            en: 'Authority defining the 88 official constellations, proper star names (Betelgeuse, Rigel, Polaris), and international standards',
         },
     },
     {
@@ -100,8 +100,8 @@ const SOURCES: SourceEntry[] = [
         category: 'education',
         tag: 'PT-BR · Divulgação & Pesquisa',
         description: {
-            pt: 'Instituição brasileira de pesquisa em astronomia, astrofísica e geofísica com materiais didáticos e transmissões abertas em português.',
-            en: 'Brazil’s national research institution in astronomy and astrophysics, offering public outreach and educational materials in Portuguese.',
+            pt: 'Instituição brasileira de pesquisa em astronomia, astrofísica e geofísica com materiais didáticos e transmissões abertas em português',
+            en: 'Brazil’s national research institution in astronomy and astrophysics, offering public outreach and educational materials in Portuguese',
         },
     },
     {
@@ -110,8 +110,8 @@ const SOURCES: SourceEntry[] = [
         category: 'education',
         tag: 'Diário desde 1995',
         description: {
-            pt: 'Uma imagem astronômica diferente por dia explicada por astrônomos profissionais, com arquivo pesquisável de mais de 30 anos.',
-            en: 'A different astronomical image every day explained by professional astronomers, backed by a 30+ year searchable archive.',
+            pt: 'Uma imagem astronômica diferente por dia explicada por astrônomos profissionais, com arquivo pesquisável de mais de 30 anos',
+            en: 'A different astronomical image every day explained by professional astronomers, backed by a 30+ year searchable archive',
         },
     },
 ];
@@ -137,7 +137,7 @@ export default function LearnSources() {
             <Head title={locale === 'pt' ? 'Fontes & enciclopédia · Caderno' : 'Sources & encyclopedia · Field Guide'} />
 
             <main className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
-                <header className="max-w-3xl">
+                <header>
                     <div className="inline-flex items-center gap-2 border-2 border-ink bg-paper px-3 py-1 font-mono text-xs tracking-[0.12em] text-cobalt shadow-brutal-sm">
                         <span>03 · {locale === 'pt' ? 'Enciclopédia & referências' : 'Encyclopedia & references'}</span>
                     </div>
@@ -148,8 +148,8 @@ export default function LearnSources() {
 
                     <p className="mt-3 font-display text-lg font-semibold text-ink/85">
                         {locale === 'pt'
-                            ? 'Diretório curado das agências, observatórios e bases científicas de onde vêm os dados reais da astronomia moderna.'
-                            : 'Curated directory of the agencies, observatories, and scientific catalogs behind modern astronomy.'}
+                            ? 'Diretório curado das agências, observatórios e bases científicas de onde vêm os dados reais da astronomia moderna'
+                            : 'Curated directory of the agencies, observatories, and scientific catalogs behind modern astronomy'}
                     </p>
                 </header>
 

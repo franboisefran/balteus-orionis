@@ -58,13 +58,13 @@ export default function Home() {
                     Balteus Orionis
                 </h1>
 
-                <p className="mt-4 max-w-2xl font-display text-xl font-semibold text-ink/90 sm:text-2xl">
+                <p className="mt-4 max-w-4xl font-display text-xl font-semibold text-ink/90 sm:text-2xl">
                     {locale === 'pt'
                         ? 'Onde o universo faz sentido — e de vez em quando explode'
                         : 'Where the universe makes sense — and occasionally explodes'}
                 </p>
 
-                <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
+                <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted">
                     {locale === 'pt'
                         ? 'Um atlas vivo de nebulosas, estrelas e buracos negros. Astrofísica de verdade, construída em camadas de profundidade.'
                         : 'A living atlas of nebulae, stars, and black holes. Real astrophysics, built in layers of depth.'}
