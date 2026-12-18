@@ -1,0 +1,82 @@
+{
+  "slug": "sun",
+  "target_query": "Sol",
+  "pipeline_name": "sdo_solar_v1",
+  "fov_deg": 0.53,
+  "started_at": "2026-12-18T02:26:30.997349+00:00",
+  "finished_at": "2026-12-18T02:26:37.254037+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "SDO HMI",
+      "instrument": "HMI Continuum",
+      "wavelength_label": "6173 Å · Óptico",
+      "title": {
+        "pt": "Fotosfera (SDO HMI)",
+        "en": "Photosphere (SDO HMI)"
+      },
+      "description": {
+        "pt": "Superfície visível do Sol a ~5.778 K, revelando manchas solares e regiões magneticamente ativas",
+        "en": "Visible surface of the Sun at ~5,778 K, revealing sunspots and magnetically active regions"
+      },
+      "image_path": "/media/atlas/sun/optical-sdo-hmi.webp",
+      "fits_source_url": "https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_HMIIC.jpg",
+      "credit": "NASA / SDO and the AIA, EVE, and HMI science teams",
+      "sort_order": 1
+    },
+    {
+      "band": "ultraviolet",
+      "mission": "SDO AIA 304",
+      "instrument": "AIA 304 Å",
+      "wavelength_label": "304 Å · EUV (50.000 K)",
+      "title": {
+        "pt": "Cromosfera e proeminências (304 Å)",
+        "en": "Chromosphere & prominences (304 Å)"
+      },
+      "description": {
+        "pt": "Luz emitida por hélio ionizado na cromosfera e região de transição, destacando filamentos e ejeções na borda solar",
+        "en": "Light emitted by ionized helium in the chromosphere and transition region, highlighting filaments and limb prominences"
+      },
+      "image_path": "/media/atlas/sun/uv-sdo-aia304.webp",
+      "fits_source_url": "https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0304.jpg",
+      "credit": "NASA / SDO and the AIA, EVE, and HMI science teams",
+      "sort_order": 2
+    },
+    {
+      "band": "ultraviolet",
+      "mission": "SDO AIA 171",
+      "instrument": "AIA 171 Å",
+      "wavelength_label": "171 Å · EUV (600.000 K)",
+      "title": {
+        "pt": "Arcos coronais (171 Å)",
+        "en": "Coronal loops (171 Å)"
+      },
+      "description": {
+        "pt": "Corona solar silenciosa dominada por ferro altamente ionizado (Fe IX), desenhando arcos magnéticos gigantes",
+        "en": "Quiet solar corona dominated by highly ionized iron (Fe IX), tracing giant magnetic loops"
+      },
+      "image_path": "/media/atlas/sun/uv-sdo-aia171.webp",
+      "fits_source_url": "https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0171.jpg",
+      "credit": "NASA / SDO and the AIA, EVE, and HMI science teams",
+      "sort_order": 3
+    },
+    {
+      "band": "ultraviolet",
+      "mission": "SDO AIA 94",
+      "instrument": "AIA 94 Å",
+      "wavelength_label": "94 Å · EUV (6.000.000 K)",
+      "title": {
+        "pt": "Regiões de flares extremos (94 Å)",
+        "en": "Extreme flare regions (94 Å)"
+      },
+      "description": {
+        "pt": "Plasma superaquecido acima de 6 milhões de Kelvin (Fe XVIII), destacando núcleos ativos e erupções solares",
+        "en": "Superheated plasma above 6 million Kelvin (Fe XVIII), isolating active cores and solar flares"
+      },
+      "image_path": "/media/atlas/sun/uv-sdo-aia94.webp",
+      "fits_source_url": "https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0094.jpg",
+      "credit": "NASA / SDO and the AIA, EVE, and HMI science teams",
+      "sort_order": 4
+    }
+  ]
+}

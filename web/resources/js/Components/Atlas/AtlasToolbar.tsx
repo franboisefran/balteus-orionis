@@ -294,19 +294,20 @@ export default function AtlasToolbar({
                 </div>
             )}
 
-            {/* Pílulas de tipo abaixo da barra escura, logo acima dos cards */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-2">
+            {/* Pílulas de tipo abaixo da barra escura */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex flex-wrap gap-1.5">
                     <button
                         type="button"
                         onClick={() => onTypeChange('all')}
-                        className={`cursor-pointer border-2 border-ink px-3.5 py-1.5 font-mono text-xs transition-all ${
+                        className={`cursor-pointer border-2 border-ink px-2.5 py-1 font-mono text-[11px] leading-tight transition-all ${
                             selectedType === 'all'
-                                ? 'bg-raspberry text-paper shadow-brutal-sm'
+                                ? 'bg-raspberry font-semibold text-paper shadow-brutal-sm'
                                 : 'bg-paper text-ink hover:-translate-y-0.5 hover:shadow-brutal-sm'
                         }`}
                     >
-                        {locale === 'pt' ? 'Todos' : 'All'} ({totalCount})
+                        <span>{locale === 'pt' ? 'Todos' : 'All'}</span>
+                        <span className="ml-1 opacity-75">({totalCount})</span>
                     </button>
 
                     {availableTypes.map(([type, count]) => (
@@ -314,18 +315,19 @@ export default function AtlasToolbar({
                             key={type}
                             type="button"
                             onClick={() => onTypeChange(type)}
-                            className={`cursor-pointer border-2 border-ink px-3.5 py-1.5 font-mono text-xs transition-all ${
+                            className={`cursor-pointer border-2 border-ink px-2.5 py-1 font-mono text-[11px] leading-tight transition-all ${
                                 selectedType === type
-                                    ? 'bg-raspberry text-paper shadow-brutal-sm'
+                                    ? 'bg-raspberry font-semibold text-paper shadow-brutal-sm'
                                     : 'bg-paper text-ink hover:-translate-y-0.5 hover:shadow-brutal-sm'
                             }`}
                         >
-                            {pickLocale(OBJECT_TYPE_PLURAL_LABELS[type], locale)} ({count})
+                            <span>{pickLocale(OBJECT_TYPE_PLURAL_LABELS[type], locale)}</span>
+                            <span className="ml-1 opacity-75">({count})</span>
                         </button>
                     ))}
                 </div>
 
-                <div className="flex items-center gap-3 font-mono text-xs text-muted">
+                <div className="flex shrink-0 items-center gap-2.5 font-mono text-[11px] text-muted">
                     <span>
                         {filteredCount}{' '}
                         {locale === 'pt'

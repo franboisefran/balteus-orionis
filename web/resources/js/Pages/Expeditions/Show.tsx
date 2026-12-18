@@ -8,16 +8,22 @@ import {
     type Locale,
     type SharedPageProps,
 } from '../../lib/i18n';
-import type { Expedition } from '../../types/domain';
+import type { BrandAccent, Expedition } from '../../types/domain';
 
 interface ExpeditionShowProps {
     expedition: Expedition;
 }
 
+const ACCENT_TEXT: Record<BrandAccent, string> = {
+    cobalt: 'text-cobalt',
+    emerald: 'text-emerald',
+    raspberry: 'text-raspberry',
+    amber: 'text-amber-ink',
+};
+
 export default function ExpeditionShow({ expedition }: ExpeditionShowProps) {
     const { props } = usePage<SharedPageProps>();
     const locale: Locale = props.locale === 'en' ? 'en' : 'pt';
-    const isCosmicScale = expedition.category === 'cosmic_scale';
     const expeditionTitle = pickLocale(expedition.title, locale);
 
     return (
@@ -37,7 +43,7 @@ export default function ExpeditionShow({ expedition }: ExpeditionShowProps) {
                     <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                         <span
                             className={`border-2 border-ink bg-paper px-2.5 py-0.5 font-medium shadow-brutal-sm ${
-                                isCosmicScale ? 'text-emerald' : 'text-cobalt'
+                                ACCENT_TEXT[expedition.accent]
                             }`}
                         >
                             {pickLocale(EXPEDITION_CATEGORY_LABELS[expedition.category], locale)}

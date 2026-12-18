@@ -40,7 +40,9 @@ const OBJECT_TYPES: CelestialObjectType[] = [
     'nebula',
     'supernova_remnant',
     'star',
+    'star_system',
     'black_hole',
+    'quasar',
     'galaxy',
     'star_cluster',
 ];

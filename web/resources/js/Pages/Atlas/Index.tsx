@@ -113,7 +113,8 @@ export default function AtlasIndex({ objects }: AtlasIndexProps) {
             }
         }
 
-        return Array.from(map.values())
+       return Array.from(map.values())
+            .filter((item) => item.count > 1)
             .sort((a, b) => a.minOrder - b.minOrder || a.mission.localeCompare(b.mission))
             .map(({ mission, band, count }) => ({ mission, band, count }));
     }, [objects]);
@@ -250,8 +251,8 @@ export default function AtlasIndex({ objects }: AtlasIndexProps) {
                         </p>
                         <p className="mt-2 font-mono text-xs text-muted">
                             {locale === 'pt'
-                                ? 'Tente outro termo de busca ou remova um dos filtros ativos.'
-                                : 'Try a different search term or clear one of the active filters.'}
+                                ? 'Tente outro termo de busca ou remova um dos filtros ativos'
+                                : 'Try a different search term or clear one of the active filters'}
                         </p>
                         <button
                             type="button"

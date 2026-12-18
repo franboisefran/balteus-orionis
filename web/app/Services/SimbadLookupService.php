@@ -518,11 +518,15 @@ class SimbadLookupService
             return CelestialObjectType::BlackHole;
         }
 
+        if (in_array($code, ['QSO', 'QSO?', 'Bla', 'BLL'], true) || str_contains($lower, 'quasar')) {
+            return CelestialObjectType::Quasar;
+        }
+
         $galaxyCodes = [
             'G', 'GiC', 'GiG', 'GiP', 'BiC', 'IG', 'PaG', 'rG', 'H2G', 'LSB',
-            'AGN', 'AG?', 'QSO', 'Sy1', 'Sy2', 'SyG', 'LIN', 'BCl', 'EmG', 'SBG',
+            'AGN', 'AG?', 'Sy1', 'Sy2', 'SyG', 'LIN', 'BCl', 'EmG', 'SBG',
         ];
-        if (in_array($code, $galaxyCodes, true) || str_contains($lower, 'galaxy') || str_contains($lower, 'quasar')) {
+        if (in_array($code, $galaxyCodes, true) || str_contains($lower, 'galaxy')) {
             return CelestialObjectType::Galaxy;
         }
 
@@ -534,6 +538,11 @@ class SimbadLookupService
         $nebulaCodes = ['Neb', 'HII', 'PN', 'PN?', 'RNe', 'DNe', 'Cld', 'MoC', 'SFR', 'HH', 'ISM', 'GNe', 'BNe'];
         if (in_array($code, $nebulaCodes, true) || str_contains($lower, 'nebula') || str_contains($lower, 'cloud')) {
             return CelestialObjectType::Nebula;
+        }
+
+        $systemCodes = ['**', 'SB*', 'EB*', 'Sy*', 'Al*', 'bL*', 'WU*'];
+        if (in_array($code, $systemCodes, true) || str_contains($lower, 'binary') || str_contains($lower, 'double')) {
+            return CelestialObjectType::StarSystem;
         }
 
         return CelestialObjectType::Star;

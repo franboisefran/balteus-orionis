@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\Http\Controllers\AtlasController;
 use App\Http\Controllers\ExpeditionController;
 use App\Http\Controllers\GenesisController;
+use App\Http\Controllers\LearnController;
+use App\Http\Controllers\NasaGalleryController;
 use App\Http\Controllers\Studio\AuthController;
 use App\Http\Controllers\Studio\CelestialObjectController;
 use App\Http\Controllers\Studio\SimbadLookupController;
@@ -72,3 +74,12 @@ Route::post('/locale', function (Request $request): RedirectResponse {
 
     return back();
 })->name('locale.update');
+
+Route::prefix('learn')->name('learn.')->group(function (): void {
+    Route::get('/bodies', [LearnController::class, 'bodies'])->name('bodies');
+    Route::get('/spectrum', [LearnController::class, 'spectrum'])->name('spectrum');
+    Route::get('/sources', [LearnController::class, 'sources'])->name('sources');
+    Route::get('/gallery', [LearnController::class, 'gallery'])->name('gallery');
+    Route::get('/gallery/search', [NasaGalleryController::class, 'search'])->name('gallery.search');
+    Route::get('/glossary', [LearnController::class, 'glossary'])->name('glossary');
+});

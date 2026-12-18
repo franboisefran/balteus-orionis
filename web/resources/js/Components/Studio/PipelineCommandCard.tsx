@@ -11,7 +11,9 @@ const DEFAULT_FOV: Record<CelestialObjectType, string> = {
     nebula: '0.6',
     supernova_remnant: '0.25',
     star: '0.35',
+    star_system: '0.35',
     black_hole: '0.25',
+    quasar: '0.15',
     galaxy: '0.6',
     star_cluster: '0.8',
 };

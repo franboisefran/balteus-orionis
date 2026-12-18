@@ -11,6 +11,11 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        $this->call(BalteusSeeder::class);
+        $this->call([
+            BalteusSeeder::class,
+            AtlasExpansionSeeder::class,
+            AtlasCosmicExpansionSeeder::class,
+            GenesisExpeditionsExpansionSeeder::class,
+        ]);
     }
 }

@@ -1,0 +1,100 @@
+{
+  "pipeline_name": "hips_multispectral_v1",
+  "slug": "stephenson-2-18",
+  "target_query": "Stephenson 2-18",
+  "fov_deg": 0.25,
+  "started_at": "2026-12-18T02:40:30.683108+00:00",
+  "finished_at": "2026-12-18T02:42:29.678312+00:00",
+  "target": {
+    "query": "Stephenson 2-18",
+    "ra_deg": 279.7599,
+    "dec_deg": -6.0373,
+    "simbad_main_id": null,
+    "simbad_otype": null
+  },
+  "layers": [
+    {
+      "key": "optical",
+      "band": "optical",
+      "mission": "DSS2",
+      "instrument": "Digitized Sky Survey",
+      "wavelength_label": "400–700 nm",
+      "title": {
+        "pt": "Luz visível (DSS2)",
+        "en": "Visible light (DSS2)"
+      },
+      "description": {
+        "pt": "Emissão óptica capturada por placas fotográficas digitalizadas, destacando nuvens de gás ionizado e a silhueta da poeira fria.",
+        "en": "Optical emission from digitized sky survey plates, highlighting ionized gas clouds and silhouettes of cold dust."
+      },
+      "image_path": "/media/atlas/stephenson-2-18/optical.webp",
+      "fits_source_url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&ra=279.7599&dec=-6.0373&fov=0.25&width=1200&height=900&projection=TAN&format=png",
+      "credit": "CDS / STScI / Digitized Sky Survey 2",
+      "sort_order": 1,
+      "fits_stats": {
+        "mode": "hips_color_png",
+        "width": 1200,
+        "height": 900
+      }
+    },
+    {
+      "key": "infrared_mid",
+      "band": "infrared",
+      "mission": "AllWISE",
+      "instrument": "WISE W1–W4",
+      "wavelength_label": "3,4–22 μm",
+      "title": {
+        "pt": "Infravermelho médio (AllWISE)",
+        "en": "Mid-infrared (AllWISE)"
+      },
+      "description": {
+        "pt": "Mapeia o brilho térmico da própria poeira aquecida por estrelas massivas e frentes de fotodissociação.",
+        "en": "Maps the thermal glow of dust heated by massive stars and photodissociation fronts."
+      },
+      "image_path": "/media/atlas/stephenson-2-18/infrared_mid.webp",
+      "fits_source_url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FallWISE%2Fcolor&ra=279.7599&dec=-6.0373&fov=0.25&width=1200&height=900&projection=TAN&format=png",
+      "credit": "NASA / JPL-Caltech / UCLA (AllWISE)",
+      "sort_order": 3,
+      "fits_stats": {
+        "mode": "hips_color_png",
+        "width": 1200,
+        "height": 900
+      }
+    },
+    {
+      "key": "radio",
+      "band": "radio",
+      "mission": "NVSS",
+      "instrument": "VLA",
+      "wavelength_label": "21 cm · 1,4 GHz",
+      "title": {
+        "pt": "Rádio em 1,4 GHz (NVSS)",
+        "en": "1.4 GHz radio (NVSS)"
+      },
+      "description": {
+        "pt": "Detecta emissão síncrotron e gás ionizado livre de extinção por poeira, revelando choques e ventos relativísticos.",
+        "en": "Detects synchrotron emission and ionized gas free from dust extinction, tracing shocks and relativistic winds."
+      },
+      "image_path": "/media/atlas/stephenson-2-18/radio.webp",
+      "fits_source_url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FNVSS&ra=279.7599&dec=-6.0373&fov=0.25&width=1200&height=900&projection=TAN&format=fits",
+      "credit": "NRAO / VLA Sky Survey (NVSS)",
+      "sort_order": 4,
+      "fits_stats": {
+        "axes": [
+          900,
+          1200
+        ],
+        "mode": "scientific_2d_asinh",
+        "valid_fraction": 1.0,
+        "flux_min": -0.017557,
+        "flux_median": -0.000285,
+        "flux_max": 0.346186,
+        "stretch_vmin": -0.014903,
+        "stretch_vmax": 0.247896,
+        "width": 1200,
+        "height": 900,
+        "pixel_scale_arcsec": 0.75
+      }
+    }
+  ]
+}

@@ -118,6 +118,50 @@ export default function ExpeditionsIndex({ expeditions }: ExpeditionsIndexProps)
                                                 />
                                                 <circle cx="52" cy="20" r="3" fill="#38BDF8" />
                                             </svg>
+                                        ) : expedition.category === 'relativistic_time' ? (
+                                            <svg viewBox="0 0 64 40" className="h-10 w-16 shrink-0" aria-hidden="true">
+                                                <path
+                                                    d="M 8 20 L 56 6 M 8 20 L 56 34"
+                                                    stroke="rgba(217,56,120,0.35)"
+                                                    strokeWidth="1"
+                                                    fill="none"
+                                                />
+                                                <line
+                                                    x1="8"
+                                                    y1="20"
+                                                    x2="54"
+                                                    y2="20"
+                                                    stroke="#D93878"
+                                                    strokeWidth="1.8"
+                                                    strokeDasharray="3 3"
+                                                />
+                                                <circle cx="10" cy="20" r="3" fill="#E8ECF4" />
+                                                <circle cx="34" cy="20" r="2.5" fill="#D93878" />
+                                                <circle cx="54" cy="20" r="4" fill="none" stroke="#D93878" strokeWidth="1.5" />
+                                            </svg>
+                                        ) : expedition.category === 'stellar_death' ? (
+                                            <svg viewBox="0 0 64 40" className="h-10 w-16 shrink-0" aria-hidden="true">
+                                                <circle
+                                                    cx="32"
+                                                    cy="20"
+                                                    r="16"
+                                                    fill="none"
+                                                    stroke="#D93878"
+                                                    strokeOpacity="0.65"
+                                                    strokeDasharray="4 3"
+                                                    strokeWidth="1.5"
+                                                />
+                                                <circle
+                                                    cx="32"
+                                                    cy="20"
+                                                    r="9"
+                                                    fill="#FF5C9E"
+                                                    fillOpacity="0.2"
+                                                    stroke="#F59E0B"
+                                                    strokeWidth="1.2"
+                                                />
+                                                <circle cx="32" cy="20" r="2.8" fill="#FFF3D6" />
+                                            </svg>
                                         ) : (
                                             <svg viewBox="0 0 64 40" className="h-10 w-16 shrink-0" aria-hidden="true">
                                                 <circle

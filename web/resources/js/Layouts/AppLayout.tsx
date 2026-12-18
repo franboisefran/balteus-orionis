@@ -1,6 +1,7 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import type { PropsWithChildren } from 'react';
 import type { Locale, SharedPageProps } from '../lib/i18n';
+import LearnSidebar from '../Components/Learn/LearnSidebar';
 
 interface NavItem {
     label: Record<Locale, string>;
@@ -23,7 +24,7 @@ const NAV_ITEMS: NavItem[] = [
         href: '/genesis',
         matchPrefix: '/genesis',
         star: 'ε',
-        starColor: 'text-amber-ink'
+        starColor: 'text-amber-ink',
     },
     {
         label: { pt: 'Expedições', en: 'Expeditions' },
@@ -47,20 +48,13 @@ export default function AppLayout({ children }: PropsWithChildren) {
         <div className="flex min-h-screen flex-col bg-cream text-ink">
             <header className="sticky top-0 z-30 border-b-2 border-ink bg-cream">
                 <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3.5">
-                    <Link href="/" className="group flex items-center gap-3">
-                        <img
-                            src="/brand/balteus-icon-transparent-light-raspberry.svg"
-                            alt="Balteus Orionis"
-                            className="h-8 w-8 transition-transform group-hover:scale-105"
-                        />
-                        <div className="leading-none">
-                            <span className="block font-editorial text-lg font-bold tracking-tight text-ink">
-                                Balteus Orionis
-                            </span>
-                            <span className="mt-0.5 block font-mono text-[10px] tracking-[0.18em] text-raspberry">
-                                δ · ε · ζ ORI
-                            </span>
-                        </div>
+                    <Link href="/" className="group leading-none">
+                        <span className="block font-editorial text-lg font-bold tracking-tight text-ink transition-colors group-hover:text-raspberry">
+                            Balteus Orionis
+                        </span>
+                        <span className="mt-0.5 block font-mono text-[10px] tracking-[0.18em] text-raspberry">
+                            δ · ε · ζ ORI
+                        </span>
                     </Link>
 
                     <nav aria-label="Principal" className="flex items-center gap-1 sm:gap-2">
@@ -71,43 +65,62 @@ export default function AppLayout({ children }: PropsWithChildren) {
                                 <Link
                                     key={item.star}
                                     href={item.href}
-                                    className={`inline-flex items-center gap-1.5 border-2 px-3 py-1.5 font-display text-sm font-semibold transition-all ${
+                                    className={`inline-flex items-center gap-2 border-2 px-3 py-1.5 font-display text-sm font-semibold transition-all ${
                                         isActive
                                             ? 'border-ink bg-paper text-ink shadow-brutal-sm'
                                             : 'border-transparent text-ink/80 hover:border-ink hover:bg-paper'
                                     }`}
                                 >
-                                    <span className={`font-mono text-xs ${item.starColor}`}>{item.star}</span>
+                                    <span className={`font-mono text-lg font-bold leading-none ${item.starColor}`}>
+                                        {item.star}
+                                    </span>
                                     <span>{item.label[locale]}</span>
                                 </Link>
                             );
                         })}
                     </nav>
 
-                    <div
-                        role="group"
-                        aria-label={locale === 'pt' ? 'Idioma' : 'Language'}
-                        className="inline-flex border-2 border-ink bg-paper font-mono text-xs shadow-brutal-sm"
-                    >
-                        {(['pt', 'en'] as const).map((code) => (
-                            <button
-                                key={code}
-                                type="button"
-                                onClick={() => switchLocale(code)}
-                                className={`cursor-pointer px-2.5 py-1 uppercase transition-colors ${
-                                    locale === code
-                                        ? 'bg-ink font-medium text-cream'
-                                        : 'text-ink hover:bg-cream'
-                                }`}
-                            >
-                                {code}
-                            </button>
-                        ))}
+                    <div className="flex items-center gap-3">
+                        <div
+                            role="group"
+                            aria-label={locale === 'pt' ? 'Idioma' : 'Language'}
+                            className="inline-flex border-2 border-ink bg-paper font-mono text-xs shadow-brutal-sm"
+                        >
+                            {(['pt', 'en'] as const).map((code) => (
+                                <button
+                                    key={code}
+                                    type="button"
+                                    onClick={() => switchLocale(code)}
+                                    className={`cursor-pointer px-2.5 py-1 uppercase transition-colors ${
+                                        locale === code
+                                            ? 'bg-ink font-medium text-cream'
+                                            : 'text-ink hover:bg-cream'
+                                    }`}
+                                >
+                                    {code}
+                                </button>
+                            ))}
+                        </div>
+
+                        <Link
+                            href="/"
+                            aria-label="Balteus Orionis"
+                            className="group inline-flex shrink-0 items-center"
+                        >
+                            <img
+                                src="/brand/balteus-icon-transparent-light-raspberry.svg"
+                                alt="BO"
+                                className="h-9 w-9 transition-transform group-hover:scale-105"
+                            />
+                        </Link>
                     </div>
                 </div>
             </header>
 
-            <div className="flex-1">{children}</div>
+            <div className="flex flex-1">
+                <LearnSidebar />
+                <div className="min-w-0 flex-1">{children}</div>
+            </div>
 
             <footer className="mt-20 border-t-2 border-ink bg-paper">
                 <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-6 py-6 font-mono text-xs text-muted sm:flex-row sm:items-center">
