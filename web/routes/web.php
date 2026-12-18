@@ -6,7 +6,6 @@ use App\Http\Controllers\AtlasController;
 use App\Http\Controllers\ExpeditionController;
 use App\Http\Controllers\GenesisController;
 use App\Http\Controllers\LearnController;
-use App\Http\Controllers\NasaGalleryController;
 use App\Http\Controllers\Studio\AuthController;
 use App\Http\Controllers\Studio\CelestialObjectController;
 use App\Http\Controllers\Studio\SimbadLookupController;
@@ -80,6 +79,6 @@ Route::prefix('learn')->name('learn.')->group(function (): void {
     Route::get('/spectrum', [LearnController::class, 'spectrum'])->name('spectrum');
     Route::get('/sources', [LearnController::class, 'sources'])->name('sources');
     Route::get('/gallery', [LearnController::class, 'gallery'])->name('gallery');
-    Route::get('/gallery/search', [NasaGalleryController::class, 'search'])->name('gallery.search');
+    Route::get('/gallery/search', [LearnController::class, 'searchGallery'])->name('gallery.search');
     Route::get('/glossary', [LearnController::class, 'glossary'])->name('glossary');
 });

@@ -4,7 +4,8 @@ import type { Locale, SharedPageProps } from '../../lib/i18n';
 
 interface SpectrumBandGuide {
     code: string;
-    mission: string;
+    atlasSurvey: string;
+    globalObservatories: Record<Locale, string>;
     wavelength: string;
     accent: string;
     title: Record<Locale, string>;
@@ -16,29 +17,37 @@ interface SpectrumBandGuide {
 const BANDS: SpectrumBandGuide[] = [
     {
         code: 'EUV',
-        mission: 'NASA SDO · AIA',
+        atlasSurvey: 'SDO · AIA (NASA)',
+        globalObservatories: {
+            pt: 'Aditya-L1 (ISRO · Índia) · Solar Orbiter (ESA) · SOHO (ESA/NASA) · Hinode (JAXA · Japão)',
+            en: 'Aditya-L1 (ISRO · India) · Solar Orbiter (ESA) · SOHO (ESA/NASA) · Hinode (JAXA · Japan)',
+        },
         wavelength: '94 Å – 304 Å',
         accent: 'text-amber',
-        title: { pt: 'Ultravioleta extremo', en: 'Extreme ultraviolet' },
+        title: { pt: 'Ultravioleta extremo & Raios-X moles', en: 'Extreme ultraviolet & soft X-rays' },
         whatItSees: {
-            pt: 'Plasma superaquecido de 50 mil a 6 milhões de Kelvin na cromosfera e corona solar, desenhando arcos magnéticos e flares',
-            en: 'Superheated plasma from 50,000 to 6 million Kelvin in the solar chromosphere and corona, tracing magnetic loops and flares',
+            pt: 'Plasma superaquecido de 50 mil a 6 milhões de Kelvin na cromosfera e corona solar, desenhando arcos magnéticos e flares. Em raios-X duros, satélites como XRISM (Japão), AstroSat (Índia), XMM-Newton (Europa) e Chandra mapeiam buracos negros e supernovas',
+            en: 'Superheated plasma from 50,000 to 6 million Kelvin in the solar chromosphere and corona. At higher X-ray energies, XRISM (Japan), AstroSat (India), XMM-Newton (Europe), and Chandra map black holes and supernovae',
         },
         whatDisappears: {
-            pt: 'A fotosfera calma de 5.800 K praticamente some no fundo escuro — só o gás magneticamente aquecido brilha',
-            en: 'The calmer 5,800 K photosphere fades into darkness — only magnetically heated plasma shines',
+            pt: 'A fotosfera calma de 5.800 K praticamente some no fundo escuro — só o gás magneticamente aquecido e regiões de altíssima energia brilham',
+            en: 'The calmer 5,800 K photosphere fades into darkness — only magnetically heated plasma and extreme-energy regions glow',
         },
         tryWith: [{ slug: 'sun', label: 'O Sol (SDO)' }],
     },
     {
         code: 'OPT',
-        mission: 'DSS2 Color',
+        atlasSurvey: 'DSS2 Color (CDS)',
+        globalObservatories: {
+            pt: 'VLT (ESO · Chile) · Subaru (NAOJ · Japão) · SOAR/Pico dos Dias (LNA · Brasil) · Euclid & Gaia (ESA)',
+            en: 'VLT (ESO · Chile) · Subaru (NAOJ · Japan) · SOAR/Pico dos Dias (LNA · Brazil) · Euclid & Gaia (ESA)',
+        },
         wavelength: '400 – 700 nm',
         accent: 'text-starlight',
         title: { pt: 'Luz visível (Óptico)', en: 'Visible light (Optical)' },
         whatItSees: {
-            pt: 'Estrelas comuns, braços espirais de galáxias e gás ionizado (hidrogênio Hα avermelhado e oxigênio esverdeado)',
-            en: 'Ordinary stars, galaxy spiral arms, and ionized gas (crimson Hα hydrogen and teal oxygen)',
+            pt: 'Estrelas comuns, braços espirais de galáxias e gás ionizado (hidrogênio Hα avermelhado e oxigênio esverdeado). É a base da astrometria de precisão do satélite europeu Gaia e dos grandes espelhos nos Andes e no Havaí',
+            en: 'Ordinary stars, galaxy spiral arms, and ionized gas (crimson Hα hydrogen and teal oxygen). It underpins Europe’s Gaia astrometry and giant ground mirrors in the Andes and Hawaii',
         },
         whatDisappears: {
             pt: 'Poeira densa bloqueia a visão completamente: berçários estelares e o centro da Via Láctea viram manchas pretas',
@@ -51,13 +60,17 @@ const BANDS: SpectrumBandGuide[] = [
     },
     {
         code: 'NIR',
-        mission: '2MASS (J / H / K)',
+        atlasSurvey: '2MASS (J / H / K)',
+        globalObservatories: {
+            pt: 'VISTA (ESO · Chile) · Euclid NISP (ESA) · JWST (NASA/ESA/CSA) · Subaru IRCS (Japão)',
+            en: 'VISTA (ESO · Chile) · Euclid NISP (ESA) · JWST (NASA/ESA/CSA) · Subaru IRCS (Japan)',
+        },
         wavelength: '1,25 – 2,17 µm',
         accent: 'text-emerald',
         title: { pt: 'Infravermelho próximo', en: 'Near-infrared' },
         whatItSees: {
-            pt: 'Atravessa cortinas de poeira interestelar como raio-X em neblina, revelando estrelas jovens e gigantes vermelhas escondidas',
-            en: 'Cuts straight through interstellar dust like fog lights, unveiling hidden young stars and red supergiants',
+            pt: 'Atravessa cortinas de poeira interestelar como farol de neblina, revelando estrelas jovens, anãs marrons e hipergigantes vermelhas escondidas atrás de nuvens moleculares',
+            en: 'Cuts straight through interstellar dust like fog lights, unveiling hidden young stars, brown dwarfs, and shrouded red hypergiants',
         },
         whatDisappears: {
             pt: 'O brilho difuso do gás ionizado enfraquece e a poeira opaca fica quase transparente',
@@ -70,13 +83,17 @@ const BANDS: SpectrumBandGuide[] = [
     },
     {
         code: 'MIR',
-        mission: 'AllWISE',
+        atlasSurvey: 'AllWISE',
+        globalObservatories: {
+            pt: 'AKARI (JAXA · Japão) · ALMA (Chile/ESO/NAOJ/NRAO · Submilimétrico) · JWST MIRI (ESA/NASA/CSA)',
+            en: 'AKARI (JAXA · Japan) · ALMA (Chile/ESO/NAOJ/NRAO · Submillimeter) · JWST MIRI (ESA/NASA/CSA)',
+        },
         wavelength: '3,4 – 22 µm',
         accent: 'text-raspberry',
-        title: { pt: 'Infravermelho médio', en: 'Mid-infrared' },
+        title: { pt: 'Infravermelho médio & Submilimétrico', en: 'Mid-infrared & Submillimeter' },
         whatItSees: {
-            pt: 'Não apenas atravessa a poeira — faz a própria poeira aquecida e moléculas orgânicas (PAHs) brilharem intensamente',
-            en: 'Not only pierces dust — it makes warm dust grains and organic PAH molecules glow fiercely themselves',
+            pt: 'Não apenas atravessa a poeira — faz a própria poeira aquecida, discos protoplanetários e moléculas orgânicas (PAHs) brilharem intensamente. Em ondas um pouco maiores, o ALMA no Atacama fotografa planetas nascendo',
+            en: 'Not only pierces dust — it makes warm dust grains, planet-forming disks, and organic PAH molecules glow fiercely. At slightly longer waves, ALMA in Chile images planets being born',
         },
         whatDisappears: {
             pt: 'Estrelas comuns de temperatura moderada perdem protagonismo para anéis de poeira, casulos estelares e núcleos ativos',
@@ -89,17 +106,21 @@ const BANDS: SpectrumBandGuide[] = [
     },
     {
         code: 'RAD',
-        mission: 'NVSS (VLA)',
+        atlasSurvey: 'NVSS (VLA)',
+        globalObservatories: {
+            pt: 'MeerKAT (SARAO · África do Sul) · FAST (NAOC · China) · ASKAP (CSIRO · Austrália) · SKAO · BINGO (Brasil)',
+            en: 'MeerKAT (SARAO · South Africa) · FAST (NAOC · China) · ASKAP (CSIRO · Australia) · SKAO · BINGO (Brazil)',
+        },
         wavelength: '21 cm (1,4 GHz)',
         accent: 'text-cobalt',
         title: { pt: 'Ondas de rádio', en: 'Radio waves' },
         whatItSees: {
-            pt: 'Elétrons relativísticos espiralando em campos magnéticos (radiação síncrotron): jatos de quasares, radiogaláxias e ondas de choque de supernovas',
-            en: 'Relativistic electrons spiraling in magnetic fields (synchrotron radiation): quasar jets, radio galaxies, and supernova shock shells',
+            pt: 'Elétrons relativísticos espiralando em campos magnéticos (radiação síncrotron) e hidrogênio neutro frio: jatos de quasares, radiogaláxias, pulsares e ondas de choque de supernovas',
+            en: 'Relativistic electrons spiraling in magnetic fields (synchrotron radiation) and cold neutral hydrogen: quasar jets, radio galaxies, pulsars, and supernova shock shells',
         },
         whatDisappears: {
-            pt: 'Praticamente todas as estrelas normais somem — o céu inteiro fica escuro, exceto pelos eventos mais energéticos',
-            en: 'Virtually all ordinary stars vanish — the entire sky turns dark except for its most energetic engines',
+            pt: 'Praticamente todas as estrelas normais somem — o céu inteiro fica escuro, exceto pelos fenômenos magnéticos mais energéticos',
+            en: 'Virtually all ordinary stars vanish — the entire sky turns dark except for its most energetic magnetic engines',
         },
         tryWith: [
             { slug: 'cygnus-a', label: 'Cygnus A' },
@@ -114,26 +135,35 @@ export default function LearnSpectrum() {
 
     return (
         <AppLayout>
-            <Head title={locale === 'pt' ? 'Leitura do espectro · Caderno' : 'Reading the spectrum · Field Guide'} />
+            <Head
+                title={
+                    locale === 'pt'
+                        ? 'Leitura do espectro · Caderno'
+                        : 'Reading the spectrum · Field Guide'
+                }
+            />
 
             <main className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
                 <header>
                     <div className="inline-flex items-center gap-2 border-2 border-ink bg-paper px-3 py-1 font-mono text-xs tracking-[0.12em] text-emerald shadow-brutal-sm">
-                        <span>02 · {locale === 'pt' ? 'Astronomia multi-espectro' : 'Multispectral astronomy'}</span>
+                        <span>
+                            02 · {locale === 'pt' ? 'Astronomia multi-espectro global' : 'Global multispectral astronomy'}
+                        </span>
                     </div>
 
-                    <h1 className="mt-5 font-editorial text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-                        {locale === 'pt' ? 'Como ler o espectro eletromagnético' : 'How to read the electromagnetic spectrum'}
+                    <h1 className="mt-5 text-balance font-editorial text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+                        {locale === 'pt'
+                            ? 'Como ler o espectro eletromagnético'
+                            : 'How to read the electromagnetic spectrum'}
                     </h1>
 
                     <p className="mt-3 font-display text-lg font-semibold text-ink/85">
                         {locale === 'pt'
-                            ? 'Nossos olhos enxergam uma fatia minúscula da luz. Trocar de banda no Atlas muda completamente a física que aparece na imagem'
-                            : 'Human eyes see only a tiny sliver of light. Switching bands in the Atlas reveals completely different physics in the same patch of sky'}
+                            ? 'Nossos olhos enxergam uma fatia minúscula da luz. Telescópios em terra e em órbita operados por países do mundo inteiro somam cada faixa para revelar a física real do cosmos'
+                            : 'Human eyes see only a tiny sliver of light. Ground and space telescopes operated across the globe combine every band to reveal the true physics of the cosmos'}
                     </p>
                 </header>
 
-                {/* Régua visual do espectro */}
                 <section
                     data-surface="darkroom"
                     className="mt-10 border-2 border-ink bg-chamber p-6 text-starlight shadow-brutal"
@@ -146,8 +176,12 @@ export default function LearnSpectrum() {
                     <div className="mt-4 grid grid-cols-5 gap-2 text-center font-mono text-xs">
                         {BANDS.map((band) => (
                             <div key={band.code} className="border border-gridline bg-[#06080D] p-3">
-                                <span className={`block text-sm font-bold ${band.accent}`}>{band.code}</span>
-                                <span className="mt-1 block text-[10px] text-starlight/65">{band.wavelength}</span>
+                                <span className={`block text-sm font-bold ${band.accent}`}>
+                                    {band.code}
+                                </span>
+                                <span className="mt-1 block text-[10px] text-starlight/65">
+                                    {band.wavelength}
+                                </span>
                             </div>
                         ))}
                     </div>
@@ -169,7 +203,7 @@ export default function LearnSpectrum() {
                                     </h2>
                                 </div>
                                 <span className="font-mono text-xs text-muted">
-                                    {band.mission} · {band.wavelength}
+                                    Atlas: {band.atlasSurvey} · {band.wavelength}
                                 </span>
                             </div>
 
@@ -192,9 +226,16 @@ export default function LearnSpectrum() {
                                 </div>
                             </div>
 
+                            <div className="mt-4 border-l-2 border-cobalt bg-cream/80 px-3 py-2 font-mono text-[11px] text-ink/85">
+                                <span className="font-bold text-cobalt">
+                                    {locale === 'pt' ? 'No mundo todo: ' : 'Worldwide: '}
+                                </span>
+                                {band.globalObservatories[locale]}
+                            </div>
+
                             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-ink/15 pt-3 font-mono text-xs">
                                 <span className="text-muted">
-                                    {locale === 'pt' ? 'Compare ao vivo:' : 'Compare live:'}
+                                    {locale === 'pt' ? 'Compare ao vivo no Atlas:' : 'Compare live in the Atlas:'}
                                 </span>
                                 {band.tryWith.map((example) => (
                                     <Link
