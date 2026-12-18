@@ -92,13 +92,23 @@ export default function StudioIndex({ stats, objects, runs }: StudioIndexProps) 
             <Head title="Studio · Balteus Orionis" />
 
             <main className="mx-auto max-w-6xl px-6 py-10">
-                <header>
-                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-raspberry">
-                        {locale === 'pt' ? 'Visão geral do observatório' : 'Observatory overview'}
-                    </p>
-                    <h1 className="mt-1 font-editorial text-4xl font-bold tracking-tight text-ink">
-                        Studio
-                    </h1>
+                <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                    <div>
+                        <p className="font-mono text-xs uppercase tracking-[0.14em] text-raspberry">
+                            {locale === 'pt' ? 'Visão geral do observatório' : 'Observatory overview'}
+                        </p>
+                        <h1 className="mt-1 font-editorial text-4xl font-bold tracking-tight text-ink">
+                            Studio
+                        </h1>
+                    </div>
+
+                    <Link
+                        href="/studio/objects/create"
+                        className="inline-flex items-center gap-2 self-start border-2 border-ink bg-raspberry px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-paper shadow-brutal-sm transition-transform hover:-translate-y-0.5 sm:self-auto"
+                    >
+                        <span>+</span>
+                        <span>{locale === 'pt' ? 'Novo objeto' : 'New object'}</span>
+                    </Link>
                 </header>
 
                 {/* KPIs */}

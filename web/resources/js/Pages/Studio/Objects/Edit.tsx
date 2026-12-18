@@ -304,7 +304,7 @@ export default function StudioObjectEdit({ object }: StudioObjectEditProps) {
                     {/* Camadas de leitura bilíngues */}
                     <section className="border-2 border-ink bg-paper p-6 shadow-brutal-sm">
                         <h2 className="font-display text-lg font-bold text-ink">
-                            {locale === 'pt' ? 'Camadas de leitura (PT / EN)' : 'Reading layers (PT / EN)'}
+                            {locale === 'pt' ? 'Camadas de leitura (PT/EN)' : 'Reading layers (PT/EN)'}
                         </h2>
 
                         <div className="mt-5 space-y-6">

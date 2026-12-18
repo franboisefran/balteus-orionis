@@ -7,6 +7,7 @@ use App\Http\Controllers\ExpeditionController;
 use App\Http\Controllers\GenesisController;
 use App\Http\Controllers\Studio\AuthController;
 use App\Http\Controllers\Studio\CelestialObjectController;
+use App\Http\Controllers\Studio\SimbadLookupController;
 use App\Http\Controllers\Studio\StudioController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -41,10 +42,19 @@ Route::prefix('studio')->name('studio.')->group(function (): void {
         Route::get('/', [StudioController::class, 'index'])->name('index');
         Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 
+        Route::get('/simbad/lookup', SimbadLookupController::class)
+            ->name('simbad.lookup');
+
+        Route::get('/objects/create', [CelestialObjectController::class, 'create'])
+            ->name('objects.create');
+        Route::post('/objects', [CelestialObjectController::class, 'store'])
+            ->name('objects.store');
         Route::get('/objects/{celestialObject}/edit', [CelestialObjectController::class, 'edit'])
             ->name('objects.edit');
         Route::put('/objects/{celestialObject}', [CelestialObjectController::class, 'update'])
             ->name('objects.update');
+        Route::delete('/objects/{celestialObject}', [CelestialObjectController::class, 'destroy'])
+            ->name('objects.destroy');
 
         Route::patch('/objects/{celestialObject}/layers/{spectralLayer}/default', [CelestialObjectController::class, 'setDefaultLayer'])
             ->name('layers.default');
