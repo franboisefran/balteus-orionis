@@ -63,6 +63,7 @@ function StarGlyph({ star, className }: { star: OrionStar; className: string }) 
 export default function AppLayout({ children }: PropsWithChildren) {
     const { url, props } = usePage<SharedPageProps>();
     const locale: Locale = props.locale === 'en' ? 'en' : 'pt';
+    const isAboutActive = url.startsWith('/about');
 
     const switchLocale = (next: Locale) => {
         if (next === locale) return;
@@ -71,7 +72,7 @@ export default function AppLayout({ children }: PropsWithChildren) {
 
     return (
         <div className="flex min-h-screen flex-col bg-cream text-ink">
-            <header className="sticky top-0 z-30 border-b-2 border-ink bg-cream">
+            <header className="sticky top-0 z-30 border-b-2 border-ink bg-cream lg:pl-12">
                 <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3.5">
                     <Link href="/" className="group leading-none">
                         <span className="block font-editorial text-lg font-bold tracking-tight text-ink transition-colors group-hover:text-raspberry">
@@ -107,7 +108,30 @@ export default function AppLayout({ children }: PropsWithChildren) {
                         })}
                     </nav>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2.5 sm:gap-3">
+                        <Link
+                            href="/about"
+                            className={`border-2 px-3 py-1.5 font-display text-sm font-semibold transition-all ${
+                                isAboutActive
+                                    ? 'border-ink bg-paper text-ink shadow-brutal-sm'
+                                    : 'border-transparent text-ink/80 hover:border-ink hover:bg-paper'
+                            }`}
+                        >
+                            {locale === 'pt' ? 'Sobre' : 'About'}
+                        </Link>
+
+                        <Link
+                            href="/"
+                            aria-label="Balteus Orionis"
+                            className="group inline-flex shrink-0 items-center"
+                        >
+                            <img
+                                src="/brand/balteus-icon-transparent-light-raspberry.svg"
+                                alt="BO"
+                                className="h-9 w-9 transition-transform group-hover:scale-105"
+                            />
+                        </Link>
+
                         <div
                             role="group"
                             aria-label={locale === 'pt' ? 'Idioma' : 'Language'}
@@ -128,43 +152,43 @@ export default function AppLayout({ children }: PropsWithChildren) {
                                 </button>
                             ))}
                         </div>
-
-                        <Link
-                            href="/"
-                            aria-label="Balteus Orionis"
-                            className="group inline-flex shrink-0 items-center"
-                        >
-                            <img
-                                src="/brand/balteus-icon-transparent-light-raspberry.svg"
-                                alt="BO"
-                                className="h-9 w-9 transition-transform group-hover:scale-105"
-                            />
-                        </Link>
                     </div>
                 </div>
             </header>
 
             <div className="flex flex-1">
                 <LearnSidebar />
-                <div className="min-w-0 flex-1 pb-20">{children}</div>
-            </div>
+                <div className="flex min-w-0 flex-1 flex-col">
+                    <div className="flex-1 pb-20">{children}</div>
 
-            <footer className="border-t-2 border-ink bg-paper">
-                <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-6 py-6 font-mono text-xs text-muted sm:flex-row sm:items-center">
-                    <div className="flex items-center gap-3">
-                        <span>Balteus Orionis · δ · ε · ζ ORI</span>
-                        <span aria-hidden="true">·</span>
-                        <Link href="/studio" className="transition-colors hover:text-raspberry">
-                            Studio
-                        </Link>
-                    </div>
-                    <span>
-                        {locale === 'pt'
-                            ? 'Onde o universo faz sentido — e de vez em quando explode'
-                            : 'Where the universe makes sense — and occasionally explodes'}
-                    </span>
+                    <footer className="border-t-2 border-ink bg-paper">
+                        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-6 py-6 font-mono text-xs text-muted sm:flex-row sm:items-center">
+                            <div className="flex flex-wrap items-center gap-3">
+                                <span>Balteus Orionis · δ · ε · ζ ORI</span>
+                                <span aria-hidden="true">·</span>
+                                <Link
+                                    href="/about"
+                                    className="transition-colors hover:text-raspberry"
+                                >
+                                    {locale === 'pt' ? 'Sobre' : 'About'}
+                                </Link>
+                                <span aria-hidden="true">·</span>
+                                <Link
+                                    href="/studio"
+                                    className="transition-colors hover:text-raspberry"
+                                >
+                                    Studio
+                                </Link>
+                            </div>
+                            <span>
+                                {locale === 'pt'
+                                    ? 'Onde o universo faz sentido — e de vez em quando explode'
+                                    : 'Where the universe makes sense — and occasionally explodes'}
+                            </span>
+                        </div>
+                    </footer>
                 </div>
-            </footer>
+            </div>
         </div>
     );
 }
