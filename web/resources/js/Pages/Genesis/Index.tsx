@@ -10,6 +10,7 @@ import {
     type SharedPageProps,
 } from '../../lib/i18n';
 import type { StellarModel } from '../../types/domain';
+import { getStageDotStyle } from '../../lib/stellarVisuals';
 
 interface GenesisIndexProps {
     models: StellarModel[];
@@ -73,10 +74,7 @@ export default function GenesisIndex({ models }: GenesisIndexProps) {
                                                 <span
                                                     title={pickLocale(stage.title, locale)}
                                                     className="inline-block h-4 w-4 rounded-full"
-                                                    style={{
-                                                        backgroundColor: stage.color_hex,
-                                                        boxShadow: `0 0 12px ${stage.color_hex}70`,
-                                                    }}
+                                                    style={getStageDotStyle(stage)}
                                                 />
                                                 {idx < stages.length - 1 && (
                                                     <span className="h-px w-6 bg-starlight/30" />

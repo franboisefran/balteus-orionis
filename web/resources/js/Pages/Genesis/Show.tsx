@@ -11,6 +11,7 @@ import {
     type SharedPageProps,
 } from '../../lib/i18n';
 import type { EvolutionStage, StellarModel } from '../../types/domain';
+import { getStageDotStyle } from '../../lib/stellarVisuals';
 
 interface GenesisShowProps {
     model: StellarModel;
@@ -104,7 +105,7 @@ export default function GenesisShow({ model, comparisonModels = [] }: GenesisSho
                                         </span>
                                         <span
                                             className="h-3.5 w-3.5 rounded-full border border-ink/40"
-                                            style={{ backgroundColor: stage.color_hex }}
+                                            style={getStageDotStyle(stage, { withGlow: false })}
                                         />
                                     </div>
                                     <p className="mt-2 font-display text-base font-bold text-ink">

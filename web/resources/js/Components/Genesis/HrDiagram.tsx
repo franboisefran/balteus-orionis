@@ -8,6 +8,12 @@ import {
     type Locale,
 } from '../../lib/i18n';
 import type { EvolutionStage, StellarModel } from '../../types/domain';
+import {
+    BLACK_HOLE_CORE_HEX,
+    BLACK_HOLE_RING_HEX,
+    getStageDotStyle,
+    isBlackHoleStage,
+} from '../../lib/stellarVisuals';
 
 interface HrDiagramProps {
     model: StellarModel;
@@ -422,7 +428,7 @@ export default function HrDiagram({
                                             cy={pt.y}
                                             r={16}
                                             fill="none"
-                                            stroke={pt.stage.color_hex}
+                                            stroke={isBlackHoleStage(pt.stage) ? BLACK_HOLE_RING_HEX : pt.stage.color_hex}
                                             strokeWidth="1.5"
                                             strokeOpacity="0.7"
                                         />
@@ -431,7 +437,7 @@ export default function HrDiagram({
                                         cx={pt.x}
                                         cy={pt.y}
                                         r={isSelected ? 8 : 6}
-                                        fill={pt.stage.color_hex}
+                                        fill={isBlackHoleStage(pt.stage) ? BLACK_HOLE_CORE_HEX : pt.stage.color_hex}
                                         stroke="#0B0E14"
                                         strokeWidth="1.5"
                                     />
@@ -487,8 +493,7 @@ export default function HrDiagram({
                                             style={{
                                                 width: `${starVisualDiameter(activeStage.radius_solar)}px`,
                                                 height: `${starVisualDiameter(activeStage.radius_solar)}px`,
-                                                backgroundColor: activeStage.color_hex,
-                                                boxShadow: `0 0 28px ${activeStage.color_hex}85`,
+                                                ...getStageDotStyle(activeStage, { glowPx: 28, ringWidthPx: 2.5 }),
                                             }}
                                         />
                                     </div>
