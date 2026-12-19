@@ -1,4 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
+import { useMemo, useState } from 'react';
 import AppLayout from '../../Layouts/AppLayout';
 import {
     OBJECT_TYPE_LABELS,
@@ -6,6 +7,7 @@ import {
     type Locale,
     type SharedPageProps,
 } from '../../lib/i18n';
+import { normalizeSearchText } from '../../lib/search';
 import type { CelestialObjectType, LocalizedText } from '../../types/domain';
 
 interface CatalogSample {
@@ -25,18 +27,33 @@ interface BodiesProps {
     totalPublished: number;
 }
 
+type SpectralBandFilter = 'optical' | 'infrared' | 'radio' | 'uv' | 'xray';
+
 interface BodyGuideEntry {
     type: CelestialObjectType;
     accent: string;
+    bands: SpectralBandFilter[];
     summary: LocalizedText;
     howItForms: LocalizedText;
     bestBand: LocalizedText;
 }
 
+const BAND_FILTER_LABELS: Array<{
+    id: SpectralBandFilter;
+    label: Record<Locale, string>;
+}> = [
+    { id: 'optical', label: { pt: 'Óptico', en: 'Optical' } },
+    { id: 'infrared', label: { pt: 'Infravermelho', en: 'Infrared' } },
+    { id: 'radio', label: { pt: 'Rádio', en: 'Radio' } },
+    { id: 'uv', label: { pt: 'Ultravioleta', en: 'Ultraviolet' } },
+    { id: 'xray', label: { pt: 'Raios X', en: 'X-ray' } },
+];
+
 const BODY_GUIDES: BodyGuideEntry[] = [
     {
         type: 'nebula',
         accent: 'text-raspberry',
+        bands: ['optical', 'infrared'],
         summary: {
             pt: 'Nuvens gigantes de gás (principalmente hidrogênio e hélio) e poeira cósmica. Podem ser berçários onde estrelas nascem ou cascas ejetadas por estrelas moribundas',
             en: 'Vast clouds of gas (mostly hydrogen and helium) and cosmic dust. They act either as stellar nurseries or glowing shells shed by dying stars',
@@ -53,6 +70,7 @@ const BODY_GUIDES: BodyGuideEntry[] = [
     {
         type: 'star',
         accent: 'text-amber-ink',
+        bands: ['optical', 'infrared', 'uv'],
         summary: {
             pt: 'Esferas autogravitantes de plasma que equilibram o peso da gravidade com a energia gerada pela fusão nuclear em seus núcleos',
             en: 'Self-gravitating spheres of plasma balancing inward gravity against nuclear fusion in their cores',
@@ -69,6 +87,7 @@ const BODY_GUIDES: BodyGuideEntry[] = [
     {
         type: 'star_system',
         accent: 'text-amber-ink',
+        bands: ['optical', 'infrared'],
         summary: {
             pt: 'Duas ou mais estrelas ligadas gravitacionalmente orbitando um centro de massa comum — na verdade, a maioria das estrelas massivas nasce em pares ou trios',
             en: 'Two or more gravitationally bound stars orbiting a common center of mass — in fact, most massive stars form in pairs or multiples',
@@ -85,6 +104,7 @@ const BODY_GUIDES: BodyGuideEntry[] = [
     {
         type: 'star_cluster',
         accent: 'text-emerald',
+        bands: ['optical', 'infrared'],
         summary: {
             pt: 'Famílias de centenas a milhões de estrelas que nasceram juntas da mesma nuvem e compartilham idade e composição química',
             en: 'Families of hundreds to millions of stars born together from the same cloud, sharing age and chemical makeup',
@@ -101,6 +121,7 @@ const BODY_GUIDES: BodyGuideEntry[] = [
     {
         type: 'supernova_remnant',
         accent: 'text-raspberry',
+        bands: ['radio'],
         summary: {
             pt: 'A onda de choque em expansão deixada pela explosão catastrófica de uma estrela massiva — o principal mecanismo que espalha elementos pesados pelo cosmos',
             en: 'The expanding shockwave left behind by a massive star’s catastrophic explosion — the primary engine seeding the cosmos with heavy elements',
@@ -117,6 +138,7 @@ const BODY_GUIDES: BodyGuideEntry[] = [
     {
         type: 'galaxy',
         accent: 'text-cobalt',
+        bands: ['optical', 'infrared', 'radio'],
         summary: {
             pt: 'Ilhas cósmicas contendo bilhões a trilhões de estrelas, gás, poeira e matéria escura mantidos juntos pela gravidade',
             en: 'Cosmic islands containing billions to trillions of stars, gas, dust, and dark matter bound by gravity',
@@ -133,6 +155,7 @@ const BODY_GUIDES: BodyGuideEntry[] = [
     {
         type: 'black_hole',
         accent: 'text-cobalt',
+        bands: ['radio', 'infrared'],
         summary: {
             pt: 'Regiões onde a gravidade curva o espaço-tempo tão intensamente que nem a luz consegue escapar além do horizonte de eventos',
             en: 'Regions where gravity curves spacetime so steeply that not even light can escape past the event horizon',
@@ -149,6 +172,7 @@ const BODY_GUIDES: BodyGuideEntry[] = [
     {
         type: 'quasar',
         accent: 'text-raspberry',
+        bands: ['radio'],
         summary: {
             pt: 'Os objetos mais luminosos de forma contínua no Universo: núcleos galácticos ativos alimentados por buracos negros supermassivos devorando gás em ritmo extremo',
             en: 'The most continuously luminous objects in the Universe: active galactic nuclei powered by supermassive black holes devouring gas at extreme rates',
@@ -168,14 +192,78 @@ export default function LearnBodies({ catalogByType, totalPublished }: BodiesPro
     const { props } = usePage<SharedPageProps>();
     const locale: Locale = props.locale === 'en' ? 'en' : 'pt';
 
+    const [query, setQuery] = useState('');
+    const [selectedBand, setSelectedBand] = useState<SpectralBandFilter | 'all'>('all');
+
+    const activeBandOptions = useMemo(
+        () =>
+            BAND_FILTER_LABELS.map((band) => ({
+                ...band,
+                count: BODY_GUIDES.filter((entry) => entry.bands.includes(band.id)).length,
+            })).filter((band) => band.count > 0),
+        [],
+    );
+
+    const visibleGuides = useMemo(() => {
+        const q = normalizeSearchText(query.trim());
+
+        return BODY_GUIDES.filter((entry) => {
+            if (selectedBand !== 'all' && !entry.bands.includes(selectedBand)) {
+                return false;
+            }
+
+            if (q !== '') {
+                const group = catalogByType[entry.type];
+                const sampleText =
+                    group?.samples
+                        .map((sample) => `${sample.catalog_id} ${sample.name.pt} ${sample.name.en}`)
+                        .join(' ') ?? '';
+                const typeLabels = OBJECT_TYPE_LABELS[entry.type];
+                const haystack = normalizeSearchText(
+                    [
+                        typeLabels?.pt ?? '',
+                        typeLabels?.en ?? '',
+                        entry.summary.pt,
+                        entry.summary.en,
+                        entry.howItForms.pt,
+                        entry.howItForms.en,
+                        entry.bestBand.pt,
+                        entry.bestBand.en,
+                        sampleText,
+                    ].join(' '),
+                );
+
+                if (!haystack.includes(q)) return false;
+            }
+
+            return true;
+        });
+    }, [query, selectedBand, catalogByType]);
+
+    const hasActiveFilters = query.trim() !== '' || selectedBand !== 'all';
+
+    const clearFilters = () => {
+        setQuery('');
+        setSelectedBand('all');
+    };
+
     return (
         <AppLayout>
-            <Head title={locale === 'pt' ? 'Corpos celestes · Caderno' : 'Celestial bodies · Field Guide'} />
+            <Head
+                title={
+                    locale === 'pt'
+                        ? 'Corpos celestes · Caderno'
+                        : 'Celestial bodies · Field Guide'
+                }
+            />
 
             <main className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
                 <header>
                     <div className="inline-flex items-center gap-2 border-2 border-ink bg-paper px-3 py-1 font-mono text-xs tracking-[0.12em] text-raspberry shadow-brutal-sm">
-                        <span>01 · {locale === 'pt' ? 'Caderno de astronomia' : 'Astronomy field guide'}</span>
+                        <span>
+                            01 ·{' '}
+                            {locale === 'pt' ? 'Caderno de astronomia' : 'Astronomy field guide'}
+                        </span>
                     </div>
 
                     <h1 className="mt-5 font-editorial text-4xl font-bold tracking-tight text-ink sm:text-5xl">
@@ -184,70 +272,172 @@ export default function LearnBodies({ catalogByType, totalPublished }: BodiesPro
 
                     <p className="mt-3 font-display text-lg font-semibold text-ink/85">
                         {locale === 'pt'
-                            ? `As 8 categorias que estruturam os ${totalPublished} objetos publicados no Atlas — o que são, como nascem e em qual banda espectral observar cada uma`
-                            : `The 8 categories structuring all ${totalPublished} published objects in the Atlas — what they are, how they form, and which spectral band reveals them best`}
+                            ? `As ${BODY_GUIDES.length} categorias que estruturam os ${totalPublished} objetos publicados no Atlas — o que são, como nascem e em qual banda espectral observar cada uma`
+                            : `The ${BODY_GUIDES.length} categories structuring all ${totalPublished} published objects in the Atlas — what they are, how they form, and which spectral band reveals them best`}
                     </p>
                 </header>
 
-                <section className="mt-10 grid gap-6 md:grid-cols-2">
-                    {BODY_GUIDES.map((entry) => {
-                        const group = catalogByType[entry.type] ?? { count: 0, samples: [] };
+                <section
+                    aria-label={
+                        locale === 'pt' ? 'Filtros de corpos celestes' : 'Celestial body filters'
+                    }
+                    className="mt-8 space-y-4 border-2 border-ink bg-paper p-4 shadow-brutal-sm sm:p-5"
+                >
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="relative flex-1 sm:max-w-md">
+                            <label htmlFor="bodies-search" className="sr-only">
+                                {locale === 'pt'
+                                    ? 'Filtrar corpos celestes'
+                                    : 'Filter celestial bodies'}
+                            </label>
+                            <input
+                                id="bodies-search"
+                                type="search"
+                                value={query}
+                                onChange={(e) => setQuery(e.target.value)}
+                                placeholder={
+                                    locale === 'pt'
+                                        ? 'Filtrar tipo, formação, banda ou exemplar (ex.: M42, poeira)...'
+                                        : 'Filter class, formation, band, or example (e.g. M42, dust)...'
+                                }
+                                className="w-full border-2 border-ink bg-cream px-3 py-2 font-mono text-xs text-ink placeholder:text-muted/75 focus:border-raspberry focus:outline-none"
+                            />
+                        </div>
 
-                        return (
-                            <article
-                                key={entry.type}
-                                className="flex flex-col justify-between border-2 border-ink bg-paper p-6 shadow-brutal-sm"
+                        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-muted">
+                            <span>
+                                {locale === 'pt'
+                                    ? `${visibleGuides.length} de ${BODY_GUIDES.length} categorias`
+                                    : `${visibleGuides.length} of ${BODY_GUIDES.length} categories`}
+                            </span>
+                            {hasActiveFilters && (
+                                <button
+                                    type="button"
+                                    onClick={clearFilters}
+                                    className="cursor-pointer border border-ink bg-cream px-2 py-1 text-[11px] font-semibold text-ink hover:bg-ink hover:text-cream"
+                                >
+                                    {locale === 'pt' ? 'Limpar' : 'Clear'}
+                                </button>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 border-t border-ink/15 pt-3">
+                        <span className="mr-1 font-mono text-[10px] uppercase tracking-wider text-muted">
+                            {locale === 'pt' ? 'Banda em destaque:' : 'Featured band:'}
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => setSelectedBand('all')}
+                            className={`cursor-pointer border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                                selectedBand === 'all'
+                                    ? 'border-ink bg-ink font-semibold text-cream'
+                                    : 'border-ink/30 bg-cream text-ink hover:border-ink'
+                            }`}
+                        >
+                            {locale === 'pt' ? 'Todas' : 'All'} ({BODY_GUIDES.length})
+                        </button>
+                        {activeBandOptions.map((band) => (
+                            <button
+                                key={band.id}
+                                type="button"
+                                onClick={() => setSelectedBand(band.id)}
+                                className={`cursor-pointer border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                                    selectedBand === band.id
+                                        ? 'border-raspberry bg-raspberry font-semibold text-cream'
+                                        : 'border-ink/30 bg-cream text-ink hover:border-ink'
+                                }`}
                             >
-                                <div>
-                                    <div className="flex items-center justify-between gap-2">
-                                        <h2 className={`font-editorial text-2xl font-bold ${entry.accent}`}>
-                                            {pickLocale(OBJECT_TYPE_LABELS[entry.type], locale)}
-                                        </h2>
-                                        <span className="border border-ink/25 bg-cream px-2.5 py-0.5 font-mono text-xs text-ink">
-                                            {group.count}{' '}
-                                            {locale === 'pt' ? 'no Atlas' : 'in Atlas'}
-                                        </span>
-                                    </div>
+                                {band.label[locale]} ({band.count})
+                            </button>
+                        ))}
+                    </div>
+                </section>
 
-                                    <p className="mt-3 text-sm leading-relaxed text-ink/90">
-                                        {entry.summary[locale]}
-                                    </p>
+                {visibleGuides.length === 0 ? (
+                    <div className="mt-8 border-2 border-ink bg-paper p-8 text-center font-mono text-xs text-muted shadow-brutal-sm">
+                        <p>
+                            {locale === 'pt'
+                                ? 'Nenhuma categoria corresponde aos filtros atuais.'
+                                : 'No celestial body categories match the current filters.'}
+                        </p>
+                        <button
+                            type="button"
+                            onClick={clearFilters}
+                            className="mt-3 cursor-pointer border-2 border-ink bg-cream px-3 py-1.5 font-semibold text-ink hover:bg-ink hover:text-cream"
+                        >
+                            {locale === 'pt' ? 'Limpar filtros' : 'Clear filters'}
+                        </button>
+                    </div>
+                ) : (
+                    <section className="mt-8 grid gap-6 md:grid-cols-2">
+                        {visibleGuides.map((entry) => {
+                            const group = catalogByType[entry.type] ?? { count: 0, samples: [] };
 
-                                    <p className="mt-3 text-xs leading-relaxed text-muted">
-                                        {entry.howItForms[locale]}
-                                    </p>
+                            return (
+                                <article
+                                    key={entry.type}
+                                    className="flex flex-col justify-between border-2 border-ink bg-paper p-6 shadow-brutal-sm"
+                                >
+                                    <div>
+                                        <div className="flex items-center justify-between gap-2">
+                                            <h2
+                                                className={`font-editorial text-2xl font-bold ${entry.accent}`}
+                                            >
+                                                {pickLocale(OBJECT_TYPE_LABELS[entry.type], locale)}
+                                            </h2>
+                                            <span className="border border-ink/25 bg-cream px-2.5 py-0.5 font-mono text-xs text-ink">
+                                                {group.count}{' '}
+                                                {locale === 'pt' ? 'no Atlas' : 'in Atlas'}
+                                            </span>
+                                        </div>
 
-                                    <div className="mt-4 border-l-2 border-ink bg-cream/80 px-3 py-2 font-mono text-[11px] text-ink/85">
-                                        <span className="font-bold text-ink">
-                                            {locale === 'pt' ? 'Melhor banda: ' : 'Best band: '}
-                                        </span>
-                                        {entry.bestBand[locale]}
-                                    </div>
-                                </div>
-
-                                {group.samples.length > 0 && (
-                                    <div className="mt-5 border-t border-ink/15 pt-4">
-                                        <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
-                                            {locale === 'pt' ? 'Exemplares no Atlas' : 'Examples in the Atlas'}
+                                        <p className="mt-3 text-sm leading-relaxed text-ink/90">
+                                            {entry.summary[locale]}
                                         </p>
-                                        <div className="mt-2 flex flex-wrap gap-2">
-                                            {group.samples.map((sample) => (
-                                                <Link
-                                                    key={sample.id}
-                                                    href={`/atlas/${sample.slug}`}
-                                                    className="inline-flex items-center gap-1.5 border border-ink/30 bg-cream px-2.5 py-1 font-mono text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-cream"
-                                                >
-                                                    <span className="opacity-65">{sample.catalog_id}</span>
-                                                    <span>{pickLocale(sample.name, locale)}</span>
-                                                </Link>
-                                            ))}
+
+                                        <p className="mt-3 text-xs leading-relaxed text-muted">
+                                            {entry.howItForms[locale]}
+                                        </p>
+
+                                        <div className="mt-4 border-l-2 border-ink bg-cream/80 px-3 py-2 font-mono text-[11px] text-ink/85">
+                                            <span className="font-bold text-ink">
+                                                {locale === 'pt' ? 'Melhor banda: ' : 'Best band: '}
+                                            </span>
+                                            {entry.bestBand[locale]}
                                         </div>
                                     </div>
-                                )}
-                            </article>
-                        );
-                    })}
-                </section>
+
+                                    {group.samples.length > 0 && (
+                                        <div className="mt-5 border-t border-ink/15 pt-4">
+                                            <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                                                {locale === 'pt'
+                                                    ? 'Exemplares no Atlas'
+                                                    : 'Examples in the Atlas'}
+                                            </p>
+                                            <div className="mt-2 flex flex-wrap gap-2">
+                                                {group.samples.map((sample) => (
+                                                    <Link
+                                                        key={sample.id}
+                                                        href={`/atlas/${sample.slug}`}
+                                                        className="inline-flex items-center gap-1.5 border border-ink/30 bg-cream px-2.5 py-1 font-mono text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-cream"
+                                                    >
+                                                        <span className="opacity-65">
+                                                            {sample.catalog_id}
+                                                        </span>
+                                                        <span>
+                                                            {pickLocale(sample.name, locale)}
+                                                        </span>
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+                                </article>
+                            );
+                        })}
+                    </section>
+                )}
             </main>
         </AppLayout>
     );

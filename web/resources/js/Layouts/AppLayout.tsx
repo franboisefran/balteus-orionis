@@ -1,6 +1,7 @@
+import CommandPalette from '../Components/Search/CommandPalette';
 import LearnSidebar from '../Components/Learn/LearnSidebar';
 import { Link, router, usePage } from '@inertiajs/react';
-import type { PropsWithChildren } from 'react';
+import { useEffect, useState, type PropsWithChildren } from 'react';
 import type { Locale, SharedPageProps } from '../lib/i18n';
 
 type OrionStar = 'zeta' | 'epsilon' | 'delta';
@@ -64,6 +65,19 @@ export default function AppLayout({ children }: PropsWithChildren) {
     const { url, props } = usePage<SharedPageProps>();
     const locale: Locale = props.locale === 'en' ? 'en' : 'pt';
     const isAboutActive = url.startsWith('/about');
+    const [searchOpen, setSearchOpen] = useState(false);
+
+    useEffect(() => {
+        const onKeyDown = (event: KeyboardEvent) => {
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                setSearchOpen((prev) => !prev);
+            }
+        };
+
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, []);
 
     const switchLocale = (next: Locale) => {
         if (next === locale) return;
@@ -74,7 +88,7 @@ export default function AppLayout({ children }: PropsWithChildren) {
         <div className="flex min-h-screen flex-col bg-cream text-ink">
             <header className="sticky top-0 z-30 border-b-2 border-ink bg-cream lg:pl-12">
                 <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3.5">
-                    <Link href="/" className="group leading-none">
+                    <Link href="/" className="group shrink-0 leading-none">
                         <span className="block font-editorial text-lg font-bold tracking-tight text-ink transition-colors group-hover:text-raspberry">
                             Balteus Orionis
                         </span>
@@ -83,7 +97,7 @@ export default function AppLayout({ children }: PropsWithChildren) {
                         </span>
                     </Link>
 
-                    <nav aria-label="Principal" className="flex items-center gap-1 sm:gap-2">
+                    <nav aria-label="Principal" className="flex shrink-0 items-center gap-1 sm:gap-2">
                         {NAV_ITEMS.map((item) => {
                             const isActive = url.startsWith(item.matchPrefix);
 
@@ -108,7 +122,36 @@ export default function AppLayout({ children }: PropsWithChildren) {
                         })}
                     </nav>
 
-                    <div className="flex items-center gap-2.5 sm:gap-3">
+                    <button
+                        type="button"
+                        onClick={() => setSearchOpen(true)}
+                        aria-label={locale === 'pt' ? 'Abrir busca global' : 'Open global search'}
+                        className="inline-flex cursor-pointer items-center justify-between gap-2 border-2 border-ink/75 bg-paper px-3 py-1.5 font-mono text-xs text-muted shadow-brutal-sm transition-all hover:-translate-y-0.5 hover:border-ink hover:text-ink lg:max-w-xs lg:flex-1"
+                    >
+                        <span className="flex min-w-0 items-center gap-2">
+                            <svg
+                                viewBox="0 0 20 20"
+                                aria-hidden="true"
+                                className="h-3.5 w-3.5 shrink-0 text-ink"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.2"
+                            >
+                                <circle cx="9" cy="9" r="6" />
+                                <path d="M13.5 13.5 L18 18" strokeLinecap="round" />
+                            </svg>
+                            <span className="hidden truncate text-[11px] lg:inline">
+                                {locale === 'pt'
+                                    ? 'Buscar no observatório…'
+                                    : 'Search observatory…'}
+                            </span>
+                        </span>
+                        <kbd className="hidden shrink-0 border border-ink/30 bg-cream px-1.5 py-0.5 text-[10px] font-semibold text-ink sm:inline">
+                            Ctrl K
+                        </kbd>
+                    </button>
+
+                    <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
                         <Link
                             href="/about"
                             className={`border-2 px-3 py-1.5 font-display text-sm font-semibold transition-all ${
@@ -189,6 +232,12 @@ export default function AppLayout({ children }: PropsWithChildren) {
                     </footer>
                 </div>
             </div>
+
+            <CommandPalette
+                open={searchOpen}
+                onClose={() => setSearchOpen(false)}
+                locale={locale}
+            />
         </div>
     );
 }

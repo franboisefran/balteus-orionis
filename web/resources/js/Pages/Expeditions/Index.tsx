@@ -1,4 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
+import { useMemo, useState } from 'react';
 import AppLayout from '../../Layouts/AppLayout';
 import {
     EXPEDITION_CATEGORY_LABELS,
@@ -6,7 +7,10 @@ import {
     type Locale,
     type SharedPageProps,
 } from '../../lib/i18n';
-import type { BrandAccent, Expedition } from '../../types/domain';
+import { normalizeSearchText } from '../../lib/search';
+import type { BrandAccent, Expedition, ExpeditionCategory } from '../../types/domain';
+
+type ExpeditionSort = 'default' | 'shortest' | 'longest';
 
 type ExpeditionSummary = Expedition & {
     waypoints_count?: number;
@@ -40,6 +44,68 @@ const ACCENT_HOVER_TITLE: Record<BrandAccent, string> = {
 export default function ExpeditionsIndex({ expeditions }: ExpeditionsIndexProps) {
     const { props } = usePage<SharedPageProps>();
     const locale: Locale = props.locale === 'en' ? 'en' : 'pt';
+    const [query, setQuery] = useState('');
+    const [selectedCategory, setSelectedCategory] = useState<ExpeditionCategory | 'all'>('all');
+    const [sortBy, setSortBy] = useState<ExpeditionSort>('default');
+
+    const availableCategories = useMemo(() => {
+        const counts = new Map<ExpeditionCategory, number>();
+        for (const expedition of expeditions) {
+            counts.set(expedition.category, (counts.get(expedition.category) ?? 0) + 1);
+        }
+        return Array.from(counts.entries());
+    }, [expeditions]);
+
+    const filteredExpeditions = useMemo(() => {
+        const q = normalizeSearchText(query.trim());
+
+        const matched = expeditions.filter((expedition) => {
+            if (selectedCategory !== 'all' && expedition.category !== selectedCategory) {
+                return false;
+            }
+
+            if (q !== '') {
+                const categoryLabel = EXPEDITION_CATEGORY_LABELS[expedition.category];
+                const haystack = normalizeSearchText(
+                    [
+                        expedition.slug,
+                        expedition.title.pt,
+                        expedition.title.en,
+                        expedition.tagline?.pt ?? '',
+                        expedition.tagline?.en ?? '',
+                        categoryLabel?.pt ?? '',
+                        categoryLabel?.en ?? '',
+                    ].join(' '),
+                );
+                if (!haystack.includes(q)) return false;
+            }
+
+            return true;
+        });
+
+        if (sortBy === 'shortest') {
+            return [...matched].sort(
+                (a, b) => Number(a.estimated_minutes) - Number(b.estimated_minutes),
+            );
+        }
+
+        if (sortBy === 'longest') {
+            return [...matched].sort(
+                (a, b) => Number(b.estimated_minutes) - Number(a.estimated_minutes),
+            );
+        }
+
+        return matched;
+    }, [expeditions, query, selectedCategory, sortBy]);
+
+    const hasActiveFilters =
+        query.trim() !== '' || selectedCategory !== 'all' || sortBy !== 'default';
+
+    const clearFilters = () => {
+        setQuery('');
+        setSelectedCategory('all');
+        setSortBy('default');
+    };
 
     return (
         <AppLayout>
@@ -62,8 +128,120 @@ export default function ExpeditionsIndex({ expeditions }: ExpeditionsIndexProps)
                     </p>
                 </header>
 
+                <section
+                    aria-label={locale === 'pt' ? 'Filtros de Expedições' : 'Expedition filters'}
+                    className="mt-8 space-y-4 border-2 border-ink bg-paper p-4 shadow-brutal-sm sm:p-5"
+                >
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="relative flex-1 sm:max-w-md">
+                            <label htmlFor="expeditions-search" className="sr-only">
+                                {locale === 'pt' ? 'Buscar expedição' : 'Search expedition'}
+                            </label>
+                            <input
+                                id="expeditions-search"
+                                type="search"
+                                value={query}
+                                onChange={(e) => setQuery(e.target.value)}
+                                placeholder={
+                                    locale === 'pt'
+                                        ? 'Buscar expedição (ex.: Órion, horizonte, redshift)...'
+                                        : 'Search expedition (e.g. Orion, horizon, redshift)...'
+                                }
+                                className="w-full border-2 border-ink bg-cream px-3 py-2 font-mono text-xs text-ink placeholder:text-muted/75 focus:border-cobalt focus:outline-none"
+                            />
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-muted">
+                            <label className="inline-flex items-center gap-2">
+                                <span className="text-[11px]">
+                                    {locale === 'pt' ? 'Ordem:' : 'Sort:'}
+                                </span>
+                                <select
+                                    value={sortBy}
+                                    onChange={(e) => setSortBy(e.target.value as ExpeditionSort)}
+                                    className="border-2 border-ink bg-cream px-2 py-1 text-[11px] font-semibold text-ink focus:border-cobalt focus:outline-none"
+                                >
+                                    <option value="default">
+                                        {locale === 'pt' ? 'Editorial' : 'Editorial'}
+                                    </option>
+                                    <option value="shortest">
+                                        {locale === 'pt' ? 'Mais curtas' : 'Shortest first'}
+                                    </option>
+                                    <option value="longest">
+                                        {locale === 'pt' ? 'Mais longas' : 'Longest first'}
+                                    </option>
+                                </select>
+                            </label>
+
+                            <span>
+                                {locale === 'pt'
+                                    ? `${filteredExpeditions.length} de ${expeditions.length}`
+                                    : `${filteredExpeditions.length} of ${expeditions.length}`}
+                            </span>
+
+                            {hasActiveFilters && (
+                                <button
+                                    type="button"
+                                    onClick={clearFilters}
+                                    className="cursor-pointer border border-ink bg-cream px-2 py-1 text-[11px] font-semibold text-ink hover:bg-ink hover:text-cream"
+                                >
+                                    {locale === 'pt' ? 'Limpar' : 'Clear'}
+                                </button>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 border-t border-ink/15 pt-3">
+                        <span className="mr-1 font-mono text-[10px] uppercase tracking-wider text-muted">
+                            {locale === 'pt' ? 'Tema:' : 'Theme:'}
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => setSelectedCategory('all')}
+                            className={`cursor-pointer border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                                selectedCategory === 'all'
+                                    ? 'border-ink bg-ink font-semibold text-cream'
+                                    : 'border-ink/30 bg-cream text-ink hover:border-ink'
+                            }`}
+                        >
+                            {locale === 'pt' ? 'Todas' : 'All'} ({expeditions.length})
+                        </button>
+                        {availableCategories.map(([category, count]) => (
+                            <button
+                                key={category}
+                                type="button"
+                                onClick={() => setSelectedCategory(category)}
+                                className={`cursor-pointer border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                                    selectedCategory === category
+                                        ? 'border-cobalt bg-cobalt font-semibold text-cream'
+                                        : 'border-ink/30 bg-cream text-ink hover:border-ink'
+                                }`}
+                            >
+                                {EXPEDITION_CATEGORY_LABELS[category]?.[locale] ?? category} ({count})
+                            </button>
+                        ))}
+                    </div>
+                </section>
+
+                {filteredExpeditions.length === 0 && (
+                    <div className="mt-8 border-2 border-ink bg-paper p-8 text-center font-mono text-xs text-muted shadow-brutal-sm">
+                        <p>
+                            {locale === 'pt'
+                                ? 'Nenhuma expedição corresponde aos filtros atuais.'
+                                : 'No expeditions match the current filters.'}
+                        </p>
+                        <button
+                            type="button"
+                            onClick={clearFilters}
+                            className="mt-3 cursor-pointer border-2 border-ink bg-cream px-3 py-1.5 font-semibold text-ink hover:bg-ink hover:text-cream"
+                        >
+                            {locale === 'pt' ? 'Limpar filtros' : 'Clear filters'}
+                        </button>
+                    </div>
+                )}
+
                 <section className="mt-10 grid gap-6 md:grid-cols-2">
-                    {expeditions.map((expedition) => {
+                    {filteredExpeditions.map((expedition) => {
                         const heroImage = expedition.target_object?.hero_image_path ?? null;
 
                         return (

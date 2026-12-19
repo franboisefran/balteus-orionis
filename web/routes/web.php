@@ -6,6 +6,7 @@ use App\Http\Controllers\AtlasController;
 use App\Http\Controllers\ExpeditionController;
 use App\Http\Controllers\GenesisController;
 use App\Http\Controllers\LearnController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\Studio\AuthController;
 use App\Http\Controllers\Studio\CelestialObjectController;
 use App\Http\Controllers\Studio\SimbadLookupController;
@@ -18,6 +19,7 @@ use Inertia\Response;
 
 Route::get('/', fn (): Response => Inertia::render('Home'))->name('home');
 Route::get('/about', fn (): Response => Inertia::render('About'))->name('about');
+Route::get('/search', SearchController::class)->name('search');
 
 Route::prefix('atlas')->name('atlas.')->group(function (): void {
     Route::get('/', [AtlasController::class, 'index'])->name('index');
