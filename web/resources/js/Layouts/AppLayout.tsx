@@ -257,6 +257,12 @@ export default function AppLayout({ children }: PropsWithChildren) {
                                     >
                                         {locale === 'pt' ? 'Caderno' : 'Notebook'}
                                     </Link>
+                                    <Link
+                                        href="/sky-map"
+                                        className="transition-colors hover:text-raspberry"
+                                    >
+                                        {locale === 'pt' ? 'Carta celeste' : 'Sky map'}
+                                    </Link>
                                 </nav>
 
                                 <nav

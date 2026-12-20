@@ -12,7 +12,7 @@ interface LearnNavItem {
 }
 
 interface ToolNavItem {
-    id: 'tonight' | 'compare' | 'light-time' | 'lightbox' | 'notebook';
+    id: 'tonight' | 'compare' | 'light-time' | 'lightbox' | 'notebook' | 'sky-map';
     href: string;
     label: Record<Locale, string>;
     subtitle: Record<Locale, string>;
@@ -60,6 +60,14 @@ const TOOL_ITEMS: ToolNavItem[] = [
         subtitle: { pt: 'Salvos & passaporte', en: 'Bookmarks & stamps' },
         accent: 'text-emerald',
         activeRailClass: 'border-ink bg-ink text-emerald shadow-brutal-sm',
+    },
+    {
+        id: 'sky-map',
+        href: '/sky-map',
+        label: { pt: 'Carta celeste', en: 'Sky map' },
+        subtitle: { pt: 'Mapa J2000 · constelações', en: 'J2000 chart · constellations' },
+        accent: 'text-raspberry',
+        activeRailClass: 'border-ink bg-raspberry text-paper shadow-brutal-sm',
     },
 ];
 
@@ -184,6 +192,24 @@ function ToolIcon({ id, className }: { id: ToolNavItem['id']; className?: string
                 strokeLinejoin="round"
             >
                 <path d="M5.5 3.5h9v13l-4.5-3-4.5 3v-13Z" />
+            </svg>
+        );
+    }
+    if (id === 'sky-map') {
+        return (
+            <svg
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+                className={className ?? 'h-3.5 w-3.5 shrink-0'}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            >
+                <circle cx="10" cy="10" r="6.5" />
+                <path d="M3.5 10h13M10 3.5v13" />
+                <circle cx="12.5" cy="7.5" r="1" fill="currentColor" stroke="none" />
             </svg>
         );
     }

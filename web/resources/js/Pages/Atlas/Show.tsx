@@ -207,6 +207,16 @@ export default function AtlasShow({ object, telemetry = null }: AtlasShowProps) 
                             </Link>
                         )}
 
+                        {!isSun && object.ra_deg !== null && object.dec_deg !== null && (
+                            <Link
+                                href={`/sky-map?target=${object.slug}`}
+                                className="inline-flex items-center gap-1.5 border-2 border-ink bg-paper px-3 py-1.5 font-semibold text-ink shadow-brutal-sm transition-all hover:-translate-y-0.5 hover:border-raspberry hover:text-raspberry"
+                            >
+                                <span className="text-raspberry">⊕</span>
+                                <span>{locale === 'pt' ? 'Ver na carta' : 'Sky map'}</span>
+                            </Link>
+                        )}
+
                         <button
                             type="button"
                             onClick={() => toggleSavedObject(object.slug)}

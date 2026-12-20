@@ -101,8 +101,8 @@ export default function ExpeditionShow({ expedition }: ExpeditionShowProps) {
                                     ? `Expedição carimbada em ${formatStampDate(stamp.completedAt, locale)}`
                                     : `Expedition stamped on ${formatStampDate(stamp.completedAt, locale)}`
                                 : locale === 'pt'
-                                  ? 'Concluiu esta jornada? Registre o carimbo no seu caderno.'
-                                  : 'Finished this journey? Stamp it in your field notebook.'}
+                                  ? 'Concluiu esta jornada? Registre o carimbo no seu caderno'
+                                  : 'Finished this journey? Stamp it in your field notebook'}
                         </p>
                     </div>
 

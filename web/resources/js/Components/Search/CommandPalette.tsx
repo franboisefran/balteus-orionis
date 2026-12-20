@@ -155,6 +155,18 @@ const STATIC_PAGES: StaticPageEntry[] = [
         badgeClass: 'border-emerald/70 text-emerald',
     },
     {
+        id: 'page-sky-map',
+        href: '/sky-map',
+        title: { pt: 'Carta celeste interativa', en: 'Interactive Sky Map' },
+        meta: {
+            pt: 'Mapa J2000 com Via Láctea, eclíptica, constelações e horizonte',
+            en: 'J2000 chart with Milky Way, ecliptic, constellations, and horizon',
+        },
+        keywords: 'carta celeste sky map mapa ceu constelacoes via lactea ecliptica orion ra dec',
+        badge: { pt: 'MAP', en: 'MAP' },
+        badgeClass: 'border-raspberry/70 text-raspberry',
+    },
+    {
         id: 'page-bodies',
         href: '/learn/bodies',
         title: { pt: 'Guia de Corpos Celestes', en: 'Celestial Bodies Guide' },

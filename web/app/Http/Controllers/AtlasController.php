@@ -113,6 +113,23 @@ class AtlasController extends Controller
         ]);
     }
 
+    public function skyMap(Request $request): Response
+    {
+        $objects = CelestialObject::query()
+            ->published()
+            ->whereNotNull('ra_deg')
+            ->whereNotNull('dec_deg')
+            ->with('spectralLayers:id,celestial_object_id,band,mission,image_path,is_default,sort_order')
+            ->orderByDesc('is_featured')
+            ->orderBy('id')
+            ->get();
+
+        return Inertia::render('SkyMap', [
+            'objects' => $objects,
+            'initialTarget' => $request->string('target')->toString() ?: null,
+        ]);
+    }
+
     public function show(CelestialObject $celestialObject): Response
     {
         abort_unless($celestialObject->status === PublicationStatus::Published, 404);
