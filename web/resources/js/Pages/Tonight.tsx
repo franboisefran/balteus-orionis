@@ -276,10 +276,10 @@ export default function Tonight({ objects }: TonightProps) {
                         {locale === 'pt' ? 'No céu esta noite' : 'In the sky tonight'}
                     </h1>
 
-                    <p className="mt-3 max-w-3xl font-display text-lg font-semibold text-ink/85 sm:text-xl">
+                    <p className="mt-3 text-pretty font-display text-lg font-semibold text-ink/85 sm:text-xl">
                         {locale === 'pt'
-                            ? 'Quais objetos do Atlas cruzam o seu céu entre 20h e 04h — calculado em tempo real pelas coordenadas celestes e pela latitude do seu hemisfério'
-                            : 'Which Atlas objects cross your night sky between 20:00 and 04:00 — calculated live from celestial coordinates and your hemisphere’s latitude'}
+                            ? 'Quais objetos do Atlas cruzam o seu céu entre 20h e 04h, por coordenadas e hemisfério'
+                            : 'Atlas objects crossing your sky between 20:00 and 04:00, by coordinates and hemisphere'}
                     </p>
                 </header>
 
@@ -326,38 +326,57 @@ export default function Tonight({ objects }: TonightProps) {
                             </span>
                         </div>
 
-                        <div className="mt-2 flex flex-wrap items-center gap-2">
-                            <input
-                                id="tonight-date"
-                                type="date"
-                                value={dateStr}
-                                onChange={(e) => {
-                                    if (e.target.value) setDateStr(e.target.value);
-                                }}
-                                className="border-2 border-ink bg-cream px-2.5 py-1.5 font-mono text-xs text-ink focus:border-raspberry focus:outline-none"
-                            />
+                        <div className="mt-2 space-y-2">
+                            {/* Linha 1: seletor de data + botão Hoje */}
+                            <div className="flex items-center gap-2">
+                                <input
+                                    id="tonight-date"
+                                    type="date"
+                                    value={dateStr}
+                                    onChange={(e) => {
+                                        if (e.target.value) setDateStr(e.target.value);
+                                    }}
+                                    className="min-w-0 flex-1 border-2 border-ink bg-cream px-2.5 py-1.5 font-mono text-xs text-ink focus:border-raspberry focus:outline-none"
+                                />
 
-                            <button
-                                type="button"
-                                onClick={() => setDateStr(todayStr)}
-                                className="cursor-pointer border border-ink/40 bg-cream px-2 py-1.5 font-mono text-[11px] font-semibold text-ink hover:border-ink hover:bg-ink hover:text-cream"
-                            >
-                                {locale === 'pt' ? 'Hoje' : 'Today'}
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => setDateStr(`${currentYear}-01-06`)}
-                                className="cursor-pointer border border-ink/40 bg-cream px-2 py-1.5 font-mono text-[11px] text-ink hover:border-ink hover:bg-ink hover:text-cream"
-                            >
-                                {locale === 'pt' ? '06 Jan (Órion)' : 'Jan 6 (Orion)'}
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => setDateStr(`${currentYear}-07-15`)}
-                                className="cursor-pointer border border-ink/40 bg-cream px-2 py-1.5 font-mono text-[11px] text-ink hover:border-ink hover:bg-ink hover:text-cream"
-                            >
-                                {locale === 'pt' ? 'Jul (Via Láctea)' : 'Jul (Milky Way)'}
-                            </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setDateStr(todayStr)}
+                                    className={`shrink-0 cursor-pointer border-2 px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                                        dateStr === todayStr
+                                            ? 'border-ink bg-ink text-cream'
+                                            : 'border-ink/40 bg-cream text-ink hover:border-ink hover:bg-ink hover:text-cream'
+                                    }`}
+                                >
+                                    {locale === 'pt' ? 'Hoje' : 'Today'}
+                                </button>
+                            </div>
+
+                            {/* Linha 2: atalhos sazonais */}
+                            <div className="grid grid-cols-2 gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setDateStr(`${currentYear}-01-06`)}
+                                    className={`cursor-pointer border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                                        dateStr === `${currentYear}-01-06`
+                                            ? 'border-ink bg-ink font-semibold text-cream'
+                                            : 'border-ink/40 bg-cream text-ink hover:border-ink hover:bg-ink hover:text-cream'
+                                    }`}
+                                >
+                                    {locale === 'pt' ? '06 Jan · Órion' : 'Jan 6 · Orion'}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setDateStr(`${currentYear}-07-15`)}
+                                    className={`cursor-pointer border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                                        dateStr === `${currentYear}-07-15`
+                                            ? 'border-ink bg-ink font-semibold text-cream'
+                                            : 'border-ink/40 bg-cream text-ink hover:border-ink hover:bg-ink hover:text-cream'
+                                    }`}
+                                >
+                                    {locale === 'pt' ? '15 Jul · Via Láctea' : 'Jul 15 · Milky Way'}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -567,8 +586,8 @@ export default function Tonight({ objects }: TonightProps) {
                                 onChange={(e) => setQuery(e.target.value)}
                                 placeholder={
                                     locale === 'pt'
-                                        ? 'Filtrar por nome, catálogo ou constelação (ex.: Orion, M42)...'
-                                        : 'Filter by name, catalog ID, or constellation (e.g. Orion, M42)...'
+                                        ? 'Nome, catálogo ou constelação (ex.: M42)...'
+                                        : 'Name, catalog ID, or constellation (e.g. M42)...'
                                 }
                                 className="w-full border-2 border-ink bg-cream px-3 py-2 font-mono text-xs text-ink placeholder:text-muted/75 focus:border-emerald focus:outline-none"
                             />

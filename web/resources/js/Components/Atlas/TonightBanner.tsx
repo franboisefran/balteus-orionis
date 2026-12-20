@@ -81,28 +81,27 @@ export default function TonightBanner({ objects, locale }: TonightBannerProps) {
 
     return (
         <section
-            data-surface="darkroom"
             aria-label={locale === 'pt' ? 'No céu esta noite' : 'In the sky tonight'}
-            className="mt-8 flex flex-col gap-4 border-2 border-ink bg-chamber px-5 py-4 text-starlight shadow-brutal-sm lg:flex-row lg:items-center lg:justify-between"
+            className="mt-8 flex flex-col gap-4 border-2 border-ink bg-paper px-5 py-4 text-ink shadow-brutal-sm lg:flex-row lg:items-center lg:justify-between"
         >
             <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                    <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.14em] text-emerald">
+                    <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.14em] text-ink">
                         <span
                             aria-hidden="true"
-                            className="inline-block h-2 w-2 rounded-full bg-emerald"
+                            className="inline-block h-2 w-2 rounded-full border border-ink bg-emerald"
                         />
                         {locale === 'pt' ? 'No céu esta noite' : 'In the sky tonight'}
                     </span>
 
-                    <span aria-hidden="true" className="text-starlight/30">
+                    <span aria-hidden="true" className="text-ink/30">
                         ·
                     </span>
 
                     <div
                         role="group"
                         aria-label={locale === 'pt' ? 'Hemisfério' : 'Hemisphere'}
-                        className="inline-flex border border-gridline bg-[#06080D] text-[10px]"
+                        className="inline-flex border border-ink bg-cream text-[10px]"
                     >
                         {(['south', 'north'] as const).map((id) => (
                             <button
@@ -111,8 +110,8 @@ export default function TonightBanner({ objects, locale }: TonightBannerProps) {
                                 onClick={() => setHemisphereId(id)}
                                 className={`cursor-pointer px-2 py-0.5 uppercase transition-colors ${
                                     hemisphereId === id
-                                        ? 'bg-emerald font-bold text-chamber'
-                                        : 'text-starlight/70 hover:text-starlight'
+                                        ? 'bg-ink font-bold text-cream'
+                                        : 'text-ink/70 hover:text-ink'
                                 }`}
                             >
                                 {id === 'south'
@@ -127,7 +126,7 @@ export default function TonightBanner({ objects, locale }: TonightBannerProps) {
                     </div>
                 </div>
 
-                <p className="mt-2 font-display text-sm font-semibold text-starlight sm:text-base">
+                <p className="mt-2 font-display text-sm font-semibold text-ink sm:text-base">
                     {locale === 'pt'
                         ? `${summary.visibleCount} astros do Atlas cruzam o céu hoje (${summary.primeCount} acima de 30°)`
                         : `${summary.visibleCount} Atlas objects cross the night sky tonight (${summary.primeCount} above 30°)`}
@@ -135,19 +134,17 @@ export default function TonightBanner({ objects, locale }: TonightBannerProps) {
 
                 {summary.highlights.length > 0 && (
                     <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
-                        <span className="text-starlight/50">
+                        <span className="text-muted">
                             {locale === 'pt' ? 'Mais altos:' : 'Highest:'}
                         </span>
                         {summary.highlights.map(({ object, peakAlt }) => (
                             <Link
                                 key={object.id}
                                 href={`/atlas/${object.slug}`}
-                                className="inline-flex items-center gap-1 border border-gridline bg-[#06080D] px-2 py-0.5 text-starlight/90 transition-colors hover:border-emerald hover:text-emerald"
+                                className="inline-flex items-center gap-1 border border-ink/30 bg-cream px-2 py-0.5 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-cream"
                             >
                                 <span>{pickLocale(object.name, locale)}</span>
-                                <span className="text-starlight/50">
-                                    {Math.round(peakAlt)}°
-                                </span>
+                                <span className="opacity-65">{Math.round(peakAlt)}°</span>
                             </Link>
                         ))}
                     </div>
@@ -156,7 +153,7 @@ export default function TonightBanner({ objects, locale }: TonightBannerProps) {
 
             <Link
                 href="/tonight"
-                className="shrink-0 self-start border border-emerald bg-emerald px-4 py-2 font-mono text-xs font-bold text-chamber transition-opacity hover:opacity-90 lg:self-center"
+                className="shrink-0 self-start border-2 border-ink bg-emerald px-4 py-2 font-mono text-xs font-bold text-ink shadow-brutal-sm transition-transform hover:-translate-y-0.5 lg:self-center"
             >
                 {locale === 'pt' ? 'Ver boletim do céu →' : 'Open sky bulletin →'}
             </Link>
