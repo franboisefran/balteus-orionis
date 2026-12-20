@@ -239,4 +239,4 @@ Astronomical imagery and catalog data are sourced from open scientific archives:
 
 ## Author
 
-Built by **Francielle Ferrari Floriano (Fran)** · [@franboisefran](https://github.com/franboisefran)
+Built by **franzoca** · [@franboisefran](https://github.com/franboisefran)
