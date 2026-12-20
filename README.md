@@ -133,7 +133,7 @@ balteus-orionis/
 │   ├── fetch_sun.py            # NASA SDO multi-channel solar importer (HMI & AIA)
 │   ├── fetch_solar_system.py   # Spacecraft portraits for planets, moons, dwarf planets & comets
 │   └── targets-wave*.json      # Reproducible batch manifests
-├── docker/                     # PHP 8.3, Nginx 1.27 & Python 3.14 Dockerfiles
+├── docker/                     # PHP 8.4, Nginx 1.27 & Python 3.14 Dockerfiles
 └── .github/workflows/ci.yml    # Parallel Backend (PostgreSQL 16) + Frontend CI
 ```
 
