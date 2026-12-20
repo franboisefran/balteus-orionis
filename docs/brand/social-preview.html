@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Balteus Orionis · Social Preview (1280×640)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    />
+    <style>
+        :root {
+            --cream: #f7f3e9;
+            --paper: #fffdf7;
+            --ink: #111318;
+            --muted: #525866;
+            --chamber: #0b0e14;
+            --chamber-soft: #121722;
+            --gridline: rgba(244, 241, 234, 0.14);
+            --starlight: #f4f1ea;
+            --raspberry: #e11d74;
+            --emerald: #10b981;
+            --cobalt: #2563eb;
+            --amber: #d97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #1f242d;
+            padding: 32px;
+            font-family: 'Space Grotesk', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        #card {
+            width: 1280px;
+            height: 640px;
+            background: var(--cream);
+            color: var(--ink);
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 44px;
+            padding: 46px 52px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ── Coluna Esquerda · Editorial Neo-Brutalista ── */
+        .left {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 2;
+        }
+
+        .top-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            width: fit-content;
+            background: var(--paper);
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 7px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+        }
+
+        .top-badge .dot-pink {
+            color: var(--raspberry);
+        }
+
+        .top-badge .version {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .hero-copy {
+            margin-top: 12px;
+        }
+
+        .title {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 92px;
+            font-weight: 800;
+            line-height: 0.94;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+        }
+
+        .subtitle {
+            margin-top: 18px;
+            font-size: 23px;
+            font-weight: 700;
+            color: rgba(17, 19, 24, 0.88);
+            letter-spacing: -0.01em;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 26px;
+        }
+
+        .metric {
+            background: var(--paper);
+            border: 2.5px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 13px 14px 12px;
+        }
+
+        .metric-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+
+        .metric-lbl {
+            margin-top: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .c-pink { color: var(--raspberry); }
+        .c-emerald { color: var(--emerald); }
+        .c-cobalt { color: var(--cobalt); }
+        .c-amber { color: var(--amber); }
+
+        .stack-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 20px;
+        }
+
+        .pill {
+            background: var(--paper);
+            border: 2px solid var(--ink);
+            padding: 5px 11px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--ink);
+        }
+
+        .pill-accent {
+            background: var(--ink);
+            color: var(--cream);
+        }
+
+        /* ── Coluna Direita · Câmara Escura Astronômica ── */
+        .darkroom {
+            background: var(--chamber);
+            border: 3px solid var(--ink);
+            box-shadow: 8px 8px 0 var(--ink);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            color: var(--starlight);
+        }
+
+        .darkroom::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(244, 241, 234, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(244, 241, 234, 0.05) 1px, transparent 1px);
+            background-size: 46px 46px;
+            pointer-events: none;
+        }
+
+        .dr-header {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            letter-spacing: 0.14em;
+            color: rgba(244, 241, 234, 0.62);
+            border-bottom: 1px solid var(--gridline);
+            padding-bottom: 10px;
+        }
+
+        .dr-header strong {
+            color: var(--emerald);
+            font-weight: 700;
+        }
+
+        /* Diagrama SVG do Cinturão de Órion */
+        .belt-box {
+            position: relative;
+            z-index: 2;
+            height: 196px;
+            width: 100%;
+        }
+
+        .belt-box svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+        }
+
+        /* Visor com capturas reais do Atlas */
+        .viewport {
+            position: relative;
+            z-index: 2;
+            height: 248px;
+            border: 1.5px solid rgba(244, 241, 234, 0.28);
+            background: radial-gradient(circle at 52% 48%, #47253a 0%, #191326 42%, #07090e 100%);
+            overflow: hidden;
+        }
+
+        .viewport-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: contrast(1.08) saturate(1.1);
+            display: block;
+        }
+
+        .viewport-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 42%, rgba(7, 9, 14, 0.62) 100%);
+            pointer-events: none;
+        }
+
+        .reticle {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .saturn-inset {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 126px;
+            height: 126px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(244, 241, 234, 0.45);
+            background: #040508;
+            box-shadow: 0 0 0 4px rgba(11, 14, 20, 0.72);
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+        }
+
+        .saturn-inset img {
+            width: 112%;
+            height: 112%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .saturn-tag {
+            position: absolute;
+            top: 146px;
+            right: 26px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            letter-spacing: 0.1em;
+            color: rgba(244, 241, 234, 0.85);
+            background: rgba(11, 14, 20, 0.86);
+            border: 1px solid rgba(244, 241, 234, 0.24);
+            padding: 2px 7px;
+        }
+
+        .bands-strip {
+            position: absolute;
+            left: 12px;
+            bottom: 12px;
+            background: rgba(11, 14, 20, 0.88);
+            border: 1px solid rgba(244, 241, 234, 0.28);
+            padding: 5px 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--starlight);
+        }
+
+        .bands-strip span {
+            color: var(--raspberry);
+            margin: 0 4px;
+        }
+
+        .dr-footer {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            letter-spacing: 0.12em;
+            color: rgba(244, 241, 234, 0.58);
+        }
+
+        .dr-footer .handle {
+            color: rgba(244, 241, 234, 0.82);
+        }
+    </style>
+</head>
+<body>
+    <main id="card">
+        <section class="left">
+            <div>
+                <div class="top-badge">
+                    <span>δ <span class="dot-pink">·</span> ε <span class="dot-pink">·</span> ζ ORI</span>
+                    <span class="version">v1.0.0</span>
+                </div>
+
+                <div class="hero-copy">
+                    <h1 class="title">Balteus<br />Orionis</h1>
+                    <p class="subtitle">Bilingual Multispectral Web Observatory</p>
+                </div>
+
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-val c-pink">150</div>
+                        <div class="metric-lbl">Objects</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-val c-emerald">504</div>
+                        <div class="metric-lbl">Layers</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-val c-cobalt">18</div>
+                        <div class="metric-lbl">Expeditions</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-val c-amber">12</div>
+                        <div class="metric-lbl">Tracks</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stack-row">
+                <span class="pill">LARAVEL 13</span>
+                <span class="pill">REACT 19</span>
+                <span class="pill">POSTGRESQL 16</span>
+                <span class="pill pill-accent">ASTROPY FITS/HiPS</span>
+            </div>
+        </section>
+
+        <aside class="darkroom">
+            <div class="dr-header">
+                <span>CELESTIAL ATLAS · <strong>ICRS</strong></span>
+                <span>MULTISPECTRAL OBSERVATORY</span>
+            </div>
+
+            <div class="belt-box">
+                <svg viewBox="0 0 460 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="glowPink" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ff6bb0" stop-opacity="1" />
+                            <stop offset="40%" stop-color="#e11d74" stop-opacity="0.7" />
+                            <stop offset="100%" stop-color="#e11d74" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="glowEmerald" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#a7f3d0" stop-opacity="1" />
+                            <stop offset="40%" stop-color="#10b981" stop-opacity="0.7" />
+                            <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="glowCobalt" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#93c5fd" stop-opacity="1" />
+                            <stop offset="40%" stop-color="#3b82f6" stop-opacity="0.75" />
+                            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Arcos sutis de grade equatorial -->
+                    <path d="M 95 6 C 72 68, 72 130, 95 190" stroke="rgba(244,241,234,0.13)" stroke-width="1" />
+                    <path d="M 230 6 L 230 190" stroke="rgba(244,241,234,0.10)" stroke-width="1" />
+                    <path d="M 365 6 C 388 68, 388 130, 365 190" stroke="rgba(244,241,234,0.13)" stroke-width="1" />
+                    <line x1="8" y1="98" x2="452" y2="98" stroke="rgba(244,241,234,0.10)" stroke-width="1" />
+
+                    <!-- Linha tracejada ligando o Cinturão -->
+                    <path
+                        d="M 104 136 Q 170 116 232 92 Q 294 68 358 46"
+                        stroke="rgba(244,241,234,0.38)"
+                        stroke-width="1.3"
+                        stroke-dasharray="4 5"
+                    />
+
+                    <!-- Estrelinhas de fundo -->
+                    <circle cx="48" cy="52" r="1.4" fill="rgba(244,241,234,0.45)" />
+                    <circle cx="164" cy="38" r="1.1" fill="rgba(244,241,234,0.35)" />
+                    <circle cx="310" cy="148" r="1.3" fill="rgba(244,241,234,0.4)" />
+                    <circle cx="418" cy="128" r="1.1" fill="rgba(244,241,234,0.3)" />
+
+                    <!-- ζ Alnitak -->
+                    <circle cx="104" cy="136" r="24" fill="url(#glowPink)" />
+                    <path d="M104 122 L106.5 133.5 L118 136 L106.5 138.5 L104 150 L101.5 138.5 L90 136 L101.5 133.5 Z" fill="#fff5fa" />
+                    <text x="122" y="152" fill="#f4f1ea" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">ζ Alnitak</text>
+                    <text x="122" y="167" fill="rgba(244,241,234,0.62)" font-family="JetBrains Mono, monospace" font-size="10">05h 40m · −01° 56′</text>
+
+                    <!-- ε Alnilam -->
+                    <circle cx="232" cy="92" r="25" fill="url(#glowEmerald)" />
+                    <path d="M232 77 L234.6 89.4 L247 92 L234.6 94.6 L232 107 L229.4 94.6 L217 92 L229.4 89.4 Z" fill="#f0fdf9" />
+                    <text x="251" y="106" fill="#f4f1ea" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">ε Alnilam</text>
+                    <text x="251" y="121" fill="rgba(244,241,234,0.62)" font-family="JetBrains Mono, monospace" font-size="10">05h 36m · −01° 12′</text>
+
+                    <!-- δ Mintaka -->
+                    <circle cx="358" cy="46" r="24" fill="url(#glowCobalt)" />
+                    <path d="M358 32 L360.5 43.5 L372 46 L360.5 48.5 L358 60 L355.5 48.5 L344 46 L355.5 43.5 Z" fill="#eff6ff" />
+                    <text x="374" y="60" fill="#f4f1ea" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">δ Mintaka</text>
+                    <text x="374" y="75" fill="rgba(244,241,234,0.62)" font-family="JetBrains Mono, monospace" font-size="10">05h 32m · −00° 17′</text>
+                </svg>
+            </div>
+
+            <div class="viewport">
+                <img
+                    class="viewport-img"
+                    src="../../web/public/media/atlas/m42-orion-nebula/optical.webp"
+                    alt="Orion Nebula (DSS2 Optical)"
+                    onerror="this.style.display='none'"
+                />
+                <div class="viewport-vignette"></div>
+
+                <!-- Retículo astronômico -->
+                <svg class="reticle" viewBox="0 0 460 248" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="218" cy="126" r="88" stroke="rgba(244,241,234,0.34)" stroke-width="1" />
+                    <circle cx="218" cy="126" r="118" stroke="rgba(244,241,234,0.14)" stroke-width="1" stroke-dasharray="3 4" />
+                    <line x1="218" y1="112" x2="218" y2="140" stroke="rgba(244,241,234,0.75)" stroke-width="1.2" />
+                    <line x1="204" y1="126" x2="232" y2="126" stroke="rgba(244,241,234,0.75)" stroke-width="1.2" />
+                    <circle cx="62" cy="60" r="24" stroke="rgba(244,241,234,0.28)" stroke-width="1" />
+                    <circle cx="62" cy="60" r="14" stroke="rgba(244,241,234,0.18)" stroke-width="1" />
+                    <line x1="62" y1="30" x2="62" y2="90" stroke="rgba(244,241,234,0.22)" stroke-width="1" />
+                    <line x1="32" y1="60" x2="92" y2="60" stroke="rgba(244,241,234,0.22)" stroke-width="1" />
+                </svg>
+
+                <div class="saturn-inset">
+                    <img
+                        src="../../web/public/media/atlas/saturn/optical-spacecraft.webp"
+                        alt="Saturn (Cassini)"
+                        onerror="this.parentElement.style.display='none'"
+                    />
+                </div>
+                <div class="saturn-tag">SATURN · SOL-VI</div>
+
+                <div class="bands-strip">
+                    DSS2<span>·</span>2MASS<span>·</span>AllWISE<span>·</span>NVSS
+                </div>
+            </div>
+
+            <div class="dr-footer">
+                <span>FITS · HiPS · SIMBAD · NASA SDO</span>
+                <span class="handle">@franboisefran</span>
+            </div>
+        </aside>
+    </main>
+</body>
+</html>
