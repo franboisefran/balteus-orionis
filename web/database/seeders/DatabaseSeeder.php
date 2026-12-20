@@ -22,6 +22,9 @@ class DatabaseSeeder extends Seeder
             AtlasWave4ExoticAndSolarSeeder::class,
             GenesisExpeditionsExpansionSeeder::class,
             GenesisExpeditionsCatalogSeeder::class,
+            GenesisExpeditionsExpansionSeeder::class,
+            GenesisExpeditionsCatalogSeeder::class,
+            ExpeditionsWave2Seeder::class,
         ]);
     }
 }

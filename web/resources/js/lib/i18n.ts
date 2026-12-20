@@ -99,6 +99,7 @@ export const EXPEDITION_CATEGORY_LABELS: Record<ExpeditionCategory, LocalizedTex
     cosmic_scale: { pt: 'Escala cósmica', en: 'Cosmic scale' },
     relativistic_time: { pt: 'Tempo relativístico', en: 'Relativistic time' },
     stellar_death: { pt: 'Morte estelar', en: 'Stellar death' },
+    planetary_worlds: { pt: 'Mundos & Oceanos', en: 'Worlds & Oceans' },
 };
 
 export function formatLifespan(myr: number, locale: Locale): string {

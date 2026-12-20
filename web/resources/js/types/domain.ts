@@ -52,7 +52,8 @@ export type ExpeditionCategory =
     | 'black_hole'
     | 'cosmic_scale'
     | 'relativistic_time'
-    | 'stellar_death';
+    | 'stellar_death'
+    | 'planetary_worlds';
 
 export type BrandAccent = 'raspberry' | 'emerald' | 'amber' | 'cobalt';
 

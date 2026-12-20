@@ -10,4 +10,5 @@ enum ExpeditionCategory: string
     case CosmicScale = 'cosmic_scale';
     case RelativisticTime = 'relativistic_time';
     case StellarDeath = 'stellar_death';
+    case PlanetaryWorlds = 'planetary_worlds';
 }
