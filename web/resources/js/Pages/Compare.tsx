@@ -39,14 +39,20 @@ interface CompareProps {
 }
 
 const TYPE_ORDER: CelestialObjectType[] = [
+    'solar_body',
+    'exoplanet',
+    'pulsar',
+    'white_dwarf',
+    'brown_dwarf',
     'star',
     'star_system',
-    'black_hole',
-    'quasar',
     'nebula',
     'supernova_remnant',
     'star_cluster',
+    'black_hole',
+    'quasar',
     'galaxy',
+    'galaxy_cluster',
 ];
 
 function resolveObjectImage(object: CompareObject): string | null {

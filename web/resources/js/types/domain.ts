@@ -13,7 +13,13 @@ export type CelestialObjectType =
     | 'black_hole'
     | 'quasar'
     | 'galaxy'
-    | 'star_cluster';
+    | 'star_cluster'
+    | 'pulsar'
+    | 'exoplanet'
+    | 'galaxy_cluster'
+    | 'white_dwarf'
+    | 'brown_dwarf'
+    | 'solar_body';
 
 export type SpectralBand =
     | 'optical'

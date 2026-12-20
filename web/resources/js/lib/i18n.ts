@@ -32,6 +32,12 @@ export const OBJECT_TYPE_LABELS: Record<CelestialObjectType, LocalizedText> = {
     quasar: { pt: 'Quasar', en: 'Quasar' },
     galaxy: { pt: 'Galáxia', en: 'Galaxy' },
     star_cluster: { pt: 'Aglomerado estelar', en: 'Star cluster' },
+    pulsar: { pt: 'Pulsar/ Estrela de nêutrons', en: 'Pulsar/Neutron star' },
+    exoplanet: { pt: 'Exoplaneta', en: 'Exoplanet' },
+    galaxy_cluster: { pt: 'Aglomerado de galáxias', en: 'Galaxy cluster' },
+    white_dwarf: { pt: 'Anã branca', en: 'White dwarf' },
+    brown_dwarf: { pt: 'Anã marrom', en: 'Brown dwarf' },
+    solar_body: { pt: 'Sistema Solar', en: 'Solar System' },
 };
 
 export const SPECTRAL_BAND_LABELS: Record<SpectralBand, LocalizedText> = {
@@ -52,6 +58,14 @@ export const METRIC_LABELS: Record<string, LocalizedText> = {
     luminosity_solar: { pt: 'Luminosidade (L☉)', en: 'Luminosity (L☉)' },
     schwarzschild_radius_km: { pt: 'Raio de Schwarzschild (km)', en: 'Schwarzschild radius (km)' },
     expansion_km_s: { pt: 'Velocidade de expansão (km/s)', en: 'Expansion velocity (km/s)' },
+    diameter_km: { pt: 'Diâmetro (km)', en: 'Diameter (km)' },
+    radius_earth: { pt: 'Raio (R⊕)', en: 'Radius (R⊕)' },
+    mass_earth: { pt: 'Massa (M⊕)', en: 'Mass (M⊕)' },
+    mass_jupiter: { pt: 'Massa (M♃)', en: 'Mass (M♃)' },
+    orbital_period_days: { pt: 'Período orbital (dias)', en: 'Orbital period (days)' },
+    spin_period_ms: { pt: 'Período de rotação (ms)', en: 'Spin period (ms)' },
+    member_galaxies: { pt: 'Galáxias-membro (est.)', en: 'Member galaxies (est.)' },
+    moons_count: { pt: 'Luas conhecidas', en: 'Known moons' },
 };
 
 export function formatNumber(value: unknown, locale: Locale): string {
@@ -111,6 +125,12 @@ export const OBJECT_TYPE_PLURAL_LABELS: Record<CelestialObjectType, LocalizedTex
     quasar: { pt: 'Quasares', en: 'Quasars' },
     galaxy: { pt: 'Galáxias', en: 'Galaxies' },
     star_cluster: { pt: 'Aglomerados', en: 'Star clusters' },
+    pulsar: { pt: 'Pulsares', en: 'Pulsars' },
+    exoplanet: { pt: 'Exoplanetas', en: 'Exoplanets' },
+    galaxy_cluster: { pt: 'Aglomerados de galáxias', en: 'Galaxy clusters' },
+    white_dwarf: { pt: 'Anãs brancas', en: 'White dwarfs' },
+    brown_dwarf: { pt: 'Anãs marrons', en: 'Brown dwarfs' },
+    solar_body: { pt: 'Sistema Solar', en: 'Solar System' },
 };
 
 const CONSTELLATION_LABELS: Record<string, LocalizedText> = {
@@ -133,10 +153,29 @@ const CONSTELLATION_LABELS: Record<string, LocalizedText> = {
     Scorpius: { pt: 'Escorpião', en: 'Scorpius' },
     Scutum: { pt: 'Escudo', en: 'Scutum' },
     Serpens: { pt: 'Serpente', en: 'Serpens' },
+    Virgo: { pt: 'Virgem', en: 'Virgo' },
+    Cancer: { pt: 'Câncer', en: 'Cancer' },
+    'Canis Minor': { pt: 'Cão Menor', en: 'Canis Minor' },
+    'Coma Berenices': { pt: 'Cabeleira de Berenice', en: 'Coma Berenices' },
+    Crux: { pt: 'Cruzeiro do Sul', en: 'Crux' },
+    Dorado: { pt: 'Dourado', en: 'Dorado' },
+    Fornax: { pt: 'Fornalha', en: 'Fornax' },
+    Gemini: { pt: 'Gêmeos', en: 'Gemini' },
+    Hydra: { pt: 'Hidra', en: 'Hydra' },
+    Leo: { pt: 'Leão', en: 'Leo' },
+    Lepus: { pt: 'Lebre', en: 'Lepus' },
+    Ophiuchus: { pt: 'Ofiúco', en: 'Ophiuchus' },
+    Pegasus: { pt: 'Pégaso', en: 'Pegasus' },
+    Perseus: { pt: 'Perseu', en: 'Perseus' },
+    Pisces: { pt: 'Peixes', en: 'Pisces' },
     Taurus: { pt: 'Touro', en: 'Taurus' },
     Triangulum: { pt: 'Triângulo', en: 'Triangulum' },
+    Tucana: { pt: 'Tucano', en: 'Tucana' },
+    'Ursa Major': { pt: 'Ursa Maior', en: 'Ursa Major' },
     'Ursa Minor': { pt: 'Ursa Menor', en: 'Ursa Minor' },
-    Virgo: { pt: 'Virgem', en: 'Virgo' },
+    Vela: { pt: 'Vela', en: 'Vela' },
+    Volans: { pt: 'Peixe Voador', en: 'Volans' },
+    Vulpecula: { pt: 'Raposa', en: 'Vulpecula' },
 };
 
 export function formatConstellation(name: string | null | undefined, locale: Locale): string {

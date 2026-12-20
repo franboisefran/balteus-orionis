@@ -76,6 +76,12 @@ export const OBJECT_TYPE_COLORS: Record<CelestialObjectType, string> = {
     galaxy: '#C084FC',
     black_hole: '#3CE8B5',
     quasar: '#60A5FA',
+    pulsar: '#22D3EE',
+    exoplanet: '#34D399',
+    galaxy_cluster: '#A78BFA',
+    white_dwarf: '#E2E8F0',
+    brown_dwarf: '#F97316',
+    solar_body: '#FACC15',
 };
 
 export interface ConstellationAsterism {

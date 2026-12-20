@@ -14,4 +14,10 @@ enum CelestialObjectType: string
     case Quasar = 'quasar';
     case Galaxy = 'galaxy';
     case StarCluster = 'star_cluster';
+    case Pulsar = 'pulsar';
+    case Exoplanet = 'exoplanet';
+    case GalaxyCluster = 'galaxy_cluster';
+    case WhiteDwarf = 'white_dwarf';
+    case BrownDwarf = 'brown_dwarf';
+    case SolarBody = 'solar_body';
 }

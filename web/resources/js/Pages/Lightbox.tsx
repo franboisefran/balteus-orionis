@@ -25,14 +25,20 @@ type LightboxMode = 'curtain' | 'grid' | 'blend';
 type BlendComposite = 'normal' | 'screen' | 'lighten' | 'difference';
 
 const TYPE_ORDER: CelestialObjectType[] = [
-    'nebula',
-    'supernova_remnant',
-    'galaxy',
-    'black_hole',
-    'quasar',
-    'star_cluster',
+    'solar_body',
+    'exoplanet',
+    'pulsar',
+    'white_dwarf',
+    'brown_dwarf',
     'star',
     'star_system',
+    'nebula',
+    'supernova_remnant',
+    'star_cluster',
+    'black_hole',
+    'quasar',
+    'galaxy',
+    'galaxy_cluster',
 ];
 
 const BLEND_MODES: Array<{ id: BlendComposite; label: Record<Locale, string> }> = [

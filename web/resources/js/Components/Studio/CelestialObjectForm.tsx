@@ -37,16 +37,21 @@ type ObjectFormData = {
 };
 
 const OBJECT_TYPES: CelestialObjectType[] = [
-    'nebula',
-    'supernova_remnant',
+    'solar_body',
+    'exoplanet',
+    'pulsar',
+    'white_dwarf',
+    'brown_dwarf',
     'star',
     'star_system',
+    'nebula',
+    'supernova_remnant',
+    'star_cluster',
     'black_hole',
     'quasar',
     'galaxy',
-    'star_cluster',
+    'galaxy_cluster',
 ];
-
 const DEPTHS = [
     { key: 'intro', label: { pt: 'Visão geral (Intro)', en: 'Overview (Intro)' } },
     { key: 'conceptual', label: { pt: 'Conceitual', en: 'Conceptual' } },

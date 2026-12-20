@@ -186,6 +186,108 @@ const BODY_GUIDES: BodyGuideEntry[] = [
             en: 'Radio (NVSS) lights up radio-loud quasars as unmistakable beacons even when they look like faint dots optically',
         },
     },
+    {
+        type: 'pulsar',
+        accent: 'text-emerald',
+        bands: ['radio', 'xray'],
+        summary: {
+            pt: 'Estrelas de nêutrons ultradensas girando dezenas ou centenas de vezes por segundo e varrendo o espaço com feixes de rádio e raios X como um farol cósmico',
+            en: 'Ultradense neutron stars spinning dozens to hundreds of times per second, sweeping beams of radio waves and X-rays across space like cosmic lighthouses',
+        },
+        howItForms: {
+            pt: 'Nascem quando o núcleo de uma estrela massiva colapsa em supernova, esmagando mais massa que a do Sol numa esfera de apenas ~20 km de diâmetro',
+            en: 'Born when a massive star’s core collapses in a supernova, crushing more than the Sun’s mass into a sphere only ~20 km wide',
+        },
+        bestBand: {
+            pt: 'Quase invisíveis no óptico — revelam-se em pulsos periódicos no rádio e em nebulosas de vento de pulsar nos raios X',
+            en: 'Nearly invisible in optical light — revealed through periodic radio pulses and X-ray pulsar wind nebulae',
+        },
+    },
+    {
+        type: 'white_dwarf',
+        accent: 'text-cobalt',
+        bands: ['optical', 'uv', 'xray'],
+        summary: {
+            pt: 'O núcleo estelar exposto e extremamente quente que resta quando estrelas como o Sol encerram a fusão nuclear — uma massa solar comprimida no tamanho da Terra',
+            en: 'The exposed, superheated stellar core left behind after Sun-like stars finish nuclear fusion — a Sun’s worth of mass packed into an Earth-sized sphere',
+        },
+        howItForms: {
+            pt: 'Após soprar suas camadas externas numa nebulosa planetária, o núcleo de carbono e oxigênio resfria lentamente por bilhões de anos sustentado por pressão de degenerescência eletrônica',
+            en: 'After shedding its outer layers as a planetary nebula, the carbon-oxygen core cools over billions of years, held up by electron degeneracy pressure',
+        },
+        bestBand: {
+            pt: 'Brilham forte no ultravioleta e no óptico azulado; quando jovens ou em sistemas binários próximos, também emitem raios X',
+            en: 'Shine brightly in ultraviolet and blue optical light; young or accreting binary white dwarfs also glow in X-rays',
+        },
+    },
+    {
+        type: 'brown_dwarf',
+        accent: 'text-raspberry',
+        bands: ['infrared'],
+        summary: {
+            pt: 'Objetos subestelares entre os maiores planetas gigantes e as menores estrelas — massivos demais para serem planetas, mas leves demais para sustentar fusão de hidrogênio',
+            en: 'Substellar objects bridging giant planets and the smallest stars — too massive to be planets, yet too light to sustain hydrogen fusion',
+        },
+        howItForms: {
+            pt: 'Formam-se do colapso de nuvens de gás como estrelas, mas abaixo de ~0,08 M☉ nunca atingem temperatura central suficiente e apenas esfriam devagar ao longo da vida',
+            en: 'They collapse from gas clouds like stars, but below ~0.08 M☉ they never sustain core hydrogen fusion and gradually cool over time',
+        },
+        bestBand: {
+            pt: 'Quase apagadas no óptico (DSS2), mas saltam aos olhos no infravermelho próximo e médio (2MASS e AllWISE)',
+            en: 'Nearly invisible in optical surveys (DSS2), yet stand out dramatically in near- and mid-infrared (2MASS and AllWISE)',
+        },
+    },
+    {
+        type: 'exoplanet',
+        accent: 'text-emerald',
+        bands: ['optical', 'infrared'],
+        summary: {
+            pt: 'Planetas orbitando outras estrelas fora do Sistema Solar — de mundos rochosos na zona habitável a Júpiteres quentes com ventos supersônicos de silicatos',
+            en: 'Planets orbiting stars beyond our Solar System — from rocky habitable-zone worlds to scorching hot Jupiters swept by supersonic silicate winds',
+        },
+        howItForms: {
+            pt: 'Crescem por acreção de poeira e gás dentro de discos protoplanetários em volta de estrelas recém-nascidas, frequentemente migrando de órbita nos primeiros milhões de anos',
+            en: 'Grow by accreting dust and gas inside protoplanetary disks around newborn stars, often migrating across orbits in their first few million years',
+        },
+        bestBand: {
+            pt: 'Detectados sobretudo por trânsitos no óptico e velocidade radial; no infravermelho (JWST), espectroscopia revela vapor d’água, CO₂ e metano em suas atmosferas',
+            en: 'Mostly found via optical transits and radial velocity; infrared spectroscopy (JWST) decodes water vapor, CO₂, and methane in their atmospheres',
+        },
+    },
+    {
+        type: 'galaxy_cluster',
+        accent: 'text-cobalt',
+        bands: ['optical', 'xray', 'radio'],
+        summary: {
+            pt: 'As maiores estruturas gravitacionalmente ligadas do Universo — reunindo de dezenas a milhares de galáxias mergulhadas em gás superaquecido e enormes halos de matéria escura',
+            en: 'The largest gravitationally bound structures in the Universe — binding dozens to thousands of galaxies inside superheated gas and vast dark matter halos',
+        },
+        howItForms: {
+            pt: 'Montam-se ao longo de bilhões de anos nos cruzamentos da teia cósmica, onde filamentos de matéria escura atraem e fundem grupos inteiros de galáxias',
+            en: 'Assemble over billions of years at the nodes of the cosmic web, where dark matter filaments funnel and merge entire galaxy groups',
+        },
+        bestBand: {
+            pt: 'No óptico mostram galáxias e arcos de lente gravitacional; nos raios X revelam o plasma intraglomerado a dezenas de milhões de graus',
+            en: 'Optical light shows member galaxies and gravitational lensing arcs; X-rays reveal the tens-of-millions-of-kelvin intracluster plasma',
+        },
+    },
+    {
+        type: 'solar_body',
+        accent: 'text-amber-ink',
+        bands: ['optical', 'infrared'],
+        summary: {
+            pt: 'Planetas rochosos, gigantes gasosos e de gelo, planetas-anões e luas oceânicas que orbitam o nosso Sol — a régua de escala mais próxima para entender o resto do cosmos',
+            en: 'Rocky planets, gas and ice giants, dwarf planets, and ocean moons orbiting our Sun — the closest yardstick for making sense of the wider cosmos',
+        },
+        howItForms: {
+            pt: 'Condensaram-se há ~4,5 bilhões de anos a partir do disco protoplanetário solar: metais e silicatos perto do Sol; gelos e gases leves nas regiões externas frias',
+            en: 'Condensed ~4.5 billion years ago from the solar protoplanetary disk: metals and rock close to the Sun, ices and light gases farther out',
+        },
+        bestBand: {
+            pt: 'Mapeados em alta resolução no óptico e infravermelho por sondas espaciais (Voyager, Cassini, Juno, New Horizons) e radar planetário',
+            en: 'Mapped in high resolution across optical and infrared bands by robotic spacecraft (Voyager, Cassini, Juno, New Horizons) and planetary radar',
+        },
+    },
 ];
 
 export default function LearnBodies({ catalogByType, totalPublished }: BodiesProps) {

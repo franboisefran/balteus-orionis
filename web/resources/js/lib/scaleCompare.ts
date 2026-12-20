@@ -3,6 +3,8 @@ import type { CelestialObject } from '../types/domain';
 
 export const SOLAR_RADIUS_KM = 695_700;
 export const SOLAR_DIAMETER_KM = SOLAR_RADIUS_KM * 2;
+export const EARTH_RADIUS_KM = 6_371;
+export const EARTH_DIAMETER_KM = EARTH_RADIUS_KM * 2;
 export const KM_PER_AU = 149_597_870.7;
 export const KM_PER_LY = 9.460_730_472_580_8e12;
 export const SPEED_OF_LIGHT_KM_S = 299_792.458;
@@ -11,10 +13,13 @@ export const SOLAR_TEMP_K = 5_778;
 
 export type DiameterSource =
     | 'diameter_ly'
+    | 'diameter_km'
+    | 'radius_earth'
     | 'radius_solar'
     | 'horizon'
     | 'horizon_derived'
     | 'stefan_boltzmann';
+    
 
 export interface PhysicalDiameter {
     km: number;
@@ -99,6 +104,16 @@ export function resolveDiameter(
         return { km: diameterLy * KM_PER_LY, source: 'diameter_ly' };
     }
 
+    const diameterKm = readMetric(m, 'diameter_km');
+    if (diameterKm && diameterKm > 0) {
+        return { km: diameterKm, source: 'diameter_km' };
+    }
+
+    const radiusEarth = readMetric(m, 'radius_earth');
+    if (radiusEarth && radiusEarth > 0) {
+        return { km: radiusEarth * EARTH_DIAMETER_KM, source: 'radius_earth' };
+    }
+
     const radiusSolar = readMetric(m, 'radius_solar');
     if (radiusSolar && radiusSolar > 0) {
         return { km: radiusSolar * SOLAR_DIAMETER_KM, source: 'radius_solar' };
@@ -144,6 +159,8 @@ export function diameterSourceLabel(source: DiameterSource, locale: Locale): str
             pt: 'Diâmetro estelar (Stefan-Boltzmann)',
             en: 'Stellar diameter (Stefan-Boltzmann)',
         },
+        diameter_km: { pt: 'Diâmetro físico (km)', en: 'Physical diameter (km)' },
+        radius_earth: { pt: 'Diâmetro planetário (2R⊕)', en: 'Planetary diameter (2R⊕)' },
     };
     return labels[source][locale];
 }

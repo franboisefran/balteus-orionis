@@ -109,12 +109,18 @@ const PLOT_H = SVG_H - PAD_T - PAD_B;
 const TYPE_ORDER: CelestialObjectType[] = [
     'star',
     'star_system',
+    'white_dwarf',
+    'brown_dwarf',
+    'pulsar',
+    'exoplanet',
     'nebula',
     'supernova_remnant',
     'star_cluster',
     'galaxy',
+    'galaxy_cluster',
     'black_hole',
     'quasar',
+    'solar_body',
 ];
 
 function formatRaTick(hours: number): string {

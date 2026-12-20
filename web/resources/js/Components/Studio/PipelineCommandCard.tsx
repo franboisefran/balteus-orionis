@@ -16,6 +16,12 @@ const DEFAULT_FOV: Record<CelestialObjectType, string> = {
     quasar: '0.15',
     galaxy: '0.6',
     star_cluster: '0.8',
+    pulsar: '0.25',
+    exoplanet: '0.35',
+    galaxy_cluster: '0.8',
+    white_dwarf: '0.35',
+    brown_dwarf: '0.35',
+    solar_body: '0.5',
 };
 
 function shellQuote(value: string): string {

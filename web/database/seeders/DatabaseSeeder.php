@@ -15,6 +15,9 @@ class DatabaseSeeder extends Seeder
             BalteusSeeder::class,
             AtlasExpansionSeeder::class,
             AtlasCosmicExpansionSeeder::class,
+            AtlasReinforcementSeeder::class,
+            AtlasExoticCatalogSeeder::class,
+            AtlasSolarSystemSeeder::class,
             GenesisExpeditionsExpansionSeeder::class,
             GenesisExpeditionsCatalogSeeder::class,
         ]);
