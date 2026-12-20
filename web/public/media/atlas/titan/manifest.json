@@ -1,0 +1,28 @@
+{
+  "slug": "titan",
+  "target_query": "SOL-VI-VI",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T19:37:29.386097+00:00",
+  "finished_at": "2026-12-20T19:37:30.316397+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Cassini",
+      "instrument": "ISS Natural Color",
+      "wavelength_label": "Óptico · Névoa atmosférica",
+      "title": {
+        "pt": "Titã (sonda Cassini)",
+        "en": "Titan (Cassini spacecraft)"
+      },
+      "description": {
+        "pt": "Névoa espessa alaranjada de nitrogênio e hidrocarbonetos envolvendo a maior lua de Saturno",
+        "en": "Thick golden nitrogen-hydrocarbon haze shrouding Saturn’s largest moon"
+      },
+      "image_path": "/media/atlas/titan/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Titan_in_true_color_by_Kevin_M._Gill.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "credit": "NASA / JPL-Caltech / Space Science Institute",
+      "sort_order": 1
+    }
+  ]
+}

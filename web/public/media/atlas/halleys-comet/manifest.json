@@ -1,0 +1,28 @@
+{
+  "slug": "halleys-comet",
+  "target_query": "1P/Halley",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T20:27:02.577524+00:00",
+  "finished_at": "2026-12-20T20:27:03.913949+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Observação Óptica",
+      "instrument": "Passagem de 1986",
+      "wavelength_label": "Óptico · Coma e cauda",
+      "title": {
+        "pt": "Cometa Halley (1986)",
+        "en": "Halley’s Comet (1986)"
+      },
+      "description": {
+        "pt": "Coma brilhante e cauda de gás e poeira registradas durante a passagem histórica de 1986",
+        "en": "Glowing coma and sweeping dust and ion tails captured during the historic 1986 apparition"
+      },
+      "image_path": "/media/atlas/halleys-comet/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Lspn_comet_halley.jpg",
+      "credit": "NASA / W. Liller (Easter Island)",
+      "sort_order": 1
+    }
+  ]
+}

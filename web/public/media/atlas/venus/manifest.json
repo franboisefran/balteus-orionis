@@ -1,0 +1,28 @@
+{
+  "slug": "venus",
+  "target_query": "SOL-II",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T19:37:15.738028+00:00",
+  "finished_at": "2026-12-20T19:37:16.743924+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Mariner 10 / Akatsuki",
+      "instrument": "Imaging Science",
+      "wavelength_label": "Óptico · Topo das nuvens",
+      "title": {
+        "pt": "Vênus (Nuvens globais)",
+        "en": "Venus (Global cloud deck)"
+      },
+      "description": {
+        "pt": "Cobertura global de nuvens de ácido sulfúrico ocultando a superfície escaldante do planeta",
+        "en": "Global sulfuric-acid cloud deck concealing the planet’s scorching surface"
+      },
+      "image_path": "/media/atlas/venus/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Venus_Mariner_10_true_color.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "credit": "NASA / JPL-Caltech / Wikimedia Commons",
+      "sort_order": 1
+    }
+  ]
+}

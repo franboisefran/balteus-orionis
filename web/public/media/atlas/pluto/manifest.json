@@ -1,0 +1,28 @@
+{
+  "slug": "pluto",
+  "target_query": "134340 Pluto",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T19:37:34.140947+00:00",
+  "finished_at": "2026-12-20T19:37:35.681087+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "New Horizons",
+      "instrument": "MVIC / LORRI",
+      "wavelength_label": "Óptico · Cor verdadeira",
+      "title": {
+        "pt": "Plutão (New Horizons)",
+        "en": "Pluto (New Horizons)"
+      },
+      "description": {
+        "pt": "Retrato em alta resolução revelando a planície glacial em forma de coração Sputnik Planitia",
+        "en": "High-resolution portrait revealing the heart-shaped nitrogen-ice glacier Sputnik Planitia"
+      },
+      "image_path": "/media/atlas/pluto/optical-spacecraft.webp",
+      "fits_source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Pluto_in_True_Color_-_High-Res.png/3840px-Pluto_in_True_Color_-_High-Res.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "credit": "NASA / Johns Hopkins University Applied Physics Laboratory / Southwest Research Institute",
+      "sort_order": 1
+    }
+  ]
+}

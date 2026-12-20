@@ -1,0 +1,28 @@
+{
+  "slug": "mars",
+  "target_query": "SOL-IV",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T19:37:20.936645+00:00",
+  "finished_at": "2026-12-20T19:37:19.571355+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Rosetta / OSIRIS",
+      "instrument": "OSIRIS Narrow Angle",
+      "wavelength_label": "Óptico · Cor verdadeira",
+      "title": {
+        "pt": "Marte (cor verdadeira)",
+        "en": "Mars (true color)"
+      },
+      "description": {
+        "pt": "Superfície rica em óxido de ferro, calota polar e tênue atmosfera observadas em luz visível",
+        "en": "Iron-oxide deserts, polar ice cap, and thin atmosphere captured in visible light"
+      },
+      "image_path": "/media/atlas/mars/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "credit": "ESA / MPS / OSIRIS Team / NASA",
+      "sort_order": 1
+    }
+  ]
+}

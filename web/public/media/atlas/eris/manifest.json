@@ -1,0 +1,28 @@
+{
+  "slug": "eris",
+  "target_query": "136199 Eris",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T20:26:59.713848+00:00",
+  "finished_at": "2026-12-20T20:27:00.568798+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Hubble Space Telescope",
+      "instrument": "ACS",
+      "wavelength_label": "Óptico · Alta resolução",
+      "title": {
+        "pt": "Éris e sua lua Disnomia (Hubble)",
+        "en": "Eris and its moon Dysnomia (Hubble)"
+      },
+      "description": {
+        "pt": "O planeta-anão gelado nos confins do Sistema Solar acompanhado pela lua Disnomia",
+        "en": "The distant icy dwarf planet accompanied by its moon Dysnomia"
+      },
+      "image_path": "/media/atlas/eris/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Eris_and_moon_Dysnomia_JWST_NIRCam.jpg",
+      "credit": "NASA / ESA / M. Brown (Caltech)",
+      "sort_order": 1
+    }
+  ]
+}

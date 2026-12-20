@@ -1,0 +1,28 @@
+{
+  "slug": "mercury",
+  "target_query": "SOL-I",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T19:37:14.017640+00:00",
+  "finished_at": "2026-12-20T19:37:15.135137+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "MESSENGER",
+      "instrument": "MDIS",
+      "wavelength_label": "Óptico · Cor aprimorada",
+      "title": {
+        "pt": "Mercúrio (MESSENGER)",
+        "en": "Mercury (MESSENGER)"
+      },
+      "description": {
+        "pt": "Mosaico global capturado pela sonda MESSENGER revelando crateras e planícies vulcânicas",
+        "en": "Global mosaic captured by NASA’s MESSENGER spacecraft revealing impact basins and volcanic plains"
+      },
+      "image_path": "/media/atlas/mercury/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "credit": "NASA / Johns Hopkins University Applied Physics Laboratory / Carnegie Institution of Washington",
+      "sort_order": 1
+    }
+  ]
+}

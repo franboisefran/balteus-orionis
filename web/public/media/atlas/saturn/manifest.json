@@ -1,0 +1,28 @@
+{
+  "slug": "saturn",
+  "target_query": "SOL-VI",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T19:37:27.740478+00:00",
+  "finished_at": "2026-12-20T19:37:28.783251+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Cassini",
+      "instrument": "Imaging Science Subsystem",
+      "wavelength_label": "Óptico · Equinócio",
+      "title": {
+        "pt": "Saturno e seus anéis (Cassini)",
+        "en": "Saturn and its rings (Cassini)"
+      },
+      "description": {
+        "pt": "O gigante gasoso e seu vasto sistema de anéis de gelo fotografados em órbita pela missão Cassini",
+        "en": "The gas giant and its vast icy ring system photographed in orbit by the Cassini mission"
+      },
+      "image_path": "/media/atlas/saturn/optical-spacecraft.webp",
+      "fits_source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Saturn_global_view_from_Cassini%2C_rings_open_Better_Colour.png/3840px-Saturn_global_view_from_Cassini%2C_rings_open_Better_Colour.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "credit": "NASA / JPL / Space Science Institute",
+      "sort_order": 1
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "ganymede",
+  "target_query": "SOL-V-III",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T20:26:53.846985+00:00",
+  "finished_at": "2026-12-20T20:26:55.254887+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Galileo",
+      "instrument": "Solid-State Imaging",
+      "wavelength_label": "Óptico · Cor natural",
+      "title": {
+        "pt": "Ganimedes (sonda Galileo)",
+        "en": "Ganymede (Galileo spacecraft)"
+      },
+      "description": {
+        "pt": "Terrenos antigos escuros e faixas claras de gelo tectônico na maior lua do Sistema Solar",
+        "en": "Ancient dark cratered regions and lighter grooved ice belts on the Solar System’s largest moon"
+      },
+      "image_path": "/media/atlas/ganymede/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Ganymede_-_Perijove_34_Composite.png",
+      "credit": "NASA / JPL / DLR",
+      "sort_order": 1
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "europa",
+  "target_query": "SOL-V-II",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T19:37:23.617420+00:00",
+  "finished_at": "2026-12-20T19:37:25.335232+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Galileo",
+      "instrument": "Solid-State Imaging",
+      "wavelength_label": "Óptico · Cor natural",
+      "title": {
+        "pt": "Europa (sonda Galileo)",
+        "en": "Europa (Galileo spacecraft)"
+      },
+      "description": {
+        "pt": "Crosta brilhante de gelo de água sulcada por fraturas avermelhadas sobre um oceano global oculto",
+        "en": "Bright water-ice shell scored by reddish fractures above a hidden global ocean"
+      },
+      "image_path": "/media/atlas/europa/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Europa_-_Perijove_45_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "credit": "NASA / JPL-Caltech / SETI Institute",
+      "sort_order": 1
+    }
+  ]
+}

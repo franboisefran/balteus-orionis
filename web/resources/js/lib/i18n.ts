@@ -176,6 +176,15 @@ const CONSTELLATION_LABELS: Record<string, LocalizedText> = {
     Vela: { pt: 'Vela', en: 'Vela' },
     Volans: { pt: 'Peixe Voador', en: 'Volans' },
     Vulpecula: { pt: 'Raposa', en: 'Vulpecula' },
+    Aquila: { pt: 'Águia', en: 'Aquila' },
+    Cetus: { pt: 'Baleia', en: 'Cetus' },
+    Corvus: { pt: 'Corvo', en: 'Corvus' },
+    Eridanus: { pt: 'Erídano', en: 'Eridanus' },
+    Lupus: { pt: 'Lobo', en: 'Lupus' },
+    Lynx: { pt: 'Lince', en: 'Lynx' },
+    'Piscis Austrinus': { pt: 'Peixe Austral', en: 'Piscis Austrinus' },
+    Puppis: { pt: 'Popa', en: 'Puppis' },
+    Sculptor: { pt: 'Escultor', en: 'Sculptor' },
 };
 
 export function formatConstellation(name: string | null | undefined, locale: Locale): string {

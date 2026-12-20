@@ -1,0 +1,28 @@
+{
+  "slug": "callisto",
+  "target_query": "SOL-V-IV",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T20:26:55.859880+00:00",
+  "finished_at": "2026-12-20T20:26:57.500524+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Galileo",
+      "instrument": "Solid-State Imaging",
+      "wavelength_label": "Óptico · Cor natural",
+      "title": {
+        "pt": "Calisto (sonda Galileo)",
+        "en": "Callisto (Galileo spacecraft)"
+      },
+      "description": {
+        "pt": "Crosta escura e ancestral pontilhada por impactos brilhantes de gelo exposto",
+        "en": "Ancient dark crust speckled with bright fresh ice excavated by asteroid impacts"
+      },
+      "image_path": "/media/atlas/callisto/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Callisto_VGR2_C2060635_OGB.png",
+      "credit": "NASA / JPL / DLR",
+      "sort_order": 1
+    }
+  ]
+}

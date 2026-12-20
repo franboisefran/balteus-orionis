@@ -1,0 +1,28 @@
+{
+  "slug": "ceres",
+  "target_query": "1 Ceres",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T19:37:20.176049+00:00",
+  "finished_at": "2026-12-20T19:37:21.133234+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Dawn",
+      "instrument": "Framing Camera",
+      "wavelength_label": "Óptico · Mapeamento orbital",
+      "title": {
+        "pt": "Ceres (sonda Dawn)",
+        "en": "Ceres (Dawn spacecraft)"
+      },
+      "description": {
+        "pt": "Superfície escura e repleta de crateras do planeta-anão do Cinturão de Asteroides",
+        "en": "Dark, heavily cratered crust of the Asteroid Belt’s lone dwarf planet"
+      },
+      "image_path": "/media/atlas/ceres/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Ceres_-_RC3_-_Haulani_Crater_%2822381131691%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "credit": "NASA / JPL-Caltech / UCLA / MPS / DLR / IDA",
+      "sort_order": 1
+    }
+  ]
+}

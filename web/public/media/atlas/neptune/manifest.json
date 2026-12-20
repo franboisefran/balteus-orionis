@@ -1,0 +1,28 @@
+{
+  "slug": "neptune",
+  "target_query": "SOL-VIII",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T19:37:32.534145+00:00",
+  "finished_at": "2026-12-20T19:37:33.537092+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Voyager 2",
+      "instrument": "ISS",
+      "wavelength_label": "Óptico · Sobrevoo de 1989",
+      "title": {
+        "pt": "Netuno (Voyager 2)",
+        "en": "Neptune (Voyager 2)"
+      },
+      "description": {
+        "pt": "Nuvens altas de gelo de metano e ventos supersônicos no planeta mais externo do Sistema Solar",
+        "en": "High-altitude methane-ice clouds and supersonic winds on the outermost major planet"
+      },
+      "image_path": "/media/atlas/neptune/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Neptune_Voyager2_color_calibrated.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "credit": "NASA / JPL-Caltech",
+      "sort_order": 1
+    }
+  ]
+}

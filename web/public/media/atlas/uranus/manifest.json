@@ -1,0 +1,28 @@
+{
+  "slug": "uranus",
+  "target_query": "SOL-VII",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T19:37:30.922909+00:00",
+  "finished_at": "2026-12-20T19:37:31.932784+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Voyager 2",
+      "instrument": "ISS",
+      "wavelength_label": "Óptico · Cor natural",
+      "title": {
+        "pt": "Urano (Voyager 2)",
+        "en": "Uranus (Voyager 2)"
+      },
+      "description": {
+        "pt": "Atmosfera azul-ciano serena rica em metano registrada durante o único sobrevoo da Voyager 2",
+        "en": "Serene cyan methane-rich atmosphere captured during Voyager 2’s lone flyby"
+      },
+      "image_path": "/media/atlas/uranus/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Uranus_Voyager2_color_calibrated.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "credit": "NASA / JPL-Caltech",
+      "sort_order": 1
+    }
+  ]
+}

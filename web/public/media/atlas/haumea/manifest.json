@@ -1,0 +1,28 @@
+{
+  "slug": "haumea",
+  "target_query": "136108 Haumea",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T20:27:01.169770+00:00",
+  "finished_at": "2026-12-20T20:27:01.976046+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Hubble / Concepção científica",
+      "instrument": "Observação & modelagem",
+      "wavelength_label": "Óptico · Modelo de rotação",
+      "title": {
+        "pt": "Haumea e seu anel",
+        "en": "Haumea and its ring"
+      },
+      "description": {
+        "pt": "Representação científica do planeta-anão alongado em rotação ultrarrápida e seu anel estreito",
+        "en": "Scientific visualization of the rapidly spinning ellipsoidal dwarf planet and its narrow ring"
+      },
+      "image_path": "/media/atlas/haumea/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Haumea_Hubble.png",
+      "credit": "IAA-CSIC / NASA / Wikimedia Commons",
+      "sort_order": 1
+    }
+  ]
+}

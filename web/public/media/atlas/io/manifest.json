@@ -1,0 +1,28 @@
+{
+  "slug": "io",
+  "target_query": "SOL-V-I",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T19:37:25.952211+00:00",
+  "finished_at": "2026-12-20T19:37:27.138402+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Galileo",
+      "instrument": "Solid-State Imaging",
+      "wavelength_label": "Óptico · Cor verdadeira",
+      "title": {
+        "pt": "Io (sonda Galileo)",
+        "en": "Io (Galileo spacecraft)"
+      },
+      "description": {
+        "pt": "Depósitos vulcânicos de enxofre e silicatos recobrindo continuamente a lua mais ativa do Sistema Solar",
+        "en": "Sulfur and silicate volcanic deposits constantly resurfacing the Solar System’s most active moon"
+      },
+      "image_path": "/media/atlas/io/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Io_highest_resolution_natural_color.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "credit": "NASA / JPL / University of Arizona",
+      "sort_order": 1
+    }
+  ]
+}

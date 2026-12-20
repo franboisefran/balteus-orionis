@@ -1,0 +1,28 @@
+{
+  "slug": "enceladus",
+  "target_query": "SOL-VI-II",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T20:26:54.764452+00:00",
+  "finished_at": "2026-12-20T20:26:53.227384+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Cassini",
+      "instrument": "Imaging Science Subsystem",
+      "wavelength_label": "Óptico · Mosaico global",
+      "title": {
+        "pt": "Encélado (sonda Cassini)",
+        "en": "Enceladus (Cassini spacecraft)"
+      },
+      "description": {
+        "pt": "Crosta brilhante de gelo de água e fraturas polares ativas expelindo plumas oceânicas",
+        "en": "Bright water-ice shell and active south polar fractures venting subsurface ocean plumes"
+      },
+      "image_path": "/media/atlas/enceladus/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/PIA17202_-_Approaching_Enceladus.jpg",
+      "credit": "NASA / JPL-Caltech / Space Science Institute",
+      "sort_order": 1
+    }
+  ]
+}

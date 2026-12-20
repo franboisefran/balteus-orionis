@@ -1,0 +1,28 @@
+{
+  "slug": "earth",
+  "target_query": "SOL-III",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T19:37:17.358643+00:00",
+  "finished_at": "2026-12-20T19:37:18.522006+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Apollo 17",
+      "instrument": "Hasselblad 70mm",
+      "wavelength_label": "Óptico · Cor verdadeira",
+      "title": {
+        "pt": "A Bola de Gude Azul (Apollo 17)",
+        "en": "The Blue Marble (Apollo 17)"
+      },
+      "description": {
+        "pt": "Retrato icônico da Terra inteira iluminada capturado pela tripulação da Apollo 17 a caminho da Lua",
+        "en": "Iconic full-disk portrait of Earth captured by the Apollo 17 crew en route to the Moon"
+      },
+      "image_path": "/media/atlas/earth/optical-spacecraft.webp",
+      "fits_source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Meteosat-12-fci-march-equinox-2025-noon.jpg/3840px-Meteosat-12-fci-march-equinox-2025-noon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "credit": "NASA / Apollo 17 crew",
+      "sort_order": 1
+    }
+  ]
+}

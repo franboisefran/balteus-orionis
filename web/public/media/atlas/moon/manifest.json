@@ -1,0 +1,28 @@
+{
+  "slug": "moon",
+  "target_query": "SOL-IIIa",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T19:37:19.122847+00:00",
+  "finished_at": "2026-12-20T19:37:20.331782+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Observação Óptica",
+      "instrument": "Mosaico lunar",
+      "wavelength_label": "Óptico · Face visível",
+      "title": {
+        "pt": "Lua cheia (face visível)",
+        "en": "Full Moon (near side)"
+      },
+      "description": {
+        "pt": "Mares basálticos escuros e terras altas cobertas de crateras na face sempre voltada para a Terra",
+        "en": "Dark basaltic maria and cratered highlands across the hemisphere permanently facing Earth"
+      },
+      "image_path": "/media/atlas/moon/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/FullMoon2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "credit": "NASA / Wikimedia Commons (Domínio público / CC BY-SA)",
+      "sort_order": 1
+    }
+  ]
+}

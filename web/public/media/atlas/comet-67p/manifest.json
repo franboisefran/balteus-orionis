@@ -1,0 +1,28 @@
+{
+  "slug": "comet-67p",
+  "target_query": "67P/C-G",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T20:27:04.525161+00:00",
+  "finished_at": "2026-12-20T20:27:05.822244+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Rosetta",
+      "instrument": "NavCam / OSIRIS",
+      "wavelength_label": "Óptico · Mosaico orbital",
+      "title": {
+        "pt": "Cometa 67P (sonda Rosetta)",
+        "en": "Comet 67P (Rosetta spacecraft)"
+      },
+      "description": {
+        "pt": "Os dois lobos escarpados do núcleo fotografados de perto pela missão europeia Rosetta",
+        "en": "The cliff-lined twin lobes of the cometary nucleus imaged up close by ESA’s Rosetta mission"
+      },
+      "image_path": "/media/atlas/comet-67p/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Comet_67P_True_color.jpg",
+      "credit": "ESA / Rosetta / NAVCAM",
+      "sort_order": 1
+    }
+  ]
+}

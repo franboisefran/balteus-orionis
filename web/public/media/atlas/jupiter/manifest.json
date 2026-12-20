@@ -1,0 +1,28 @@
+{
+  "slug": "jupiter",
+  "target_query": "SOL-V",
+  "pipeline_name": "solar_system_portraits_v1",
+  "fov_deg": null,
+  "started_at": "2026-12-20T19:37:21.737164+00:00",
+  "finished_at": "2026-12-20T19:37:23.015929+00:00",
+  "layers": [
+    {
+      "band": "optical",
+      "mission": "Hubble Space Telescope",
+      "instrument": "WFC3",
+      "wavelength_label": "Óptico · Cor verdadeira",
+      "title": {
+        "pt": "Júpiter (Hubble WFC3)",
+        "en": "Jupiter (Hubble WFC3)"
+      },
+      "description": {
+        "pt": "Faixas equatoriais turbulentas e a Grande Mancha Vermelha em alta resolução óptica",
+        "en": "Turbulent equatorial cloud belts and the Great Red Spot in sharp optical detail"
+      },
+      "image_path": "/media/atlas/jupiter/optical-spacecraft.webp",
+      "fits_source_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter_OPAL_2024.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "credit": "NASA / ESA / A. Simon (Goddard Space Flight Center)",
+      "sort_order": 1
+    }
+  ]
+}
