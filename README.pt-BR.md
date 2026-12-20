@@ -133,7 +133,7 @@ balteus-orionis/
 │   ├── fetch_sun.py            # Importador multicanal do Sol (NASA SDO HMI/AIA)
 │   ├── fetch_solar_system.py   # Retratos de sondas para planetas, luas, anões e cometas
 │   └── targets-wave*.json      # Lotes reprodutíveis de processamento
-├── docker/                     # Dockerfiles de PHP 8.4, Nginx 1.27 e Python 3.14
+├── docker/                     # Dockerfiles de PHP 8.5, Nginx 1.27 e Python 3.14
 └── .github/workflows/ci.yml    # CI paralelo de Backend (PostgreSQL 16) + Frontend
 ```
 
