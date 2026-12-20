@@ -21,6 +21,7 @@ Route::get('/', fn (): Response => Inertia::render('Home'))->name('home');
 Route::get('/about', fn (): Response => Inertia::render('About'))->name('about');
 Route::get('/search', SearchController::class)->name('search');
 Route::get('/tonight', [AtlasController::class, 'tonight'])->name('tonight');
+Route::get('/compare', [AtlasController::class, 'compare'])->name('compare');
 
 Route::prefix('atlas')->name('atlas.')->group(function (): void {
     Route::get('/', [AtlasController::class, 'index'])->name('index');

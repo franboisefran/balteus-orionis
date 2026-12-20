@@ -10,6 +10,7 @@ use App\Models\CelestialObject;
 use App\Models\PipelineRun;
 use Inertia\Inertia;
 use Inertia\Response;
+use Illuminate\Http\Request;
 
 class AtlasController extends Controller
 {
@@ -39,6 +40,21 @@ class AtlasController extends Controller
 
         return Inertia::render('Tonight', [
             'objects' => $objects,
+        ]);
+    }
+
+    public function compare(Request $request): Response
+    {
+        $objects = CelestialObject::query()
+            ->published()
+            ->with('spectralLayers:id,celestial_object_id,band,mission,image_path,is_default,sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return Inertia::render('Compare', [
+            'objects' => $objects,
+            'initialA' => $request->string('a')->toString() ?: null,
+            'initialB' => $request->string('b')->toString() ?: null,
         ]);
     }
 

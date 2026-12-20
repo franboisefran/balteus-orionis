@@ -107,6 +107,18 @@ const STATIC_PAGES: StaticPageEntry[] = [
         badgeClass: 'border-emerald/70 text-emerald',
     },
     {
+        id: 'page-compare',
+        href: '/compare',
+        title: { pt: 'Comparador de Escala', en: 'Scale Comparator' },
+        meta: {
+            pt: 'Compare 2 astros em diâmetro, massa e tempo de luz',
+            en: 'Compare 2 objects by diameter, mass & light-travel time',
+        },
+        keywords: 'comparar compare escala tamanho diametro massa raio sol stephenson m87',
+        badge: { pt: 'VS', en: 'VS' },
+        badgeClass: 'border-raspberry/70 text-raspberry',
+    },
+    {
         id: 'page-bodies',
         href: '/learn/bodies',
         title: { pt: 'Guia de Corpos Celestes', en: 'Celestial Bodies Guide' },

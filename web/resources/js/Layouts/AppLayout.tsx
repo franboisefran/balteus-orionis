@@ -217,6 +217,13 @@ export default function AppLayout({ children }: PropsWithChildren) {
                                 </Link>
                                 <span aria-hidden="true">·</span>
                                 <Link
+                                    href="/compare"
+                                    className="transition-colors hover:text-raspberry"
+                                >
+                                    {locale === 'pt' ? 'Comparador' : 'Compare'}
+                                </Link>
+                                <span aria-hidden="true">·</span>
+                                <Link
                                     href="/about"
                                     className="transition-colors hover:text-raspberry"
                                 >

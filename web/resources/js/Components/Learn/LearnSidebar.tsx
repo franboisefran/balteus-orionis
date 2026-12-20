@@ -6,15 +6,17 @@ interface LearnNavItem {
     href: string;
     code: string;
     label: Record<Locale, string>;
+    subtitle: Record<Locale, string>;
     accent: string;
 }
 
 interface ToolNavItem {
-    id: 'tonight';
+    id: 'tonight' | 'compare';
     href: string;
     label: Record<Locale, string>;
     subtitle: Record<Locale, string>;
     accent: string;
+    activeRailClass: string;
 }
 
 const TOOL_ITEMS: ToolNavItem[] = [
@@ -24,6 +26,15 @@ const TOOL_ITEMS: ToolNavItem[] = [
         label: { pt: 'No céu esta noite', en: 'In the sky tonight' },
         subtitle: { pt: 'Sul & Norte · RA/Dec', en: 'South & North · RA/Dec' },
         accent: 'text-emerald',
+        activeRailClass: 'border-ink bg-emerald text-chamber shadow-brutal-sm',
+    },
+    {
+        id: 'compare',
+        href: '/compare',
+        label: { pt: 'Comparador de escala', en: 'Scale comparator' },
+        subtitle: { pt: 'Diâmetro, massa & luz', en: 'Diameter, mass & light' },
+        accent: 'text-raspberry',
+        activeRailClass: 'border-ink bg-raspberry text-paper shadow-brutal-sm',
     },
 ];
 
@@ -32,30 +43,35 @@ const LEARN_ITEMS: LearnNavItem[] = [
         href: '/learn/bodies',
         code: '01',
         label: { pt: 'Corpos celestes', en: 'Celestial bodies' },
+        subtitle: { pt: '8 classes · formação', en: '8 classes · formation' },
         accent: 'text-raspberry',
     },
     {
         href: '/learn/spectrum',
         code: '02',
         label: { pt: 'Leitura do espectro', en: 'Reading the spectrum' },
+        subtitle: { pt: 'Rádio, IV, óptico & X', en: 'Radio, IR, optical & X' },
         accent: 'text-emerald',
     },
     {
         href: '/learn/sources',
         code: '03',
         label: { pt: 'Fontes & enciclopédia', en: 'Official sources' },
+        subtitle: { pt: 'NASA, ESO & SIMBAD', en: 'NASA, ESO & SIMBAD' },
         accent: 'text-cobalt',
     },
     {
         href: '/learn/gallery',
         code: '04',
         label: { pt: 'Banco de imagens', en: 'Image bank' },
+        subtitle: { pt: '5 polos Wikimedia', en: '5 Wikimedia hubs' },
         accent: 'text-amber-ink',
     },
     {
         href: '/learn/glossary',
         code: '05',
         label: { pt: 'Glossário', en: 'Glossary' },
+        subtitle: { pt: 'Termos & unidades', en: 'Terms & units' },
         accent: 'text-raspberry',
     },
 ];
@@ -79,6 +95,22 @@ function ToolIcon({ id, className }: { id: ToolNavItem['id']; className?: string
         );
     }
 
+    if (id === 'compare') {
+        return (
+            <svg
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+                className={className ?? 'h-3.5 w-3.5 shrink-0'}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+            >
+                <circle cx="6.2" cy="12.5" r="3.2" />
+                <circle cx="13.5" cy="9" r="5" />
+            </svg>
+        );
+    }
+
     return null;
 }
 
@@ -87,8 +119,11 @@ export default function LearnSidebar() {
     const locale: Locale = props.locale === 'en' ? 'en' : 'pt';
     const isLearnRoute = url.startsWith('/learn');
     const isStudioRoute = url.startsWith('/studio');
+    const isToolRoute = TOOL_ITEMS.some((tool) => url.startsWith(tool.href));
 
-    const [desktopOpen, setDesktopOpen] = useState(isLearnRoute || isStudioRoute);
+    const [desktopOpen, setDesktopOpen] = useState(
+        isLearnRoute || isStudioRoute || isToolRoute,
+    );
     const [mobileOpen, setMobileOpen] = useState(false);
 
     return (
@@ -101,10 +136,10 @@ export default function LearnSidebar() {
                         : 'Studio, instruments and observatory guide'
                 }
                 className={`hidden shrink-0 border-r-2 border-ink bg-paper transition-all duration-200 lg:block ${
-                    desktopOpen ? 'w-60' : 'w-12'
+                    desktopOpen ? 'w-64' : 'w-12'
                 }`}
             >
-                <div className="sticky top-16.5 flex flex-col">
+                <div className="sticky top-16.5 flex max-h-[calc(100vh-4.25rem)] flex-col overflow-y-auto">
                     <button
                         type="button"
                         onClick={() => setDesktopOpen((open) => !open)}
@@ -117,7 +152,7 @@ export default function LearnSidebar() {
                                   ? 'Abrir Studio e biblioteca'
                                   : 'Open Studio and library'
                         }
-                        className="flex cursor-pointer items-center justify-between border-b-2 border-ink bg-cream px-3 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-ink hover:text-cream"
+                        className="flex shrink-0 cursor-pointer items-center justify-between border-b-2 border-ink bg-cream px-3 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-ink hover:text-cream"
                     >
                         {desktopOpen ? (
                             <>
@@ -224,16 +259,29 @@ export default function LearnSidebar() {
                                             <li key={item.href}>
                                                 <Link
                                                     href={item.href}
-                                                    className={`flex items-center gap-2.5 border-2 px-2.5 py-2 font-mono text-xs transition-all ${
+                                                    className={`group flex items-start gap-2.5 border-2 px-2 py-1.5 font-mono text-xs transition-all ${
                                                         active
                                                             ? 'border-ink bg-cream font-bold text-ink shadow-brutal-sm'
-                                                            : 'border-transparent text-ink/80 hover:border-ink hover:bg-cream'
+                                                            : 'border-transparent text-ink/85 hover:border-ink hover:bg-cream'
                                                     }`}
                                                 >
-                                                    <span className={`text-[10px] font-bold ${item.accent}`}>
+                                                    <span
+                                                        className={`mt-0.5 flex h-5.5 w-6 shrink-0 items-center justify-center border text-[10px] font-bold transition-colors ${
+                                                            active
+                                                                ? 'border-ink bg-ink text-cream'
+                                                                : `border-ink/25 bg-cream ${item.accent} group-hover:border-ink`
+                                                        }`}
+                                                    >
                                                         {item.code}
                                                     </span>
-                                                    <span className="truncate">{item.label[locale]}</span>
+                                                    <span className="min-w-0">
+                                                        <span className="block truncate">
+                                                            {item.label[locale]}
+                                                        </span>
+                                                        <span className="block truncate text-[10px] font-normal text-muted">
+                                                            {item.subtitle[locale]}
+                                                        </span>
+                                                    </span>
                                                 </Link>
                                             </li>
                                         );
@@ -266,7 +314,7 @@ export default function LearnSidebar() {
                                         aria-label={tool.label[locale]}
                                         className={`flex h-8 w-8 items-center justify-center border-2 transition-colors ${
                                             active
-                                                ? 'border-ink bg-emerald text-chamber shadow-brutal-sm'
+                                                ? tool.activeRailClass
                                                 : `border-transparent ${tool.accent} hover:border-ink hover:bg-cream`
                                         }`}
                                     >
@@ -287,7 +335,7 @@ export default function LearnSidebar() {
                                         title={item.label[locale]}
                                         className={`flex h-8 w-8 items-center justify-center border-2 font-mono text-[11px] font-bold transition-colors ${
                                             active
-                                                ? 'border-ink bg-cream text-ink shadow-brutal-sm'
+                                                ? 'border-ink bg-ink text-cream shadow-brutal-sm'
                                                 : `border-transparent ${item.accent} hover:border-ink hover:bg-cream`
                                         }`}
                                     >
@@ -414,16 +462,29 @@ export default function LearnSidebar() {
                                             <Link
                                                 href={item.href}
                                                 onClick={() => setMobileOpen(false)}
-                                                className={`flex items-center gap-2.5 border-2 px-3 py-2 font-mono text-xs ${
+                                                className={`group flex items-start gap-2.5 border-2 px-2.5 py-2 font-mono text-xs ${
                                                     active
                                                         ? 'border-ink bg-cream font-bold text-ink shadow-brutal-sm'
                                                         : 'border-transparent text-ink/85 hover:border-ink hover:bg-cream'
                                                 }`}
                                             >
-                                                <span className={`text-[10px] font-bold ${item.accent}`}>
+                                                <span
+                                                    className={`mt-0.5 flex h-5.5 w-6 shrink-0 items-center justify-center border text-[10px] font-bold ${
+                                                        active
+                                                            ? 'border-ink bg-ink text-cream'
+                                                            : `border-ink/25 bg-cream ${item.accent}`
+                                                    }`}
+                                                >
                                                     {item.code}
                                                 </span>
-                                                <span>{item.label[locale]}</span>
+                                                <span>
+                                                    <span className="block">
+                                                        {item.label[locale]}
+                                                    </span>
+                                                    <span className="block text-[10px] font-normal text-muted">
+                                                        {item.subtitle[locale]}
+                                                    </span>
+                                                </span>
                                             </Link>
                                         </li>
                                     );
