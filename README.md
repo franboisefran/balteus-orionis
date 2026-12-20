@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <strong>Where the universe makes sense — and occasionally explodes.</strong><br />
-  A bilingual multispectral web observatory uniting real astronomical data (FITS/HiPS, NASA/ESA, SIMBAD), interactive instruments, and three-layer astrophysics.
+  <strong>Where the universe makes sense — and occasionally explodes</strong><br />
+  A bilingual multispectral web observatory uniting real astronomical data (FITS/HiPS, NASA/ESA, SIMBAD), interactive instruments, and three-layer astrophysics
 </p>
 
 <p align="center">
