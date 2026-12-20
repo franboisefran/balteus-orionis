@@ -11,7 +11,7 @@ interface LearnNavItem {
 }
 
 interface ToolNavItem {
-    id: 'tonight' | 'compare';
+    id: 'tonight' | 'compare' | 'light-time';
     href: string;
     label: Record<Locale, string>;
     subtitle: Record<Locale, string>;
@@ -35,6 +35,14 @@ const TOOL_ITEMS: ToolNavItem[] = [
         subtitle: { pt: 'Diâmetro, massa & luz', en: 'Diameter, mass & light' },
         accent: 'text-raspberry',
         activeRailClass: 'border-ink bg-raspberry text-paper shadow-brutal-sm',
+    },
+    {
+        id: 'light-time',
+        href: '/light-time',
+        label: { pt: 'Máquina do tempo', en: 'Light-time machine' },
+        subtitle: { pt: 'Distância → história', en: 'Distance → history' },
+        accent: 'text-amber-ink',
+        activeRailClass: 'border-ink bg-amber text-ink shadow-brutal-sm',
     },
 ];
 
@@ -107,6 +115,24 @@ function ToolIcon({ id, className }: { id: ToolNavItem['id']; className?: string
             >
                 <circle cx="6.2" cy="12.5" r="3.2" />
                 <circle cx="13.5" cy="9" r="5" />
+            </svg>
+        );
+    }
+    if (id === 'light-time') {
+        return (
+            <svg
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+                className={className ?? 'h-3.5 w-3.5 shrink-0'}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            >
+                <path d="M5.5 3.5h9M5.5 16.5h9" />
+                <path d="M6.5 3.5v2.2a3.5 3.5 0 0 0 3.5 3.5 3.5 3.5 0 0 0 3.5-3.5V3.5" />
+                <path d="M6.5 16.5v-2.2a3.5 3.5 0 0 1 3.5-3.5 3.5 3.5 0 0 1 3.5 3.5v2.2" />
             </svg>
         );
     }

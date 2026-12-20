@@ -119,6 +119,18 @@ const STATIC_PAGES: StaticPageEntry[] = [
         badgeClass: 'border-raspberry/70 text-raspberry',
     },
     {
+        id: 'page-light-time',
+        href: '/light-time',
+        title: { pt: 'Máquina do tempo da luz', en: 'Light-Time Machine' },
+        meta: {
+            pt: 'O que acontecia na Terra quando a luz de cada astro partiu',
+            en: 'What was happening on Earth when each object’s light departed',
+        },
+        keywords: 'tempo luz light time historia passado distancia anos-luz terra dinossauros',
+        badge: { pt: 'LUZ', en: 'TIME' },
+        badgeClass: 'border-amber-ink/70 text-amber-ink',
+    },
+    {
         id: 'page-bodies',
         href: '/learn/bodies',
         title: { pt: 'Guia de Corpos Celestes', en: 'Celestial Bodies Guide' },

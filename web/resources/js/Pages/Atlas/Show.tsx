@@ -11,6 +11,12 @@ import {
     type Locale,
     type SharedPageProps,
 } from '../../lib/i18n';
+import { formatDepartureShort } from '../../lib/lightTime';
+import {
+    evaluateSkyVisibility,
+    formatHourLabel,
+    MONTH_LABELS,
+} from '../../lib/skyVisibility';
 import type { CelestialObject, ObjectReadingLayers } from '../../types/domain';
 
 interface AtlasShowProps {
@@ -42,6 +48,44 @@ export default function AtlasShow({ object, telemetry = null }: AtlasShowProps) 
 
     const objectName = pickLocale(object.name, locale);
     const metricsEntries = Object.entries(object.physical_metrics ?? {});
+    const today = useMemo(() => new Date(), []);
+
+    const isSun =
+        object.slug === 'sun' ||
+        object.slug === 'sol' ||
+        object.catalog_id.toLowerCase() === 'sol';
+
+    const tonightSummary = useMemo(() => {
+        if (
+            isSun ||
+            object.ra_deg === null ||
+            object.dec_deg === null ||
+            !Number.isFinite(Number(object.ra_deg)) ||
+            !Number.isFinite(Number(object.dec_deg))
+        ) {
+            return null;
+        }
+
+        return evaluateSkyVisibility(
+            Number(object.ra_deg),
+            Number(object.dec_deg),
+            today,
+            -28,
+            locale,
+        );
+    }, [isSun, object.ra_deg, object.dec_deg, today, locale]);
+
+    const lightDeparture = useMemo(() => {
+        if (
+            object.distance_ly === null ||
+            !Number.isFinite(Number(object.distance_ly)) ||
+            Number(object.distance_ly) <= 0
+        ) {
+            return null;
+        }
+
+        return formatDepartureShort(Number(object.distance_ly), today.getFullYear(), locale);
+    }, [object.distance_ly, today, locale]);
 
     return (
         <AppLayout>
@@ -85,6 +129,70 @@ export default function AtlasShow({ object, telemetry = null }: AtlasShowProps) 
                             {pickLocale(object.tagline, locale)}
                         </p>
                     )}
+                    <div className="mt-5 flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                        {tonightSummary && (
+                            <Link
+                                href="/tonight"
+                                className={`inline-flex items-center gap-2 border-2 border-ink px-3 py-1.5 shadow-brutal-sm transition-all hover:-translate-y-0.5 ${
+                                    tonightSummary.status === 'prime' ||
+                                    tonightSummary.status === 'visible'
+                                        ? 'bg-emerald/20 font-semibold text-ink hover:bg-emerald/35'
+                                        : 'bg-paper text-ink hover:bg-cream'
+                                }`}
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    className={`h-2 w-2 rounded-full border border-ink ${
+                                        tonightSummary.status === 'prime' ||
+                                        tonightSummary.status === 'visible'
+                                            ? 'bg-emerald'
+                                            : 'bg-amber'
+                                    }`}
+                                />
+                                {tonightSummary.status === 'prime' ||
+                                tonightSummary.status === 'visible' ? (
+                                    <span>
+                                        {locale === 'pt' ? 'No céu hoje · pico' : 'Up tonight · peak'}{' '}
+                                        {formatHourLabel(tonightSummary.peakHourTonight)} (
+                                        {Math.round(tonightSummary.peakAltitudeTonightDeg)}°{' '}
+                                        {tonightSummary.cardinalDirection})
+                                    </span>
+                                ) : tonightSummary.status === 'out_of_season' ? (
+                                    <span>
+                                        {locale === 'pt' ? 'Melhor no céu em' : 'Best in the sky in'}{' '}
+                                        {MONTH_LABELS[locale][tonightSummary.bestMonthIndex]}
+                                    </span>
+                                ) : (
+                                    <span>
+                                        {locale === 'pt'
+                                            ? 'Céu do Hemisfério Norte'
+                                            : 'Northern Hemisphere sky'}
+                                    </span>
+                                )}
+                            </Link>
+                        )}
+
+                        <Link
+                            href={`/compare?a=${object.slug}`}
+                            className="inline-flex items-center gap-1.5 border-2 border-ink bg-paper px-3 py-1.5 font-semibold text-ink shadow-brutal-sm transition-all hover:-translate-y-0.5 hover:border-raspberry hover:text-raspberry"
+                        >
+                            <span>⇄</span>
+                            <span>{locale === 'pt' ? 'Comparar escala' : 'Compare scale'}</span>
+                        </Link>
+
+                        {lightDeparture && (
+                            <Link
+                                href={`/light-time?target=${object.slug}`}
+                                className="inline-flex items-center gap-1.5 border-2 border-ink bg-paper px-3 py-1.5 font-semibold text-ink shadow-brutal-sm transition-all hover:-translate-y-0.5 hover:border-amber-ink hover:text-amber-ink"
+                            >
+                                <span className="text-amber-ink">⧗</span>
+                                <span>
+                                    {locale === 'pt' ? 'Luz partiu' : 'Light left'}{' '}
+                                    {lightDeparture}
+                                </span>
+                            </Link>
+                        )}
+                    </div>
                 </header>
 
                 <DarkroomViewer object={object} telemetry={telemetry} locale={locale} />

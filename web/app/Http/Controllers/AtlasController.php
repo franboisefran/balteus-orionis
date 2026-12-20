@@ -8,9 +8,9 @@ use App\Enums\PipelineRunStatus;
 use App\Enums\PublicationStatus;
 use App\Models\CelestialObject;
 use App\Models\PipelineRun;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
-use Illuminate\Http\Request;
 
 class AtlasController extends Controller
 {
@@ -55,6 +55,21 @@ class AtlasController extends Controller
             'objects' => $objects,
             'initialA' => $request->string('a')->toString() ?: null,
             'initialB' => $request->string('b')->toString() ?: null,
+        ]);
+    }
+
+    public function lightTime(Request $request): Response
+    {
+        $objects = CelestialObject::query()
+            ->published()
+            ->whereNotNull('distance_ly')
+            ->with('spectralLayers:id,celestial_object_id,band,mission,image_path,is_default,sort_order')
+            ->orderBy('distance_ly')
+            ->get();
+
+        return Inertia::render('LightTime', [
+            'objects' => $objects,
+            'initialTarget' => $request->string('target')->toString() ?: null,
         ]);
     }
 

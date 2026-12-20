@@ -224,6 +224,13 @@ export default function AppLayout({ children }: PropsWithChildren) {
                                 </Link>
                                 <span aria-hidden="true">·</span>
                                 <Link
+                                    href="/light-time"
+                                    className="transition-colors hover:text-raspberry"
+                                >
+                                    {locale === 'pt' ? 'Tempo da luz' : 'Light-time'}
+                                </Link>
+                                <span aria-hidden="true">·</span>
+                                <Link
                                     href="/about"
                                     className="transition-colors hover:text-raspberry"
                                 >
