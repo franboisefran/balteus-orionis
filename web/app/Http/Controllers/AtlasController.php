@@ -73,6 +73,26 @@ class AtlasController extends Controller
         ]);
     }
 
+    public function lightbox(Request $request): Response
+    {
+        $objects = CelestialObject::query()
+            ->published()
+            ->has('spectralLayers', '>=', 2)
+            ->with([
+                'spectralLayers' => fn ($query) => $query
+                    ->orderBy('sort_order')
+                    ->orderBy('id'),
+            ])
+            ->orderByDesc('is_featured')
+            ->orderBy('id')
+            ->get();
+
+        return Inertia::render('Lightbox', [
+            'objects' => $objects,
+            'initialTarget' => $request->string('target')->toString() ?: null,
+        ]);
+    }
+
     public function show(CelestialObject $celestialObject): Response
     {
         abort_unless($celestialObject->status === PublicationStatus::Published, 404);

@@ -11,7 +11,7 @@ interface LearnNavItem {
 }
 
 interface ToolNavItem {
-    id: 'tonight' | 'compare' | 'light-time';
+    id: 'tonight' | 'compare' | 'light-time' | 'lightbox';
     href: string;
     label: Record<Locale, string>;
     subtitle: Record<Locale, string>;
@@ -43,6 +43,14 @@ const TOOL_ITEMS: ToolNavItem[] = [
         subtitle: { pt: 'Distância → história', en: 'Distance → history' },
         accent: 'text-amber-ink',
         activeRailClass: 'border-ink bg-amber text-ink shadow-brutal-sm',
+    },
+    {
+        id: 'lightbox',
+        href: '/lightbox',
+        label: { pt: 'Mesa de luz', en: 'Spectral lightbox' },
+        subtitle: { pt: 'Cortina, mira & fusão', en: 'Curtain, crosshair & blend' },
+        accent: 'text-cobalt',
+        activeRailClass: 'border-ink bg-cobalt text-paper shadow-brutal-sm',
     },
 ];
 
@@ -133,6 +141,24 @@ function ToolIcon({ id, className }: { id: ToolNavItem['id']; className?: string
                 <path d="M5.5 3.5h9M5.5 16.5h9" />
                 <path d="M6.5 3.5v2.2a3.5 3.5 0 0 0 3.5 3.5 3.5 3.5 0 0 0 3.5-3.5V3.5" />
                 <path d="M6.5 16.5v-2.2a3.5 3.5 0 0 1 3.5-3.5 3.5 3.5 0 0 1 3.5 3.5v2.2" />
+            </svg>
+        );
+    }
+    if (id === 'lightbox') {
+        return (
+            <svg
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+                className={className ?? 'h-3.5 w-3.5 shrink-0'}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            >
+                <rect x="3.5" y="4" width="13" height="12" />
+                <path d="M10 4v12" />
+                <path d="M6.5 8.5h1M12.5 11.5h1" />
             </svg>
         );
     }

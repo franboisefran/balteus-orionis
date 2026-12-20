@@ -131,6 +131,18 @@ const STATIC_PAGES: StaticPageEntry[] = [
         badgeClass: 'border-amber-ink/70 text-amber-ink',
     },
     {
+        id: 'page-lightbox',
+        href: '/lightbox',
+        title: { pt: 'Mesa de luz multiespectral', en: 'Multispectral Lightbox' },
+        meta: {
+            pt: 'Cortina, grade com mira sincronizada e fusão de bandas',
+            en: 'Curtain, synced-crosshair grid, and multi-band blend',
+        },
+        keywords: 'mesa luz lightbox espectro bandas dss2 2mass wise nvss cortina fusao infravermelho radio',
+        badge: { pt: 'FITS', en: 'FITS' },
+        badgeClass: 'border-cobalt/70 text-cobalt',
+    },
+    {
         id: 'page-bodies',
         href: '/learn/bodies',
         title: { pt: 'Guia de Corpos Celestes', en: 'Celestial Bodies Guide' },

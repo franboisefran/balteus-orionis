@@ -192,6 +192,15 @@ export default function AtlasShow({ object, telemetry = null }: AtlasShowProps) 
                                 </span>
                             </Link>
                         )}
+                        {(object.spectral_layers?.length ?? 0) >= 2 && (
+                            <Link
+                                href={`/lightbox?target=${object.slug}`}
+                                className="inline-flex items-center gap-1.5 border-2 border-ink bg-paper px-3 py-1.5 font-semibold text-ink shadow-brutal-sm transition-all hover:-translate-y-0.5 hover:border-cobalt hover:text-cobalt"
+                            >
+                                <span className="text-cobalt">▥</span>
+                                <span>{locale === 'pt' ? 'Mesa de luz' : 'Lightbox'}</span>
+                            </Link>
+                        )}
                     </div>
                 </header>
 

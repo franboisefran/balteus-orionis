@@ -205,50 +205,72 @@ export default function AppLayout({ children }: PropsWithChildren) {
                     <div className="flex-1 pb-20">{children}</div>
 
                     <footer className="border-t-2 border-ink bg-paper">
-                        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-6 py-6 font-mono text-xs text-muted sm:flex-row sm:items-center">
-                            <div className="flex flex-wrap items-center gap-3">
-                                <span>Balteus Orionis · δ · ε · ζ ORI</span>
-                                <span aria-hidden="true">·</span>
-                                <Link
-                                    href="/tonight"
-                                    className="transition-colors hover:text-raspberry"
-                                >
-                                    {locale === 'pt' ? 'Esta noite' : 'Tonight'}
-                                </Link>
-                                <span aria-hidden="true">·</span>
-                                <Link
-                                    href="/compare"
-                                    className="transition-colors hover:text-raspberry"
-                                >
-                                    {locale === 'pt' ? 'Comparador' : 'Compare'}
-                                </Link>
-                                <span aria-hidden="true">·</span>
-                                <Link
-                                    href="/light-time"
-                                    className="transition-colors hover:text-raspberry"
-                                >
-                                    {locale === 'pt' ? 'Tempo da luz' : 'Light-time'}
-                                </Link>
-                                <span aria-hidden="true">·</span>
-                                <Link
-                                    href="/about"
-                                    className="transition-colors hover:text-raspberry"
-                                >
-                                    {locale === 'pt' ? 'Sobre' : 'About'}
-                                </Link>
-                                <span aria-hidden="true">·</span>
-                                <Link
-                                    href="/studio"
-                                    className="transition-colors hover:text-raspberry"
-                                >
-                                    Studio
-                                </Link>
+                        <div className="mx-auto max-w-6xl px-6 py-5 font-mono text-xs text-muted">
+                            {/* Linha 1: identidade e assinatura */}
+                            <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+                                <span className="font-semibold text-ink">
+                                    Balteus Orionis · δ · ε · ζ ORI
+                                </span>
+                                <span>
+                                    {locale === 'pt'
+                                        ? 'Onde o universo faz sentido — e de vez em quando explode'
+                                        : 'Where the universe makes sense — and occasionally explodes'}
+                                </span>
                             </div>
-                            <span>
-                                {locale === 'pt'
-                                    ? 'Onde o universo faz sentido — e de vez em quando explode'
-                                    : 'Where the universe makes sense — and occasionally explodes'}
-                            </span>
+
+                            {/* Linha 2: instrumentos à esquerda + institucional à direita */}
+                            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-ink/15 pt-3.5">
+                                <nav
+                                    aria-label={locale === 'pt' ? 'Instrumentos' : 'Instruments'}
+                                    className="flex flex-wrap items-center gap-x-4 gap-y-1.5"
+                                >
+                                    <span className="text-[10px] uppercase tracking-[0.14em] text-muted/70">
+                                        {locale === 'pt' ? 'Instrumentos:' : 'Instruments:'}
+                                    </span>
+                                    <Link
+                                        href="/tonight"
+                                        className="transition-colors hover:text-raspberry"
+                                    >
+                                        {locale === 'pt' ? 'Esta noite' : 'Tonight'}
+                                    </Link>
+                                    <Link
+                                        href="/compare"
+                                        className="transition-colors hover:text-raspberry"
+                                    >
+                                        {locale === 'pt' ? 'Comparador' : 'Compare'}
+                                    </Link>
+                                    <Link
+                                        href="/light-time"
+                                        className="transition-colors hover:text-raspberry"
+                                    >
+                                        {locale === 'pt' ? 'Tempo da luz' : 'Light-time'}
+                                    </Link>
+                                    <Link
+                                        href="/lightbox"
+                                        className="transition-colors hover:text-raspberry"
+                                    >
+                                        {locale === 'pt' ? 'Mesa de luz' : 'Lightbox'}
+                                    </Link>
+                                </nav>
+
+                                <nav
+                                    aria-label={locale === 'pt' ? 'Observatório' : 'Observatory'}
+                                    className="flex items-center gap-x-4"
+                                >
+                                    <Link
+                                        href="/about"
+                                        className="transition-colors hover:text-raspberry"
+                                    >
+                                        {locale === 'pt' ? 'Sobre' : 'About'}
+                                    </Link>
+                                    <Link
+                                        href="/studio"
+                                        className="font-semibold text-ink transition-colors hover:text-raspberry"
+                                    >
+                                        Studio
+                                    </Link>
+                                </nav>
+                            </div>
                         </div>
                     </footer>
                 </div>
