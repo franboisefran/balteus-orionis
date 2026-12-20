@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Enums\PipelineRunStatus;
 use App\Enums\PublicationStatus;
 use App\Models\CelestialObject;
+use App\Models\Expedition;
 use App\Models\PipelineRun;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -90,6 +91,25 @@ class AtlasController extends Controller
         return Inertia::render('Lightbox', [
             'objects' => $objects,
             'initialTarget' => $request->string('target')->toString() ?: null,
+        ]);
+    }
+
+    public function notebook(): Response
+    {
+        $objects = CelestialObject::query()
+            ->published()
+            ->with('spectralLayers:id,celestial_object_id,band,mission,image_path,is_default,sort_order')
+            ->orderByDesc('is_featured')
+            ->orderBy('id')
+            ->get();
+
+        $expeditions = Expedition::query()
+            ->orderBy('id')
+            ->get();
+
+        return Inertia::render('Notebook', [
+            'objects' => $objects,
+            'expeditions' => $expeditions,
         ]);
     }
 

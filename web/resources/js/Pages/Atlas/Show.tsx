@@ -17,6 +17,7 @@ import {
     formatHourLabel,
     MONTH_LABELS,
 } from '../../lib/skyVisibility';
+import { useNotebook } from '../../lib/notebook';
 import type { CelestialObject, ObjectReadingLayers } from '../../types/domain';
 
 interface AtlasShowProps {
@@ -35,6 +36,8 @@ const READING_DEPTH_LABELS: Record<ReadingDepth, Record<Locale, string>> = {
 export default function AtlasShow({ object, telemetry = null }: AtlasShowProps) {
     const { props } = usePage<SharedPageProps>();
     const locale: Locale = props.locale === 'en' ? 'en' : 'pt';
+    const { isSaved, toggleSavedObject } = useNotebook();
+    const savedInNotebook = isSaved(object.slug);
 
     const availableDepths = useMemo<ReadingDepth[]>(() => {
         const content = object.layers_content;
@@ -129,6 +132,7 @@ export default function AtlasShow({ object, telemetry = null }: AtlasShowProps) 
                             {pickLocale(object.tagline, locale)}
                         </p>
                     )}
+
                     <div className="mt-5 flex flex-wrap items-center gap-2.5 font-mono text-xs">
                         {tonightSummary && (
                             <Link
@@ -192,6 +196,7 @@ export default function AtlasShow({ object, telemetry = null }: AtlasShowProps) 
                                 </span>
                             </Link>
                         )}
+
                         {(object.spectral_layers?.length ?? 0) >= 2 && (
                             <Link
                                 href={`/lightbox?target=${object.slug}`}
@@ -201,6 +206,29 @@ export default function AtlasShow({ object, telemetry = null }: AtlasShowProps) 
                                 <span>{locale === 'pt' ? 'Mesa de luz' : 'Lightbox'}</span>
                             </Link>
                         )}
+
+                        <button
+                            type="button"
+                            onClick={() => toggleSavedObject(object.slug)}
+                            className={`inline-flex cursor-pointer items-center gap-1.5 border-2 border-ink px-3 py-1.5 font-semibold shadow-brutal-sm transition-all hover:-translate-y-0.5 ${
+                                savedInNotebook
+                                    ? 'bg-ink text-cream'
+                                    : 'bg-paper text-ink hover:border-emerald'
+                            }`}
+                        >
+                            <span className={savedInNotebook ? 'text-emerald' : 'text-muted'}>
+                                {savedInNotebook ? '★' : '☆'}
+                            </span>
+                            <span>
+                                {savedInNotebook
+                                    ? locale === 'pt'
+                                        ? 'Salvo no caderno'
+                                        : 'Saved in notebook'
+                                    : locale === 'pt'
+                                      ? 'Salvar no caderno'
+                                      : 'Save to notebook'}
+                            </span>
+                        </button>
                     </div>
                 </header>
 

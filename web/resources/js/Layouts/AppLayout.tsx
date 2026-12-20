@@ -251,6 +251,12 @@ export default function AppLayout({ children }: PropsWithChildren) {
                                     >
                                         {locale === 'pt' ? 'Mesa de luz' : 'Lightbox'}
                                     </Link>
+                                    <Link
+                                        href="/notebook"
+                                        className="transition-colors hover:text-raspberry"
+                                    >
+                                        {locale === 'pt' ? 'Caderno' : 'Notebook'}
+                                    </Link>
                                 </nav>
 
                                 <nav

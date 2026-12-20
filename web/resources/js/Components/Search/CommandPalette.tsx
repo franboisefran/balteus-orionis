@@ -143,6 +143,18 @@ const STATIC_PAGES: StaticPageEntry[] = [
         badgeClass: 'border-cobalt/70 text-cobalt',
     },
     {
+        id: 'page-notebook',
+        href: '/notebook',
+        title: { pt: 'Caderno', en: 'My Notebook' },
+        meta: {
+            pt: 'Astros favoritos, notas de campo e carimbos de Expedições',
+            en: 'Bookmarked objects, field notes, and Expedition stamps',
+        },
+        keywords: 'caderno notebook favoritos salvos notas passaporte carimbos backup',
+        badge: { pt: 'LOG', en: 'LOG' },
+        badgeClass: 'border-emerald/70 text-emerald',
+    },
+    {
         id: 'page-bodies',
         href: '/learn/bodies',
         title: { pt: 'Guia de Corpos Celestes', en: 'Celestial Bodies Guide' },

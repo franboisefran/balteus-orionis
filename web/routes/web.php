@@ -24,6 +24,7 @@ Route::get('/tonight', [AtlasController::class, 'tonight'])->name('tonight');
 Route::get('/compare', [AtlasController::class, 'compare'])->name('compare');
 Route::get('/light-time', [AtlasController::class, 'lightTime'])->name('light-time');
 Route::get('/lightbox', [AtlasController::class, 'lightbox'])->name('lightbox');
+Route::get('/notebook', [AtlasController::class, 'notebook'])->name('notebook');
 
 Route::prefix('atlas')->name('atlas.')->group(function (): void {
     Route::get('/', [AtlasController::class, 'index'])->name('index');

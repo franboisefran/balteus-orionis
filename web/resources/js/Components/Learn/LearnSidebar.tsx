@@ -1,5 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
+import { useNotebook } from '../../lib/notebook';
 import type { Locale, SharedPageProps } from '../../lib/i18n';
 
 interface LearnNavItem {
@@ -11,7 +12,7 @@ interface LearnNavItem {
 }
 
 interface ToolNavItem {
-    id: 'tonight' | 'compare' | 'light-time' | 'lightbox';
+    id: 'tonight' | 'compare' | 'light-time' | 'lightbox' | 'notebook';
     href: string;
     label: Record<Locale, string>;
     subtitle: Record<Locale, string>;
@@ -51,6 +52,14 @@ const TOOL_ITEMS: ToolNavItem[] = [
         subtitle: { pt: 'Cortina, mira & fusão', en: 'Curtain, crosshair & blend' },
         accent: 'text-cobalt',
         activeRailClass: 'border-ink bg-cobalt text-paper shadow-brutal-sm',
+    },
+    {
+        id: 'notebook',
+        href: '/notebook',
+        label: { pt: 'Caderno', en: 'My notebook' },
+        subtitle: { pt: 'Salvos & passaporte', en: 'Bookmarks & stamps' },
+        accent: 'text-emerald',
+        activeRailClass: 'border-ink bg-ink text-emerald shadow-brutal-sm',
     },
 ];
 
@@ -162,6 +171,22 @@ function ToolIcon({ id, className }: { id: ToolNavItem['id']; className?: string
             </svg>
         );
     }
+    if (id === 'notebook') {
+        return (
+            <svg
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+                className={className ?? 'h-3.5 w-3.5 shrink-0'}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            >
+                <path d="M5.5 3.5h9v13l-4.5-3-4.5 3v-13Z" />
+            </svg>
+        );
+    }
 
     return null;
 }
@@ -172,6 +197,7 @@ export default function LearnSidebar() {
     const isLearnRoute = url.startsWith('/learn');
     const isStudioRoute = url.startsWith('/studio');
     const isToolRoute = TOOL_ITEMS.some((tool) => url.startsWith(tool.href));
+    const { totalCount: notebookCount } = useNotebook();
 
     const [desktopOpen, setDesktopOpen] = useState(
         isLearnRoute || isStudioRoute || isToolRoute,
@@ -492,6 +518,17 @@ export default function LearnSidebar() {
                                                         </span>
                                                         <span className="block text-[10px] font-normal text-muted">
                                                             {tool.subtitle[locale]}
+                                                        </span>
+                                                        <span className="flex items-center justify-between gap-1.5">
+                                                            <span className="truncate">
+                                                                {tool.label[locale]}
+                                                            </span>
+                                                            {tool.id === 'notebook' &&
+                                                                notebookCount > 0 && (
+                                                                    <span className="shrink-0 border border-ink/40 bg-emerald/25 px-1.5 py-px text-[10px] font-bold text-ink">
+                                                                        {notebookCount}
+                                                                    </span>
+                                                                )}
                                                         </span>
                                                     </span>
                                                 </Link>
