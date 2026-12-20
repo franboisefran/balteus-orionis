@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <strong>Onde o universo faz sentido — e de vez em quando explode.</strong><br />
-  Um observatório web bilíngue e multiespectral reunindo dados científicos reais (FITS/HiPS, NASA/ESA, SIMBAD), instrumentos interativos e astrofísica em três camadas de profundidade.
+  <strong>Onde o universo faz sentido — e de vez em quando explode</strong><br />
+  Um observatório web bilíngue e multiespectral reunindo dados científicos reais (FITS/HiPS, NASA/ESA, SIMBAD), instrumentos interativos e astrofísica em três camadas de profundidade
 </p>
 
 <p align="center">
@@ -239,4 +239,4 @@ As imagens astronômicas e metadados provêm de arquivos científicos abertos:
 
 ## Autoria
 
-Desenvolvido por **Francielle Ferrari Floriano (Fran)** · [@franboisefran](https://github.com/franboisefran)
+Desenvolvido por **franzoca** · [@franboisefran](https://github.com/franboisefran)
