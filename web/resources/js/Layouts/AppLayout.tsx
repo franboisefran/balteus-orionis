@@ -233,30 +233,35 @@ export default function AppLayout({ children }: PropsWithChildren) {
                                     >
                                         {locale === 'pt' ? 'Esta noite' : 'Tonight'}
                                     </Link>
+                                    <span aria-hidden="true" className="text-muted/40">·</span>
                                     <Link
                                         href="/compare"
                                         className="transition-colors hover:text-raspberry"
                                     >
                                         {locale === 'pt' ? 'Comparador' : 'Compare'}
                                     </Link>
+                                    <span aria-hidden="true" className="text-muted/40">·</span>
                                     <Link
                                         href="/light-time"
                                         className="transition-colors hover:text-raspberry"
                                     >
                                         {locale === 'pt' ? 'Tempo da luz' : 'Light-time'}
                                     </Link>
+                                    <span aria-hidden="true" className="text-muted/40">·</span>
                                     <Link
                                         href="/lightbox"
                                         className="transition-colors hover:text-raspberry"
                                     >
                                         {locale === 'pt' ? 'Mesa de luz' : 'Lightbox'}
                                     </Link>
+                                    <span aria-hidden="true" className="text-muted/40">·</span>
                                     <Link
                                         href="/notebook"
                                         className="transition-colors hover:text-raspberry"
                                     >
                                         {locale === 'pt' ? 'Caderno' : 'Notebook'}
                                     </Link>
+                                    <span aria-hidden="true" className="text-muted/40">·</span>
                                     <Link
                                         href="/sky-map"
                                         className="transition-colors hover:text-raspberry"

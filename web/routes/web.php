@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\PublicationStatus;
 use App\Http\Controllers\AtlasController;
 use App\Http\Controllers\ExpeditionController;
 use App\Http\Controllers\GenesisController;
@@ -11,13 +12,43 @@ use App\Http\Controllers\Studio\AuthController;
 use App\Http\Controllers\Studio\CelestialObjectController;
 use App\Http\Controllers\Studio\SimbadLookupController;
 use App\Http\Controllers\Studio\StudioController;
+use App\Models\CelestialObject;
+use App\Models\Expedition;
+use App\Models\SpectralLayer;
+use App\Models\StellarModel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
 
-Route::get('/', fn (): Response => Inertia::render('Home'))->name('home');
+Route::get('/', function (): Response {
+    $featuredSlugs = [
+        'm42-orion-nebula',
+        'saturn',
+        'ngc-2024-flame-nebula',
+        'centaurus-a',
+    ];
+
+    $featured = CelestialObject::query()
+        ->where('status', PublicationStatus::Published)
+        ->whereNotNull('hero_image_path')
+        ->whereIn('slug', $featuredSlugs)
+        ->get(['id', 'slug', 'catalog_id', 'name', 'object_type', 'distance_label', 'hero_image_path'])
+        ->sortBy(fn (CelestialObject $item) => array_search($item->slug, $featuredSlugs, true))
+        ->values();
+
+    return Inertia::render('Home', [
+        'stats' => [
+            'objects' => CelestialObject::query()->where('status', PublicationStatus::Published)->count(),
+            'layers' => SpectralLayer::query()->count(),
+            'stellar_models' => StellarModel::query()->where('status', PublicationStatus::Published)->count(),
+            'expeditions' => Expedition::query()->where('status', PublicationStatus::Published)->count(),
+        ],
+        'featured' => $featured,
+    ]);
+})->name('home');
+
 Route::get('/about', fn (): Response => Inertia::render('About'))->name('about');
 Route::get('/search', SearchController::class)->name('search');
 Route::get('/tonight', [AtlasController::class, 'tonight'])->name('tonight');
