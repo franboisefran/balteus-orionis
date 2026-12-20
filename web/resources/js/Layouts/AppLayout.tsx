@@ -210,6 +210,13 @@ export default function AppLayout({ children }: PropsWithChildren) {
                                 <span>Balteus Orionis · δ · ε · ζ ORI</span>
                                 <span aria-hidden="true">·</span>
                                 <Link
+                                    href="/tonight"
+                                    className="transition-colors hover:text-raspberry"
+                                >
+                                    {locale === 'pt' ? 'Esta noite' : 'Tonight'}
+                                </Link>
+                                <span aria-hidden="true">·</span>
+                                <Link
                                     href="/about"
                                     className="transition-colors hover:text-raspberry"
                                 >

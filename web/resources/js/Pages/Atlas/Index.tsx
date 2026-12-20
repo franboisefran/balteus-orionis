@@ -21,6 +21,7 @@ import type {
     CelestialObjectType,
     SpectralLayer,
 } from '../../types/domain';
+import TonightBanner from '../../Components/Atlas/TonightBanner';
 
 type AtlasCardLayer = Pick<
     SpectralLayer,
@@ -227,6 +228,8 @@ export default function AtlasIndex({ objects }: AtlasIndexProps) {
                         onSortChange={setSortBy}
                     />
                 </header>
+
+                <TonightBanner objects={objects} locale={locale} />
 
                 <AtlasToolbar
                     locale={locale}

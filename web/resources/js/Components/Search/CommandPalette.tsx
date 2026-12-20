@@ -95,6 +95,18 @@ const STATIC_PAGES: StaticPageEntry[] = [
         badgeClass: 'border-cobalt/70 text-cobalt',
     },
     {
+        id: 'page-tonight',
+        href: '/tonight',
+        title: { pt: 'No Céu Esta Noite', en: 'In the Sky Tonight' },
+        meta: {
+            pt: 'Visibilidade ao vivo por hemisfério (Sul · Norte)',
+            en: 'Live visibility by hemisphere (South · North)',
+        },
+        keywords: 'noite tonight ceu sky visibilidade hemisferio sul norte altitude hoje',
+        badge: { pt: 'HOJE', en: 'LIVE' },
+        badgeClass: 'border-emerald/70 text-emerald',
+    },
+    {
         id: 'page-bodies',
         href: '/learn/bodies',
         title: { pt: 'Guia de Corpos Celestes', en: 'Celestial Bodies Guide' },

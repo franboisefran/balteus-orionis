@@ -9,6 +9,24 @@ interface LearnNavItem {
     accent: string;
 }
 
+interface ToolNavItem {
+    id: 'tonight';
+    href: string;
+    label: Record<Locale, string>;
+    subtitle: Record<Locale, string>;
+    accent: string;
+}
+
+const TOOL_ITEMS: ToolNavItem[] = [
+    {
+        id: 'tonight',
+        href: '/tonight',
+        label: { pt: 'No céu esta noite', en: 'In the sky tonight' },
+        subtitle: { pt: 'Sul & Norte · RA/Dec', en: 'South & North · RA/Dec' },
+        accent: 'text-emerald',
+    },
+];
+
 const LEARN_ITEMS: LearnNavItem[] = [
     {
         href: '/learn/bodies',
@@ -42,6 +60,28 @@ const LEARN_ITEMS: LearnNavItem[] = [
     },
 ];
 
+function ToolIcon({ id, className }: { id: ToolNavItem['id']; className?: string }) {
+    if (id === 'tonight') {
+        return (
+            <svg
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+                className={className ?? 'h-3.5 w-3.5 shrink-0'}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            >
+                <path d="M14.8 12.6A5.8 5.8 0 0 1 7.4 5.2a5.8 5.8 0 1 0 7.4 7.4Z" />
+                <path d="M14.5 3.5v2.5M13.25 4.75h2.5" />
+            </svg>
+        );
+    }
+
+    return null;
+}
+
 export default function LearnSidebar() {
     const { url, props } = usePage<SharedPageProps>();
     const locale: Locale = props.locale === 'en' ? 'en' : 'pt';
@@ -55,7 +95,11 @@ export default function LearnSidebar() {
         <>
             {/* Desktop: barra lateral recolhível à esquerda */}
             <aside
-                aria-label={locale === 'pt' ? 'Studio e guia do observatório' : 'Studio and observatory guide'}
+                aria-label={
+                    locale === 'pt'
+                        ? 'Studio, instrumentos e guia do observatório'
+                        : 'Studio, instruments and observatory guide'
+                }
                 className={`hidden shrink-0 border-r-2 border-ink bg-paper transition-all duration-200 lg:block ${
                     desktopOpen ? 'w-60' : 'w-12'
                 }`}
@@ -127,6 +171,45 @@ export default function LearnSidebar() {
                                 </Link>
                             </div>
 
+                            {/* Instrumentos ao vivo */}
+                            <nav className="mt-3 border-b border-ink/15 pb-3">
+                                <p className="px-2 pb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                                    {locale === 'pt' ? 'Instrumentos' : 'Instruments'}
+                                </p>
+
+                                <ul className="space-y-1">
+                                    {TOOL_ITEMS.map((tool) => {
+                                        const active = url.startsWith(tool.href);
+
+                                        return (
+                                            <li key={tool.href}>
+                                                <Link
+                                                    href={tool.href}
+                                                    className={`flex items-start gap-2.5 border-2 px-2.5 py-2 font-mono text-xs transition-all ${
+                                                        active
+                                                            ? 'border-ink bg-cream font-bold text-ink shadow-brutal-sm'
+                                                            : 'border-transparent text-ink/85 hover:border-ink hover:bg-cream'
+                                                    }`}
+                                                >
+                                                    <ToolIcon
+                                                        id={tool.id}
+                                                        className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${tool.accent}`}
+                                                    />
+                                                    <span className="min-w-0">
+                                                        <span className="block truncate">
+                                                            {tool.label[locale]}
+                                                        </span>
+                                                        <span className="block truncate text-[10px] font-normal text-muted">
+                                                            {tool.subtitle[locale]}
+                                                        </span>
+                                                    </span>
+                                                </Link>
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            </nav>
+
                             {/* Guia do observatório */}
                             <nav className="mt-3 flex flex-col">
                                 <p className="px-2 pb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
@@ -172,7 +255,27 @@ export default function LearnSidebar() {
                                 ST
                             </Link>
 
-                            <div className="mb-1.5 h-px w-6 bg-ink/20" aria-hidden="true" />
+                            {TOOL_ITEMS.map((tool) => {
+                                const active = url.startsWith(tool.href);
+
+                                return (
+                                    <Link
+                                        key={tool.href}
+                                        href={tool.href}
+                                        title={tool.label[locale]}
+                                        aria-label={tool.label[locale]}
+                                        className={`flex h-8 w-8 items-center justify-center border-2 transition-colors ${
+                                            active
+                                                ? 'border-ink bg-emerald text-chamber shadow-brutal-sm'
+                                                : `border-transparent ${tool.accent} hover:border-ink hover:bg-cream`
+                                        }`}
+                                    >
+                                        <ToolIcon id={tool.id} className="h-4 w-4" />
+                                    </Link>
+                                );
+                            })}
+
+                            <div className="my-1.5 h-px w-6 bg-ink/20" aria-hidden="true" />
 
                             {LEARN_ITEMS.map((item) => {
                                 const active = url.startsWith(item.href);
@@ -258,6 +361,44 @@ export default function LearnSidebar() {
                                             : 'Catalog, SIMBAD & FITS pipeline'}
                                     </p>
                                 </Link>
+                            </div>
+
+                            <div className="mt-4 border-b border-ink/15 pb-4">
+                                <p className="px-1 pb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                                    {locale === 'pt' ? 'Instrumentos' : 'Instruments'}
+                                </p>
+                                <ul className="space-y-1.5">
+                                    {TOOL_ITEMS.map((tool) => {
+                                        const active = url.startsWith(tool.href);
+
+                                        return (
+                                            <li key={tool.href}>
+                                                <Link
+                                                    href={tool.href}
+                                                    onClick={() => setMobileOpen(false)}
+                                                    className={`flex items-start gap-2.5 border-2 px-3 py-2 font-mono text-xs ${
+                                                        active
+                                                            ? 'border-ink bg-cream font-bold text-ink shadow-brutal-sm'
+                                                            : 'border-transparent text-ink/85 hover:border-ink hover:bg-cream'
+                                                    }`}
+                                                >
+                                                    <ToolIcon
+                                                        id={tool.id}
+                                                        className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${tool.accent}`}
+                                                    />
+                                                    <span>
+                                                        <span className="block">
+                                                            {tool.label[locale]}
+                                                        </span>
+                                                        <span className="block text-[10px] font-normal text-muted">
+                                                            {tool.subtitle[locale]}
+                                                        </span>
+                                                    </span>
+                                                </Link>
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
                             </div>
 
                             <p className="mt-4 px-1 pb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
