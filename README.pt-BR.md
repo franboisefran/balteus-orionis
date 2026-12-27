@@ -230,7 +230,7 @@ docker compose exec app php artisan balteus:import-pipeline
 <a id="testes"></a>
 ## 🧪 Testes & CI
 
-As duas suítes rodam automaticamente a cada push e pull request no [GitHub Actions](.github/workflows/ci.yml) com um container **PostgreSQL 16** dedicado.
+As duas suítes rodam automaticamente a cada push e pull request no [GitHub Actions](.github/workflows/ci.yml) com um container **PostgreSQL 16** dedicado
 
 Crie o banco isolado de testes localmente uma única vez:
 ```bash
