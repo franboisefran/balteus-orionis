@@ -138,7 +138,8 @@ export const NBODY_PRESETS: readonly NBodyPreset[] = [
                 pt: 'Em 2023, Pieter van Dokkum (Yale) identificou em imagens do Hubble uma trilha retilínea de 200 mil anos-luz de estrelas recém-nascidas — possível rastro de um buraco negro supermassivo expulso de uma interação de três corpos',
                 en: 'In 2023, Pieter van Dokkum (Yale) spotted a 200,000-light-year streak of newborn stars in Hubble data — a candidate wake of a supermassive black hole ejected by a three-body encounter',
             },
-            credit: 'NASA, ESA, P. van Dokkum (Yale) · ApJL 946 L50 (2023)',
+            imageUrl: '/images/orbits/hubble-rcp28.webp',
+            credit: 'NASA, ESA, P. van Dokkum (Yale); STScI (J. DePasquale) · ApJL 946 L50 (2023)',
             year: 2023,
         },
         bodies: [
@@ -600,19 +601,56 @@ export function detectEjection(
     return null;
 }
 
+function formatDynamicMassLabel(
+    mass: number,
+    massScaleSolar: number,
+    fallback: LocalizedCopy,
+): LocalizedCopy {
+    const solarMasses = mass * massScaleSolar;
+
+    if (solarMasses >= 1e6) {
+        const millions = solarMasses / 1e6;
+        const ptVal = millions.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+        const enVal = millions.toLocaleString('en-US', { maximumFractionDigits: 1 });
+        return {
+            pt: `${ptVal} milhões de sóis`,
+            en: `${enVal} million Suns`,
+        };
+    }
+
+    if (solarMasses >= 0.05) {
+        const ptVal = solarMasses.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+        const enVal = solarMasses.toLocaleString('en-US', { maximumFractionDigits: 2 });
+        return {
+            pt: `${ptVal} M☉`,
+            en: `${enVal} M☉`,
+        };
+    }
+
+    return fallback;
+}
+
 export function createSimulationState(
     presetId: NBodyPreset['id'],
     massScaleOverrides?: Partial<Record<string, number>>,
 ): NBodySimulationState {
     const preset = getPresetById(presetId);
 
-    const rawBodies: NBodyParticle[] = preset.bodies.map((body) => ({
-        ...body,
-        mass: massScaleOverrides?.[body.id] ?? body.mass,
-        position: { ...body.position },
-        velocity: { ...body.velocity },
-        trail: [{ ...body.position }],
-    }));
+    const rawBodies: NBodyParticle[] = preset.bodies.map((body) => {
+        const hasOverride = massScaleOverrides?.[body.id] !== undefined;
+        const nextMass = massScaleOverrides?.[body.id] ?? body.mass;
+
+        return {
+            ...body,
+            mass: nextMass,
+            massLabel: hasOverride
+                ? formatDynamicMassLabel(nextMass, preset.massScaleSolar, body.massLabel)
+                : body.massLabel,
+            position: { ...body.position },
+            velocity: { ...body.velocity },
+            trail: [{ ...body.position }],
+        };
+    });
 
     const bodies = zeroCenterOfMass(rawBodies);
     const initialEnergy = computeEnergy(bodies, preset.g, preset.softening).total;
@@ -636,52 +674,73 @@ export function createSimulationState(
 
 export function advanceSimulation(
     state: NBodySimulationState,
-    substeps = state.preset.substepsPerFrame,
-    timeScaleMultiplier = 1,
+    dtOverride?: number,
+    speedMultiplier = 1,
 ): NBodySimulationState {
-    const { preset } = state;
-    const dt = preset.dt * timeScaleMultiplier;
-    let current = state.bodies;
+    const baseDt = dtOverride ?? state.preset.dt;
+    const totalDt = baseDt * speedMultiplier;
 
-    for (let step = 0; step < substeps; step++) {
-        current = stepRK4(current, dt, preset.g, preset.softening);
+    // 4x mais subpassos por frame para manter o erro de energia (ΔE) baixo nos encontros próximos
+    const substeps = Math.max(
+        state.preset.substepsPerFrame * 4,
+        Math.round(state.preset.substepsPerFrame * 4 * speedMultiplier),
+    );
+    const h = totalDt / substeps;
+
+    let bodies = state.bodies;
+
+    for (let i = 0; i < substeps; i++) {
+        bodies = stepRK4(bodies, h, state.preset.g, state.preset.softening);
     }
 
-    const updatedBodies = current.map((body) => {
-        const nextTrail = [...body.trail, { x: body.position.x, y: body.position.y }];
-        if (nextTrail.length > preset.maxTrailPoints) {
-            nextTrail.splice(0, nextTrail.length - preset.maxTrailPoints);
-        }
+    const elapsedSimTime = state.telemetry.elapsedSimTime + totalDt;
+    const elapsedYears = elapsedSimTime * state.preset.timeScaleYears;
 
+    // Atualiza o rastro (trail) respeitando maxTrailPoints do preset
+    const nextBodies = bodies.map((body) => {
+        const nextTrail = [...body.trail, { x: body.position.x, y: body.position.y }];
+        if (nextTrail.length > state.preset.maxTrailPoints) {
+            nextTrail.shift();
+        }
         return {
             ...body,
             trail: nextTrail,
         };
     });
 
-    const elapsedSimTime = state.telemetry.elapsedSimTime + dt * substeps;
-    const elapsedYears = elapsedSimTime * preset.timeScaleYears;
-    const maxSimSpeed = Math.max(...updatedBodies.map((b) => Math.hypot(b.velocity.x, b.velocity.y)));
-    const maxSpeedKmS = maxSimSpeed * preset.velocityScaleKmS;
+    // Telemetria de velocidade e conservação de energia
+    const maxSimSpeed = Math.max(
+        ...nextBodies.map((b) => Math.hypot(b.velocity.x, b.velocity.y)),
+    );
+    const maxSpeedKmS = maxSimSpeed * state.preset.velocityScaleKmS;
     const peakSpeedKmS = Math.max(state.telemetry.peakSpeedKmS, maxSpeedKmS);
 
-    const energy = computeEnergy(updatedBodies, preset.g, preset.softening).total;
-    const denom = Math.abs(state.initialEnergy) > 1e-9 ? Math.abs(state.initialEnergy) : 1;
-    const energyDriftPct = (Math.abs(energy - state.initialEnergy) / denom) * 100;
+    const currentEnergy = computeEnergy(
+        nextBodies,
+        state.preset.g,
+        state.preset.softening,
+    ).total;
 
+    const energyDriftPct =
+        Math.abs(state.initialEnergy) > 1e-12
+            ? (Math.abs(currentEnergy - state.initialEnergy) / Math.abs(state.initialEnergy)) * 100
+            : 0;
+
+    // Detecção de ejeção usando a função física detectEjection já existente
+    const minDistance = state.preset.viewRadius * state.preset.ejectionDistanceFactor;
     const ejection =
         state.telemetry.ejection ??
         detectEjection(
-            updatedBodies,
-            preset.g,
-            preset.ejectionDistanceFactor,
+            nextBodies,
+            state.preset.g,
+            minDistance,
             elapsedYears,
-            preset.velocityScaleKmS,
+            state.preset.velocityScaleKmS,
         );
 
     return {
         ...state,
-        bodies: updatedBodies,
+        bodies: nextBodies,
         telemetry: {
             elapsedSimTime,
             elapsedYears,

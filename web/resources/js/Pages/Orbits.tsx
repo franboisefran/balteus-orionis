@@ -1,6 +1,8 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import HubbleZoomViewer from '../Components/Orbits/HubbleZoomViewer';
 import OrbitsCanvas from '../Components/Orbits/OrbitsCanvas';
+import EvidenceSchematic from '../Components/Orbits/EvidenceSchematic';
 import AppLayout from '../Layouts/AppLayout';
 import {
     formatNumber,
@@ -45,7 +47,15 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
     const [zoom, setZoom] = useState<number>(1);
     const [showTrails, setShowTrails] = useState(true);
     const [showLabels, setShowLabels] = useState(true);
+    const [showGrid, setShowGrid] = useState(true);
+    const [autoRestart, setAutoRestart] = useState(true);
+    const [restartIn, setRestartIn] = useState<number | null>(null);
+    const restartTimerRef = useRef<number | null>(null);
+    const ejectionTimestampRef = useRef<number | null>(null);
     const [massMultipliers, setMassMultipliers] = useState<Record<string, number>>({});
+
+    const canvasWrapperRef = useRef<HTMLDivElement | null>(null);
+    const [isFullscreen, setIsFullscreen] = useState(false);
 
     const preset = useMemo(() => getPresetById(presetId), [presetId]);
 
@@ -99,16 +109,85 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
         }
     }, []);
 
+    const toggleFullscreen = async () => {
+        const target = canvasWrapperRef.current;
+        if (!target) return;
+
+        if (!document.fullscreenElement) {
+            await target.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+    };
+
+    useEffect(() => {
+        const handleFullscreenChange = () => {
+            setIsFullscreen(Boolean(document.fullscreenElement));
+        };
+
+        document.addEventListener('fullscreenchange', handleFullscreenChange);
+        return () => {
+            document.removeEventListener('fullscreenchange', handleFullscreenChange);
+        };
+    }, []);
+
     useEffect(() => {
         const url = new URL(window.location.href);
         url.searchParams.set('preset', presetId);
         window.history.replaceState({}, '', url.toString());
     }, [presetId]);
 
+    useEffect(() => {
+        if (!autoRestart || !playing || activeView !== 'simulation' || !telemetry.ejection) {
+            if (restartTimerRef.current !== null) {
+                window.clearInterval(restartTimerRef.current);
+                restartTimerRef.current = null;
+            }
+            ejectionTimestampRef.current = null;
+            setRestartIn(null);
+            return;
+        }
+
+        if (ejectionTimestampRef.current !== null) {
+            return;
+        }
+
+        const delayMs = 10000;
+        ejectionTimestampRef.current = performance.now();
+        setRestartIn(10);
+
+        restartTimerRef.current = window.setInterval(() => {
+            const elapsed = performance.now() - (ejectionTimestampRef.current ?? performance.now());
+            const remainingMs = delayMs - elapsed;
+
+            if (remainingMs <= 0) {
+                if (restartTimerRef.current !== null) {
+                    window.clearInterval(restartTimerRef.current);
+                    restartTimerRef.current = null;
+                }
+                ejectionTimestampRef.current = null;
+                setRestartIn(null);
+                resetSimulation(presetId, massMultipliers);
+                return;
+            }
+
+            setRestartIn(Math.ceil(remainingMs / 1000));
+        }, 200);
+
+        return () => {
+            if (restartTimerRef.current !== null) {
+                window.clearInterval(restartTimerRef.current);
+                restartTimerRef.current = null;
+            }
+        };
+    }, [autoRestart, playing, activeView, telemetry.ejection, presetId, massMultipliers, resetSimulation]);
+
     const elapsedFormatted =
         telemetry.elapsedYears >= 10
             ? formatNumber(Math.round(telemetry.elapsedYears), locale)
             : formatNumber(Number(telemetry.elapsedYears.toFixed(2)), locale);
+
+    const showingSimulation = activeView === 'simulation' || !preset.evidence;
 
     return (
         <AppLayout>
@@ -275,6 +354,14 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                                     ({formatNumber(Math.round(telemetry.ejection.speedKmS), locale)}{' '}
                                     km/s)
                                 </span>
+
+                                {restartIn !== null && (
+                                    <span className="border border-amber/60 bg-amber/15 px-2 py-0.5 text-[10px] font-bold text-amber">
+                                        {locale === 'pt'
+                                            ? `Reiniciando em ${restartIn}s…`
+                                            : `Restarting in ${restartIn}s…`}
+                                    </span>
+                                )}
                             </div>
 
                             {preset.evidence && (
@@ -289,24 +376,53 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                         </div>
                     )}
 
-                    {/* Grade principal: Palco (8 cols) + Telemetria e Controles (4 cols) */}
+                    {/* Grade principal: Palco (8 cols na simulação / 12 cols na prova real) */}
                     <div className="mt-5 grid gap-5 lg:grid-cols-12">
-                        <div className="space-y-3 lg:col-span-8">
+                        <div className={`space-y-3 ${showingSimulation ? 'lg:col-span-8' : 'lg:col-span-12'}`}>
                             {activeView === 'simulation' || !preset.evidence ? (
-                                <>
-                                    <OrbitsCanvas
-                                        simRef={simRef}
-                                        playing={playing}
-                                        speedMultiplier={speedMultiplier}
-                                        zoom={zoom}
-                                        showTrails={showTrails}
-                                        showLabels={showLabels}
-                                        locale={locale}
-                                        onAdvance={handleAdvance}
-                                    />
+                                <div
+                                    ref={canvasWrapperRef}
+                                    className={
+                                        isFullscreen
+                                            ? 'flex h-screen w-screen flex-col bg-[#04060A]'
+                                            : 'space-y-3'
+                                    }
+                                >
+                                    <div
+                                        className={`relative w-full overflow-hidden bg-[#04060A] ${
+                                            isFullscreen ? 'flex min-h-0 flex-1' : ''
+                                        }`}
+                                    >
+                                        <OrbitsCanvas
+                                            simRef={simRef}
+                                            playing={playing}
+                                            speedMultiplier={speedMultiplier}
+                                            zoom={zoom}
+                                            showTrails={showTrails}
+                                            showLabels={showLabels}
+                                            showGrid={showGrid}
+                                            locale={locale}
+                                            fullscreen={isFullscreen}
+                                            onAdvance={handleAdvance}
+                                        />
 
-                                    {/* Barra de transporte */}
-                                    <div className="flex flex-wrap items-center justify-between gap-3 border border-gridline bg-[#06080D] px-3.5 py-2.5 font-mono text-xs">
+                                        {isFullscreen && (
+                                            <button
+                                                type="button"
+                                                onClick={toggleFullscreen}
+                                                className="absolute right-4 top-4 z-20 cursor-pointer border border-gridline bg-[#06080D]/80 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-starlight backdrop-blur transition-colors hover:border-emerald hover:text-emerald"
+                                            >
+                                                {locale === 'pt' ? 'Sair (Esc)' : 'Exit (Esc)'}
+                                            </button>
+                                        )}
+                                    </div>
+
+                                    {/* Barra de transporte — acompanha a tela cheia */}
+                                    <div
+                                        className={`flex flex-wrap items-center justify-between gap-3 border border-gridline bg-[#06080D] px-3.5 py-2.5 font-mono text-xs ${
+                                            isFullscreen ? 'shrink-0 border-x-0 border-b-0' : ''
+                                        }`}
+                                    >
                                         <div className="flex flex-wrap items-center gap-2">
                                             <button
                                                 type="button"
@@ -392,11 +508,45 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                                             >
                                                 {locale === 'pt' ? 'Rótulos' : 'Labels'}
                                             </button>
+
+                                            <button
+                                                type="button"
+                                                onClick={() => setShowGrid((prev) => !prev)}
+                                                className={`cursor-pointer border px-2 py-1 transition-colors ${
+                                                    showGrid
+                                                        ? 'border-emerald/70 text-emerald'
+                                                        : 'border-gridline text-starlight/50'
+                                                }`}
+                                            >
+                                                {locale === 'pt' ? 'Malha' : 'Grid'}
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                onClick={() => setAutoRestart((prev) => !prev)}
+                                                className={`cursor-pointer border px-2 py-1 transition-colors ${
+                                                    autoRestart
+                                                        ? 'border-emerald/70 text-emerald'
+                                                        : 'border-gridline text-starlight/50'
+                                                }`}
+                                            >
+                                                Loop
+                                            </button>
+
+                                            {!isFullscreen && (
+                                                <button
+                                                    type="button"
+                                                    onClick={toggleFullscreen}
+                                                    className="cursor-pointer border border-gridline px-2 py-1 text-starlight/50 transition-colors hover:text-starlight"
+                                                >
+                                                    {locale === 'pt' ? 'Tela cheia' : 'Fullscreen'}
+                                                </button>
+                                            )}
                                         </div>
                                     </div>
-                                </>
+                                </div>
                             ) : (
-                                /* Painel "A Prova Real" */
+                                /* Painel "A Prova Real" (12 colunas) */
                                 <div className="flex min-h-110 flex-col justify-between border border-gridline bg-[#06080D] p-6 sm:min-h-130">
                                     <div>
                                         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-raspberry">
@@ -409,103 +559,28 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                                             {preset.evidence.title[locale]}
                                         </h3>
 
-                                        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-starlight/85">
+                                        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-starlight/85">
                                             {preset.evidence.summary[locale]}
                                         </p>
 
-                                        {/* Representação esquemática fiel à trilha estelar do Hubble */}
-                                        <div className="mt-6 border border-gridline bg-[#04060A] p-4">
-                                            <svg
-                                                viewBox="0 0 640 210"
-                                                role="img"
-                                                aria-label={preset.evidence.title[locale]}
-                                                className="h-44 w-full"
-                                            >
-                                                <defs>
-                                                    <linearGradient id="wakeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                                        <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.95" />
-                                                        <stop offset="45%" stopColor="#f472b6" stopOpacity="0.7" />
-                                                        <stop offset="92%" stopColor="#38bdf8" stopOpacity="0.9" />
-                                                        <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
-                                                    </linearGradient>
-                                                    <radialGradient id="galaxyGlow" cx="50%" cy="50%" r="50%">
-                                                        <stop offset="0%" stopColor="#fde68a" stopOpacity="1" />
-                                                        <stop offset="45%" stopColor="#f59e0b" stopOpacity="0.45" />
-                                                        <stop offset="100%" stopColor="#04060a" stopOpacity="0" />
-                                                    </radialGradient>
-                                                </defs>
-
-                                                {/* Galáxia hospedeira */}
-                                                <ellipse cx="98" cy="105" rx="46" ry="28" fill="url(#galaxyGlow)" />
-                                                <circle cx="98" cy="105" r="7" fill="#fffbeb" />
-
-                                                {/* Rastro de formação estelar de 200 mil anos-luz */}
-                                                <line
-                                                    x1="120"
-                                                    y1="105"
-                                                    x2="545"
-                                                    y2="105"
-                                                    stroke="url(#wakeGrad)"
-                                                    strokeWidth="3.5"
-                                                    strokeDasharray="3 3"
+                                        {preset.evidence.imageUrl && (
+                                            <div className="mt-6">
+                                                <HubbleZoomViewer
+                                                    key={preset.evidence.imageUrl}
+                                                    imageUrl={preset.evidence.imageUrl}
+                                                    alt={preset.evidence.title[locale]}
+                                                    locale={locale}
                                                 />
-                                                <line
-                                                    x1="120"
-                                                    y1="105"
-                                                    x2="545"
-                                                    y2="105"
-                                                    stroke="url(#wakeGrad)"
-                                                    strokeWidth="12"
-                                                    opacity="0.16"
-                                                />
+                                            </div>
+                                        )}
 
-                                                {/* Frente de choque do buraco negro fugitivo */}
-                                                <circle cx="548" cy="105" r="11" fill="#38bdf8" opacity="0.28" />
-                                                <circle cx="548" cy="105" r="5" fill="#04060A" stroke="#ffffff" strokeWidth="2" />
-
-                                                {/* Cota de escala */}
-                                                <line x1="120" y1="168" x2="548" y2="168" stroke="#475569" strokeWidth="1" />
-                                                <line x1="120" y1="162" x2="120" y2="174" stroke="#475569" strokeWidth="1" />
-                                                <line x1="548" y1="162" x2="548" y2="174" stroke="#475569" strokeWidth="1" />
-
-                                                <text
-                                                    x="98"
-                                                    y="56"
-                                                    textAnchor="middle"
-                                                    fill="#cbd5e1"
-                                                    fontSize="10"
-                                                    fontFamily="IBM Plex Mono, monospace"
-                                                >
-                                                    {locale === 'pt' ? 'Galáxia hospedeira' : 'Host galaxy'}
-                                                </text>
-                                                <text
-                                                    x="334"
-                                                    y="188"
-                                                    textAnchor="middle"
-                                                    fill="#34d399"
-                                                    fontSize="11"
-                                                    fontFamily="IBM Plex Mono, monospace"
-                                                >
-                                                    {preset.id === 'three-black-holes'
-                                                        ? locale === 'pt'
-                                                            ? '~200.000 anos-luz de estrelas recém-nascidas no rastro'
-                                                            : '~200,000 light-years of newborn stars in the wake'
-                                                        : locale === 'pt'
-                                                          ? 'Velocidade observada > 1.700 km/s (acima da velocidade de escape)'
-                                                          : 'Observed speed > 1,700 km/s (above galactic escape speed)'}
-                                                </text>
-                                                <text
-                                                    x="548"
-                                                    y="74"
-                                                    textAnchor="middle"
-                                                    fill="#38bdf8"
-                                                    fontSize="10"
-                                                    fontFamily="IBM Plex Mono, monospace"
-                                                >
-                                                    {locale === 'pt' ? 'Corpo ejetado' : 'Runaway body'}
-                                                </text>
-                                            </svg>
-                                        </div>
+                                        {/* Representação esquemática (legenda física do rastro) */}
+                                        <EvidenceSchematic
+                                            presetId={preset.id}
+                                            title={preset.evidence.title[locale]}
+                                            hasPhoto={Boolean(preset.evidence.imageUrl)}
+                                            locale={locale}
+                                        />
                                     </div>
 
                                     <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gridline pt-4 font-mono text-xs">
@@ -525,124 +600,126 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                             )}
                         </div>
 
-                        {/* Coluna direita: Telemetria ao vivo + Perturbação de massas */}
-                        <aside className="flex flex-col justify-between gap-4 lg:col-span-4">
-                            {/* Bloco 1: Telemetria */}
-                            <div className="border border-gridline bg-[#06080D] p-4">
-                                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-emerald">
-                                    {locale === 'pt' ? 'Telemetria do integrador' : 'Integrator telemetry'}
-                                </p>
-
-                                <dl className="mt-3 grid grid-cols-2 gap-3 font-mono">
-                                    <div className="border border-gridline/80 bg-chamber/70 p-2.5">
-                                        <dt className="text-[10px] uppercase text-starlight/55">
-                                            {locale === 'pt' ? 'Tempo decorrido' : 'Elapsed time'}
-                                        </dt>
-                                        <dd className="mt-1 text-base font-bold text-starlight">
-                                            {elapsedFormatted}{' '}
-                                            <span className="text-[11px] font-normal text-starlight/60">
-                                                {locale === 'pt' ? 'anos' : 'yr'}
-                                            </span>
-                                        </dd>
-                                    </div>
-
-                                    <div className="border border-gridline/80 bg-chamber/70 p-2.5">
-                                        <dt className="text-[10px] uppercase text-starlight/55">
-                                            {locale === 'pt' ? 'Pico de velocidade' : 'Peak speed'}
-                                        </dt>
-                                        <dd className="mt-1 text-base font-bold text-amber">
-                                            {formatNumber(Math.round(telemetry.peakSpeedKmS), locale)}{' '}
-                                            <span className="text-[11px] font-normal text-starlight/60">
-                                                km/s
-                                            </span>
-                                        </dd>
-                                    </div>
-
-                                    <div className="border border-gridline/80 bg-chamber/70 p-2.5">
-                                        <dt className="text-[10px] uppercase text-starlight/55">
-                                            {locale === 'pt' ? 'Velocidade atual' : 'Current max'}
-                                        </dt>
-                                        <dd className="mt-1 text-sm font-bold text-starlight">
-                                            {formatNumber(Math.round(telemetry.maxSpeedKmS), locale)} km/s
-                                        </dd>
-                                    </div>
-
-                                    <div className="border border-gridline/80 bg-chamber/70 p-2.5">
-                                        <dt className="text-[10px] uppercase text-starlight/55">
-                                            {locale === 'pt' ? 'Desvio ΔE' : 'Energy drift'}
-                                        </dt>
-                                        <dd className="mt-1 text-sm font-bold text-emerald">
-                                            {telemetry.energyDriftPct.toFixed(4)}%
-                                        </dd>
-                                    </div>
-                                </dl>
-                            </div>
-
-                            {/* Bloco 2: Controle de massas (sensibilidade ao caos) */}
-                            <div className="flex-1 border border-gridline bg-[#06080D] p-4">
-                                <div className="flex items-center justify-between gap-2">
-                                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-amber">
-                                        {locale === 'pt'
-                                            ? 'Perturbar massas (efeito borboleta)'
-                                            : 'Perturb masses (butterfly effect)'}
+                        {/* Coluna direita: Telemetria ao vivo + Perturbação de massas (só na simulação) */}
+                        {showingSimulation && (
+                            <aside className="flex flex-col justify-between gap-4 lg:col-span-4">
+                                {/* Bloco 1: Telemetria */}
+                                <div className="border border-gridline bg-[#06080D] p-4">
+                                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-emerald">
+                                        {locale === 'pt' ? 'Telemetria do integrador' : 'Integrator telemetry'}
                                     </p>
-                                    {Object.keys(massMultipliers).length > 0 && (
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                setMassMultipliers({});
-                                                resetSimulation(presetId, {});
-                                            }}
-                                            className="cursor-pointer font-mono text-[10px] text-raspberry underline"
-                                        >
-                                            {locale === 'pt' ? 'Padrão' : 'Default'}
-                                        </button>
-                                    )}
+
+                                    <dl className="mt-3 grid grid-cols-2 gap-3 font-mono">
+                                        <div className="border border-gridline/80 bg-chamber/70 p-2.5">
+                                            <dt className="text-[10px] uppercase text-starlight/55">
+                                                {locale === 'pt' ? 'Tempo decorrido' : 'Elapsed time'}
+                                            </dt>
+                                            <dd className="mt-1 text-base font-bold text-starlight">
+                                                {elapsedFormatted}{' '}
+                                                <span className="text-[11px] font-normal text-starlight/60">
+                                                    {locale === 'pt' ? 'anos' : 'yr'}
+                                                </span>
+                                            </dd>
+                                        </div>
+
+                                        <div className="border border-gridline/80 bg-chamber/70 p-2.5">
+                                            <dt className="text-[10px] uppercase text-starlight/55">
+                                                {locale === 'pt' ? 'Pico de velocidade' : 'Peak speed'}
+                                            </dt>
+                                            <dd className="mt-1 text-base font-bold text-amber">
+                                                {formatNumber(Math.round(telemetry.peakSpeedKmS), locale)}{' '}
+                                                <span className="text-[11px] font-normal text-starlight/60">
+                                                    km/s
+                                                </span>
+                                            </dd>
+                                        </div>
+
+                                        <div className="border border-gridline/80 bg-chamber/70 p-2.5">
+                                            <dt className="text-[10px] uppercase text-starlight/55">
+                                                {locale === 'pt' ? 'Velocidade atual' : 'Current max'}
+                                            </dt>
+                                            <dd className="mt-1 text-sm font-bold text-starlight">
+                                                {formatNumber(Math.round(telemetry.maxSpeedKmS), locale)} km/s
+                                            </dd>
+                                        </div>
+
+                                        <div className="border border-gridline/80 bg-chamber/70 p-2.5">
+                                            <dt className="text-[10px] uppercase text-starlight/55">
+                                                {locale === 'pt' ? 'Desvio ΔE' : 'Energy drift'}
+                                            </dt>
+                                            <dd className="mt-1 text-sm font-bold text-emerald">
+                                                {telemetry.energyDriftPct.toFixed(4)}%
+                                            </dd>
+                                        </div>
+                                    </dl>
                                 </div>
 
-                                <div className="mt-3 space-y-3.5">
-                                    {preset.bodies.map((body) => {
-                                        const factor = massMultipliers[body.id] ?? 1;
+                                {/* Bloco 2: Controle de massas (sensibilidade ao caos) */}
+                                <div className="flex-1 border border-gridline bg-[#06080D] p-4">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-amber">
+                                            {locale === 'pt'
+                                                ? 'Perturbar massas (efeito borboleta)'
+                                                : 'Perturb masses (butterfly effect)'}
+                                        </p>
+                                        {Object.keys(massMultipliers).length > 0 && (
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setMassMultipliers({});
+                                                    resetSimulation(presetId, {});
+                                                }}
+                                                className="cursor-pointer font-mono text-[10px] text-raspberry underline"
+                                            >
+                                                {locale === 'pt' ? 'Padrão' : 'Default'}
+                                            </button>
+                                        )}
+                                    </div>
 
-                                        return (
-                                            <div key={body.id} className="space-y-1">
-                                                <div className="flex items-center justify-between font-mono text-[11px]">
-                                                    <span className="flex items-center gap-2 text-starlight">
-                                                        <span
-                                                            className="inline-block h-2.5 w-2.5 rounded-full"
-                                                            style={{ backgroundColor: body.color }}
-                                                        />
-                                                        <span>{body.label[locale]}</span>
-                                                    </span>
-                                                    <span className="text-starlight/65">
-                                                        {factor.toFixed(2)}× · {body.massLabel[locale]}
-                                                    </span>
+                                    <div className="mt-3 space-y-3.5">
+                                        {preset.bodies.map((body) => {
+                                            const factor = massMultipliers[body.id] ?? 1;
+
+                                            return (
+                                                <div key={body.id} className="space-y-1">
+                                                    <div className="flex items-center justify-between font-mono text-[11px]">
+                                                        <span className="flex items-center gap-2 text-starlight">
+                                                            <span
+                                                                className="inline-block h-2.5 w-2.5 rounded-full"
+                                                                style={{ backgroundColor: body.color }}
+                                                            />
+                                                            <span>{body.label[locale]}</span>
+                                                        </span>
+                                                        <span className="text-starlight/65">
+                                                            {factor.toFixed(2)}× · {body.massLabel[locale]}
+                                                        </span>
+                                                    </div>
+
+                                                    <input
+                                                        type="range"
+                                                        min="0.5"
+                                                        max="1.8"
+                                                        step="0.05"
+                                                        value={factor}
+                                                        onChange={(e) =>
+                                                            handleMassChange(body.id, Number(e.target.value))
+                                                        }
+                                                        aria-label={body.label[locale]}
+                                                        className="w-full accent-raspberry"
+                                                    />
                                                 </div>
+                                            );
+                                        })}
+                                    </div>
 
-                                                <input
-                                                    type="range"
-                                                    min="0.5"
-                                                    max="1.8"
-                                                    step="0.05"
-                                                    value={factor}
-                                                    onChange={(e) =>
-                                                        handleMassChange(body.id, Number(e.target.value))
-                                                    }
-                                                    aria-label={body.label[locale]}
-                                                    className="w-full accent-raspberry"
-                                                />
-                                            </div>
-                                        );
-                                    })}
+                                    <p className="mt-4 border-t border-gridline pt-3 font-mono text-[11px] leading-relaxed text-starlight/60">
+                                        {locale === 'pt'
+                                            ? 'Em sistemas de 3 corpos, alterar 5% da massa de um único astro pode inverter completamente qual deles é expulso'
+                                            : 'In three-body systems, shifting a single body’s mass by 5% can completely flip which one gets kicked out'}
+                                    </p>
                                 </div>
-
-                                <p className="mt-4 border-t border-gridline pt-3 font-mono text-[11px] leading-relaxed text-starlight/60">
-                                    {locale === 'pt'
-                                        ? 'Em sistemas de 3 corpos, alterar 5% da massa de um único astro pode inverter completamente qual deles é expulso.'
-                                        : 'In three-body systems, shifting a single body’s mass by 5% can completely flip which one gets kicked out.'}
-                                </p>
-                            </div>
-                        </aside>
+                            </aside>
+                        )}
                     </div>
                 </section>
 
@@ -720,8 +797,8 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                         </h3>
                         <p className="mt-2 text-sm leading-relaxed text-ink/80">
                             {locale === 'pt'
-                                ? 'Quando três massas trocam energia gravitacional em aproximações sucessivas, duas tendem a formar uma binária mais apertada e transferem o excesso de energia cinética para a mais leve — arremessando-a para fora do sistema.'
-                                : 'As three masses trade gravitational energy during close encounters, two tend to tighten into a binary and transfer excess kinetic energy to the lightest member — flinging it out of the system.'}
+                                ? 'Quando três massas trocam energia gravitacional em aproximações sucessivas, duas tendem a formar uma binária mais apertada e transferem o excesso de energia cinética para a mais leve — arremessando-a para fora do sistema'
+                                : 'As three masses trade gravitational energy during close encounters, two tend to tighten into a binary and transfer excess kinetic energy to the lightest member — flinging it out of the system'}
                         </p>
                     </article>
 
@@ -736,8 +813,8 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                         </h3>
                         <p className="mt-2 text-sm leading-relaxed text-ink/80">
                             {locale === 'pt'
-                                ? 'Cada quadro executa subpassos do integrador Runge-Kutta de 4ª ordem (RK4) calculando a atração mútua de todos os pares. O indicador ΔE na tela monitora em tempo real o quão bem a energia mecânica está sendo conservada.'
-                                : 'Every frame runs substeps of a 4th-order Runge-Kutta (RK4) integrator computing pairwise mutual attraction. The live ΔE indicator tracks how accurately total mechanical energy is conserved.'}
+                                ? 'Cada quadro executa subpassos do integrador Runge-Kutta de 4ª ordem (RK4) calculando a atração mútua de todos os pares. O indicador ΔE na tela monitora em tempo real o quão bem a energia mecânica está sendo conservada'
+                                : 'Every frame runs substeps of a 4th-order Runge-Kutta (RK4) integrator computing pairwise mutual attraction. The live ΔE indicator tracks how accurately total mechanical energy is conserved'}
                         </p>
                     </article>
 
@@ -752,8 +829,8 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                         </h3>
                         <p className="mt-2 text-sm leading-relaxed text-ink/80">
                             {locale === 'pt'
-                                ? 'Quando um buraco negro supermassivo atravessa o gás do meio intergaláctico a milhares de km/s, ele não engole tudo — o choque gravitacional comprime nuvens de hidrogênio e acende um rastro retilíneo de estrelas jovens.'
-                                : 'When a supermassive black hole rockets through circumgalactic gas at thousands of km/s, its gravitational wake compresses hydrogen clouds and ignites a straight trail of newborn stars.'}
+                                ? 'Quando um buraco negro supermassivo atravessa o gás do meio intergaláctico a milhares de km/s, ele não engole tudo — o choque gravitacional comprime nuvens de hidrogênio e acende um rastro retilíneo de estrelas jovens'
+                                : 'When a supermassive black hole rockets through circumgalactic gas at thousands of km/s, its gravitational wake compresses hydrogen clouds and ignites a straight trail of newborn stars'}
                         </p>
                     </article>
                 </section>

@@ -10,7 +10,9 @@ interface OrbitsCanvasProps {
     zoom: number;
     showTrails: boolean;
     showLabels: boolean;
+    showGrid: boolean;
     locale: Locale;
+    fullscreen?: boolean;
     onAdvance: (speedMultiplier: number) => void;
 }
 
@@ -51,9 +53,12 @@ export default function OrbitsCanvas({
     zoom,
     showTrails,
     showLabels,
+    showGrid,
     locale,
+    fullscreen = false,
     onAdvance,
 }: OrbitsCanvasProps) {
+    const containerRef = useRef<HTMLDivElement | null>(null);
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const playingRef = useRef(playing);
     const speedRef = useRef(speedMultiplier);
@@ -62,6 +67,7 @@ export default function OrbitsCanvas({
     const labelsRef = useRef(showLabels);
     const localeRef = useRef(locale);
     const onAdvanceRef = useRef(onAdvance);
+    const gridRef = useRef(showGrid);
 
     useEffect(() => {
         playingRef.current = playing;
@@ -69,9 +75,10 @@ export default function OrbitsCanvas({
         zoomRef.current = zoom;
         trailsRef.current = showTrails;
         labelsRef.current = showLabels;
+        gridRef.current = showGrid;
         localeRef.current = locale;
         onAdvanceRef.current = onAdvance;
-    }, [playing, speedMultiplier, zoom, showTrails, showLabels, locale, onAdvance]);
+    }, [playing, speedMultiplier, zoom, showTrails, showLabels, showGrid, locale, onAdvance]);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -93,13 +100,16 @@ export default function OrbitsCanvas({
             }
 
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            const rect = canvas.getBoundingClientRect();
+            const rect = (containerRef.current ?? canvas).getBoundingClientRect();
             const width = Math.max(300, Math.round(rect.width));
             const height = Math.max(300, Math.round(rect.height));
 
-            if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
-                canvas.width = Math.round(width * dpr);
-                canvas.height = Math.round(height * dpr);
+            const targetWidth = Math.round(width * dpr);
+            const targetHeight = Math.round(height * dpr);
+
+            if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+                canvas.width = targetWidth;
+                canvas.height = targetHeight;
             }
 
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -153,6 +163,87 @@ export default function OrbitsCanvas({
             ctx.lineTo(cx, cy + 10);
             ctx.stroke();
             ctx.restore();
+
+            // Malha de espaço-tempo (poço gravitacional) em tempo real
+            if (gridRef.current) {
+                const cols = 28;
+                const rows = 20;
+                const spanX = (width * 0.54) / pxPerUnit;
+                const spanY = (height * 0.54) / pxPerUnit;
+
+                const warpPoint = (wx: number, wy: number) => {
+                    let dxTotal = 0;
+                    let dyTotal = 0;
+                    let potential = 0;
+
+                    for (const body of state.bodies) {
+                        const dx = body.position.x - wx;
+                        const dy = body.position.y - wy;
+                        const softSq = 0.28 * 0.28;
+                        const distSq = dx * dx + dy * dy + softSq;
+                        const dist = Math.sqrt(distSq);
+
+                        // Puxão visual proporcional à massa com saturação suave
+                        const pull = Math.min(0.42, (body.mass * 0.045) / distSq);
+                        dxTotal += dx * pull;
+                        dyTotal += dy * pull;
+                        potential += body.mass / dist;
+                    }
+
+                    const screen = toScreen(wx + dxTotal, wy + dyTotal);
+                    return { ...screen, potential };
+                };
+
+                const grid: Array<Array<{ sx: number; sy: number; potential: number }>> = [];
+                for (let r = 0; r <= rows; r++) {
+                    const wy = -spanY + (2 * spanY * r) / rows;
+                    const rowPts: Array<{ sx: number; sy: number; potential: number }> = [];
+                    for (let c = 0; c <= cols; c++) {
+                        const wx = -spanX + (2 * spanX * c) / cols;
+                        rowPts.push(warpPoint(wx, wy));
+                    }
+                    grid.push(rowPts);
+                }
+
+                ctx.save();
+                ctx.lineWidth = 0.85;
+
+                // Linhas horizontais
+                for (let r = 0; r <= rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const p1 = grid[r][c];
+                        const p2 = grid[r][c + 1];
+                        const depth = Math.min(1, ((p1.potential + p2.potential) * 0.5) / 28);
+                        ctx.strokeStyle =
+                            depth > 0.35
+                                ? `rgba(244, 114, 182, ${0.14 + depth * 0.34})`
+                                : `rgba(56, 189, 248, ${0.08 + depth * 0.28})`;
+                        ctx.beginPath();
+                        ctx.moveTo(p1.sx, p1.sy);
+                        ctx.lineTo(p2.sx, p2.sy);
+                        ctx.stroke();
+                    }
+                }
+
+                // Linhas verticais
+                for (let c = 0; c <= cols; c++) {
+                    for (let r = 0; r < rows; r++) {
+                        const p1 = grid[r][c];
+                        const p2 = grid[r + 1][c];
+                        const depth = Math.min(1, ((p1.potential + p2.potential) * 0.5) / 28);
+                        ctx.strokeStyle =
+                            depth > 0.35
+                                ? `rgba(244, 114, 182, ${0.14 + depth * 0.34})`
+                                : `rgba(56, 189, 248, ${0.08 + depth * 0.28})`;
+                        ctx.beginPath();
+                        ctx.moveTo(p1.sx, p1.sy);
+                        ctx.lineTo(p2.sx, p2.sy);
+                        ctx.stroke();
+                    }
+                }
+
+                ctx.restore();
+            }
 
             // Rastros luminosos com fade progressivo
             if (trailsRef.current) {
@@ -297,7 +388,12 @@ export default function OrbitsCanvas({
     }, [simRef]);
 
     return (
-        <div className="relative h-110 w-full overflow-hidden border border-gridline bg-[#04060A] sm:h-130">
+        <div
+            ref={containerRef}
+            className={`relative w-full overflow-hidden bg-[#04060A] ${
+                fullscreen ? 'h-full' : 'h-110 border border-gridline sm:h-130'
+            }`}
+        >
             <canvas
                 ref={canvasRef}
                 aria-label={
@@ -305,7 +401,7 @@ export default function OrbitsCanvas({
                         ? 'Simulação gravitacional N-Body em tempo real'
                         : 'Real-time N-Body gravitational simulation'
                 }
-                className="block h-full w-full"
+                className="absolute inset-0 block h-full w-full"
             />
         </div>
     );
