@@ -79,7 +79,7 @@ function ObservationPhotoCard({
                     <img
                         src={photo.imageUrl}
                         alt={photo.alt[locale]}
-                        className="h-full w-full object-contain transition-transform duration-[1700ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:duration-0"
+                        className="h-full w-full object-contain transition-transform duration-1700ms ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:duration-0"
                         style={{
                             transformOrigin: `${photo.focusX}% ${photo.focusY}%`,
                             transform: zoomed ? `scale(${photo.zoomScale})` : 'scale(1)',
@@ -122,10 +122,11 @@ function ObservationPhotoCard({
                                     <div
                                         key={`${ann.x}-${ann.y}-${ann.label.en}`}
                                         className={`absolute flex items-center gap-2 -translate-y-1/2 ${
-                                            alignLeft ? 'translate-x-[calc(-100%+5px)]' : '-translate-x-[5px]'
+                                            alignLeft ? 'translate-x-[calc(-100%+5px)]' : '-translate-x-5px'
                                         }`}
                                         style={{ left: `${ann.x}%`, top: `${ann.y}%` }}
                                     >
+                                        
                                         {alignLeft ? (
                                             <>
                                                 <span
