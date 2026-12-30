@@ -2,36 +2,53 @@
   <strong>🇺🇸 English</strong> · <a href="./README.pt-BR.md">🇧🇷 Português</a>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/balteus-lockup-dark.png" />
-    <img src="docs/brand/balteus-lockup-light.png" alt="Balteus Orionis" width="420" />
-  </picture>
-</p>
+<div align="center">
 
-<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/balteus-lockup-dark.png" />
+  <img src="docs/brand/balteus-lockup-light.png" alt="Balteus Orionis" width="420" />
+</picture>
+
+<p>
   <strong>Where the universe makes sense — and occasionally explodes</strong><br />
-  A bilingual multispectral web observatory uniting real astronomical data (FITS/HiPS, NASA/ESA, SIMBAD), interactive instruments, and three-layer astrophysics
+  <em>A bilingual multispectral web observatory uniting real astronomical data (FITS/HiPS, NASA/ESA, SIMBAD), interactive instruments, and three-layer astrophysics</em>
 </p>
 
-<p align="center">
-  <a href="https://github.com/franboisefran/balteus-orionis/actions/workflows/ci.yml">
-    <img src="https://github.com/franboisefran/balteus-orionis/actions/workflows/ci.yml/badge.svg" alt="CI · Balteus Orionis" />
-  </a>
-  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=flat&logo=laravel&logoColor=white" alt="Laravel 13" />
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=0B0E14" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat&logo=postgresql&logoColor=white" alt="PostgreSQL 16" />
-  <img src="https://img.shields.io/badge/Astropy-FITS%2FHiPS-E11D74?style=flat&logo=python&logoColor=white" alt="Astropy Pipeline" />
+<p>
+  <a href="#overview">✨ overview</a> •
+  <a href="#visual-tour">📸 visual tour</a> •
+  <a href="#architecture">🏗️ architecture</a> •
+  <a href="#setup">🚀 setup</a> •
+  <a href="#pipeline">🛰️ pipeline</a> •
+  <a href="#testing">🧪 testing</a> •
+  <a href="#credits">🌌 credits</a>
 </p>
+
+<p>
+  <a href="https://github.com/franboisefran/balteus-orionis/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/franboisefran/balteus-orionis/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=18181B" alt="CI · Balteus Orionis" /></a>
+  <img src="https://img.shields.io/badge/LICENSE-MIT-FACC15?style=for-the-badge&labelColor=18181B" alt="MIT License" />
+  <img src="https://img.shields.io/badge/I18N-EN%20%7C%20PT--BR-00A86B?style=for-the-badge&labelColor=18181B" alt="Bilingual EN / PT-BR" />
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&labelColor=18181B" alt="Laravel 13" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&labelColor=18181B" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&labelColor=18181B" alt="TypeScript Strict" />
+  <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&labelColor=18181B" alt="PostgreSQL 16" />
+  <img src="https://img.shields.io/badge/Astropy-FITS%2FHiPS-E11D74?style=for-the-badge&labelColor=18181B" alt="Astropy Pipeline" />
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&labelColor=18181B" alt="Docker Compose" />
+</p>
+
+</div>
 
 ---
 
-## Overview
+<a id="overview"></a>
+## ✨ Overview
 
-**Balteus Orionis** (named after the three stars of Orion's Belt — *Alnitak*, *Alnilam*, and *Mintaka*) is an interactive bilingual (**PT-BR / EN**) astronomical observatory and curation platform built with **Laravel 13**, **Inertia.js v3**, **React 19**, **PostgreSQL 16**, and a dedicated **Python/Astropy scientific imaging pipeline**.
+**Balteus Orionis** (named after the three stars of Orion's Belt — *Alnitak*, *Alnilam*, and *Mintaka*) is an interactive bilingual (**PT-BR / EN**) astronomical observatory and curation platform built with **Laravel 13**, **Inertia.js v3**, **React 19**, **PostgreSQL 16**, and a dedicated **Python/Astropy scientific imaging pipeline**
 
-Instead of static mock data, every deep-sky target in the catalog is backed by real multi-wavelength survey cutouts (DSS2 optical, 2MASS near-infrared, AllWISE mid-infrared, and NVSS 1.4 GHz radio), live solar imagery (NASA SDO), and spacecraft portraits of Solar System bodies.
+Instead of static mock data, every deep-sky target in the catalog is backed by real multi-wavelength survey cutouts (DSS2 optical, 2MASS near-infrared, AllWISE mid-infrared, and NVSS 1.4 GHz radio), live solar imagery (NASA SDO), and spacecraft portraits of Solar System bodies
 
 ### By the Numbers (`v1.0.0`)
 
@@ -46,7 +63,8 @@ Instead of static mock data, every deep-sky target in the catalog is backed by r
 
 ---
 
-## Visual Tour
+<a id="visual-tour"></a>
+## 📸 Visual Tour
 
 ### Observatory Home & Live Telemetry
 <p align="center">
@@ -54,7 +72,7 @@ Instead of static mock data, every deep-sky target in the catalog is backed by r
 </p>
 
 ### Multispectral Atlas & Object Deep-Dive
-Explore 150 objects by category, constellation, global spectral band, or real-time visibility — and inspect every entry across **three layers of depth** (*Intro*, *Conceptual*, *Technical*).
+Explore 150 objects by category, constellation, global spectral band, or real-time visibility — and inspect every entry across **three layers of depth** (*Intro*, *Conceptual*, *Technical*)
 
 <table>
   <tr>
@@ -109,7 +127,8 @@ Explore 150 objects by category, constellation, global spectral band, or real-ti
 
 ---
 
-## Architecture & Tech Stack
+<a id="architecture"></a>
+## 🏗️ Architecture & Tech Stack
 
 ```text
 balteus-orionis/
@@ -139,14 +158,15 @@ balteus-orionis/
 
 ### Key Technical Highlights
 
-* **Scientific FITS/HiPS Pipeline (`astro-pipeline`):** Queries CDS `hips2fits` (and SIMBAD/Sesame when coordinates are omitted), processes raw 2D scientific FITS matrices with `Astropy` (`PercentileInterval` + `AsinhStretch`) and RGB cubes into optimized WebP assets, and emits a structured `manifest.json` imported via `php artisan balteus:import-pipeline`.
-* **Bilingual PostgreSQL `jsonb` Search:** Full PT-BR / EN content stored in structured `jsonb` columns with `ILIKE` search across objects, stellar models, and expeditions via a global `Ctrl+K` Command Palette.
-* **Client-Side Astronomical Math:** Pure, unit-tested TypeScript engines compute physical diameters across 7 strategies (including Schwarzschild horizons and Stefan–Boltzmann stellar radii), light-travel epochs from 1.3 light-seconds to 13 billion light-years, equatorial-to-horizontal altitude curves by hemisphere, and galactic/ecliptic projections.
-* **Built-In Curatorial Studio (`/studio`):** Authenticated CMS with SIMBAD lookup, spectral layer management, hero cover promotion, and ready-to-copy `astro-pipeline` Docker commands per object.
+* **Scientific FITS/HiPS Pipeline (`astro-pipeline`):** Queries CDS `hips2fits` (and SIMBAD/Sesame when coordinates are omitted), processes raw 2D scientific FITS matrices with `Astropy` (`PercentileInterval` + `AsinhStretch`) and RGB cubes into optimized WebP assets, and emits a structured `manifest.json` imported via `php artisan balteus:import-pipeline`;
+* **Bilingual PostgreSQL `jsonb` Search:** Full PT-BR / EN content stored in structured `jsonb` columns with `ILIKE` search across objects, stellar models, and expeditions via a global `Ctrl+K` Command Palette;
+* **Client-Side Astronomical Math:** Pure, unit-tested TypeScript engines compute physical diameters across 7 strategies (including Schwarzschild horizons and Stefan–Boltzmann stellar radii), light-travel epochs from 1.3 light-seconds to 13 billion light-years, equatorial-to-horizontal altitude curves by hemisphere, and galactic/ecliptic projections;
+* **Built-In Curatorial Studio (`/studio`):** Authenticated CMS with SIMBAD lookup, spectral layer management, hero cover promotion, and ready-to-copy `astro-pipeline` Docker commands per object
 
 ---
 
-## Local Setup (Docker)
+<a id="setup"></a>
+## 🚀 Local Setup (Docker)
 
 ### Prerequisites
 * Docker & Docker Compose
@@ -183,7 +203,8 @@ Open **`http://localhost:8085`** in your browser.
 
 ---
 
-## Running the Scientific Pipeline
+<a id="pipeline"></a>
+## 🛰️ Running the Scientific Pipeline
 
 The `pipeline` service uses a Docker Compose profile so it stays out of the way during normal web development:
 
@@ -206,9 +227,10 @@ docker compose exec app php artisan balteus:import-pipeline
 
 ---
 
-## Testing & CI
+<a id="testing"></a>
+## 🧪 Testing & CI
 
-Both suites run automatically on every push and pull request via [GitHub Actions](.github/workflows/ci.yml) against a live **PostgreSQL 16** service container.
+Both suites run automatically on every push and pull request via [GitHub Actions](.github/workflows/ci.yml) against a live **PostgreSQL 16** service container
 
 Create the isolated test database once locally:
 ```bash
@@ -229,7 +251,8 @@ docker compose exec node npm run build
 
 ---
 
-## Data Credits & Attribution
+<a id="credits"></a>
+## 🌌 Data Credits & Attribution
 
 Astronomical imagery and catalog data are sourced from open scientific archives:
 * **CDS (Centre de Données astronomiques de Strasbourg):** SIMBAD, Sesame, and HiPS2FITS (`DSS2`, `2MASS`, `AllWISE`, `NVSS`)
@@ -237,6 +260,13 @@ Astronomical imagery and catalog data are sourced from open scientific archives:
 
 ---
 
-## Author
+<a id="license"></a>
+## 📄 License
 
-Built by **franzoca** · [@franboisefran](https://github.com/franboisefran)
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
+
+---
+
+<p align="center">
+  Made with ☕ and stardust by <a href="https://franboisefran.github.io/thats_that_me_fran/">Fran</a> • <a href="https://www.linkedin.com/in/francielleferrari/">LinkedIn</a>
+</p>

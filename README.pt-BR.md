@@ -2,38 +2,55 @@
   <a href="./README.md">🇺🇸 English</a> · <strong>🇧🇷 Português</strong>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/balteus-lockup-dark.png" />
-    <img src="docs/brand/balteus-lockup-light.png" alt="Balteus Orionis" width="420" />
-  </picture>
-</p>
+<div align="center">
 
-<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/balteus-lockup-dark.png" />
+  <img src="docs/brand/balteus-lockup-light.png" alt="Balteus Orionis" width="420" />
+</picture>
+
+<p>
   <strong>Onde o universo faz sentido — e de vez em quando explode</strong><br />
-  Um observatório web bilíngue e multiespectral reunindo dados científicos reais (FITS/HiPS, NASA/ESA, SIMBAD), instrumentos interativos e astrofísica em três camadas de profundidade
+  <em>Um observatório web bilíngue e multiespectral reunindo dados científicos reais (FITS/HiPS, NASA/ESA, SIMBAD), instrumentos interativos e astrofísica em três camadas de profundidade</em>
 </p>
 
-<p align="center">
-  <a href="https://github.com/franboisefran/balteus-orionis/actions/workflows/ci.yml">
-    <img src="https://github.com/franboisefran/balteus-orionis/actions/workflows/ci.yml/badge.svg" alt="CI · Balteus Orionis" />
-  </a>
-  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=flat&logo=laravel&logoColor=white" alt="Laravel 13" />
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=0B0E14" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat&logo=postgresql&logoColor=white" alt="PostgreSQL 16" />
-  <img src="https://img.shields.io/badge/Astropy-FITS%2FHiPS-E11D74?style=flat&logo=python&logoColor=white" alt="Pipeline Astropy" />
+<p>
+  <a href="#visao-geral">✨ visão geral</a> •
+  <a href="#tour-visual">📸 tour visual</a> •
+  <a href="#arquitetura">🏗️ arquitetura</a> •
+  <a href="#rodar">🚀 rodar localmente</a> •
+  <a href="#pipeline">🛰️ pipeline</a> •
+  <a href="#testes">🧪 testes</a> •
+  <a href="#creditos">🌌 créditos</a>
 </p>
+
+<p>
+  <a href="https://github.com/franboisefran/balteus-orionis/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/franboisefran/balteus-orionis/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=18181B" alt="CI · Balteus Orionis" /></a>
+  <img src="https://img.shields.io/badge/LICENSE-MIT-FACC15?style=for-the-badge&labelColor=18181B" alt="Licença MIT" />
+  <img src="https://img.shields.io/badge/I18N-EN%20%7C%20PT--BR-00A86B?style=for-the-badge&labelColor=18181B" alt="Bilíngue EN / PT-BR" />
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&labelColor=18181B" alt="Laravel 13" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&labelColor=18181B" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&labelColor=18181B" alt="TypeScript Strict" />
+  <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&labelColor=18181B" alt="PostgreSQL 16" />
+  <img src="https://img.shields.io/badge/Astropy-FITS%2FHiPS-E11D74?style=for-the-badge&labelColor=18181B" alt="Pipeline Astropy" />
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&labelColor=18181B" alt="Docker Compose" />
+</p>
+
+</div>
 
 ---
 
-## Visão Geral
+<a id="visao-geral"></a>
+## ✨ Visão geral
 
-**Balteus Orionis** (homenagem às Três Marias do Cinturão de Órion — *Alnitak*, *Alnilam* e *Mintaka*) é um observatório astronômico interativo bilíngue (**PT-BR / EN**) e plataforma de curadoria construído com **Laravel 13**, **Inertia.js v3**, **React 19**, **PostgreSQL 16** e um **pipeline científico próprio em Python/Astropy**.
+**Balteus Orionis** (homenagem às Três Marias do Cinturão de Órion — *Alnitak*, *Alnilam* e *Mintaka*) é um observatório astronômico interativo bilíngue (**PT-BR / EN**) e plataforma de curadoria construído com **Laravel 13**, **Inertia.js v3**, **React 19**, **PostgreSQL 16** e um **pipeline científico próprio em Python/Astropy**
 
-Em vez de dados fictícios, os objetos de céu profundo do catálogo são processados a partir de recortes reais de levantamentos astronômicos multiespectrais (DSS2 óptico, 2MASS infravermelho próximo, AllWISE infravermelho médio e NVSS rádio em 1,4 GHz), canais solares da NASA SDO e retratos oficiais de sondas do Sistema Solar.
+Em vez de dados fictícios, os objetos de céu profundo do catálogo são processados a partir de recortes reais de levantamentos astronômicos multiespectrais (DSS2 óptico, 2MASS infravermelho próximo, AllWISE infravermelho médio e NVSS rádio em 1,4 GHz), canais solares da NASA SDO e retratos oficiais de sondas do Sistema Solar
 
-### Em Números (`v1.0.0`)
+### Em números (`v1.0.0`)
 
 | Módulo | Volume | Detalhes |
 | :--- | :---: | :--- |
@@ -46,15 +63,16 @@ Em vez de dados fictícios, os objetos de céu profundo do catálogo são proces
 
 ---
 
-## Tour Visual
+<a id="tour-visual"></a>
+## 📸 Tour visual
 
-### Página Inicial & Telemetria Viva
+### Página inicial & Telemetria viva
 <p align="center">
   <img src="docs/screenshots/01-home.png" alt="Home do Balteus Orionis" width="100%" />
 </p>
 
-### Atlas Multiespectral & Ficha do Objeto
-Explore os 150 astros por categoria, constelação, banda espectral global ou visibilidade noturna — e navegue por cada objeto em **três camadas de profundidade** (*Introdução*, *Conceitual*, *Técnico*).
+### Atlas multiespectral & Ficha do objeto
+Explore os 150 astros por categoria, constelação, banda espectral global ou visibilidade noturna — e navegue por cada objeto em **três camadas de profundidade** (*Introdução*, *Conceitual*, *Técnico*)
 
 <table>
   <tr>
@@ -69,7 +87,7 @@ Explore os 150 astros por categoria, constelação, banda espectral global ou vi
   </tr>
 </table>
 
-### Instrumentos Interativos
+### Instrumentos interativos
 <table>
   <tr>
     <td width="50%">
@@ -93,7 +111,7 @@ Explore os 150 astros por categoria, constelação, banda espectral global ou vi
   </tr>
 </table>
 
-### Expedições Guiadas & Gênese Estelar
+### Expedições guiadas & Gênese estelar
 <table>
   <tr>
     <td width="50%">
@@ -109,7 +127,8 @@ Explore os 150 astros por categoria, constelação, banda espectral global ou vi
 
 ---
 
-## Arquitetura & Stack
+<a id="arquitetura"></a>
+## 🏗️ Arquitetura & Stack
 
 ```text
 balteus-orionis/
@@ -137,16 +156,17 @@ balteus-orionis/
 └── .github/workflows/ci.yml    # CI paralelo de Backend (PostgreSQL 16) + Frontend
 ```
 
-### Destaques Técnicos
+### Destaques técnicos
 
-* **Pipeline Científico FITS/HiPS (`astro-pipeline`):** Consulta o serviço `hips2fits` do CDS (e SIMBAD/Sesame quando não há coordenadas), processa matrizes FITS 2D com `Astropy` (`PercentileInterval` + `AsinhStretch`) e cubos RGB em WebP otimizados, gerando `manifest.json` importado via `php artisan balteus:import-pipeline`.
-* **Busca Bilíngue em `jsonb` no PostgreSQL:** Conteúdo PT-BR/EN armazenado em colunas `jsonb` com busca `ILIKE` integrada em objetos, modelos estelares e expedições via Command Palette global (`Ctrl+K`).
-* **Cálculos Astronômicos no Cliente:** Bibliotecas TypeScript puras e testadas calculam diâmetros físicos por 7 estratégias (incluindo raios de Schwarzschild e Stefan–Boltzmann), eras de viagem da luz (de 1,3 segundo-luz até 13 bilhões de anos-luz), curvas de altitude por hemisfério e projeções da eclíptica e do plano galáctico.
-* **Studio de Curadoria Integrado (`/studio`):** Painel autenticado com consulta ao SIMBAD, edição e promoção de camadas espectrais e gerador de comando Docker pronto para rodar o `astro-pipeline` por objeto.
+* **Pipeline científico FITS/HiPS (`astro-pipeline`):** Consulta o serviço `hips2fits` do CDS (e SIMBAD/Sesame quando não há coordenadas), processa matrizes FITS 2D com `Astropy` (`PercentileInterval` + `AsinhStretch`) e cubos RGB em WebP otimizados, gerando `manifest.json` importado via `php artisan balteus:import-pipeline`.
+* **Busca bilíngue em `jsonb` no PostgreSQL:** Conteúdo PT-BR/EN armazenado em colunas `jsonb` com busca `ILIKE` integrada em objetos, modelos estelares e expedições via Command Palette global (`Ctrl+K`).
+* **Cálculos astronômicos no cliente:** Bibliotecas TypeScript puras e testadas calculam diâmetros físicos por 7 estratégias (incluindo raios de Schwarzschild e Stefan–Boltzmann), eras de viagem da luz (de 1,3 segundo-luz até 13 bilhões de anos-luz), curvas de altitude por hemisfério e projeções da eclíptica e do plano galáctico.
+* **Studio de curadoria integrado (`/studio`):** Painel autenticado com consulta ao SIMBAD, edição e promoção de camadas espectrais e gerador de comando Docker pronto para rodar o `astro-pipeline` por objeto.
 
 ---
 
-## Executando Localmente (Docker)
+<a id="rodar"></a>
+## 🚀 Rodando localmente (Docker)
 
 ### Pré-requisitos
 * Docker e Docker Compose
@@ -183,7 +203,8 @@ Acesse **`http://localhost:8085`** no navegador.
 
 ---
 
-## Rodando o Pipeline Científico
+<a id="pipeline"></a>
+## 🛰️ Rodando o pipeline científico
 
 O serviço `pipeline` usa um profile opcional no Docker Compose para não consumir recursos durante o desenvolvimento web comum:
 
@@ -206,9 +227,10 @@ docker compose exec app php artisan balteus:import-pipeline
 
 ---
 
-## Testes & CI
+<a id="testes"></a>
+## 🧪 Testes & CI
 
-As duas suítes rodam automaticamente a cada push e pull request no [GitHub Actions](.github/workflows/ci.yml) com um container **PostgreSQL 16** dedicado.
+As duas suítes rodam automaticamente a cada push e pull request no [GitHub Actions](.github/workflows/ci.yml) com um container **PostgreSQL 16** dedicado
 
 Crie o banco isolado de testes localmente uma única vez:
 ```bash
@@ -229,7 +251,8 @@ docker compose exec node npm run build
 
 ---
 
-## Créditos de Dados
+<a id="creditos"></a>
+## 🌌 Créditos de dados
 
 As imagens astronômicas e metadados provêm de arquivos científicos abertos:
 * **CDS (Centre de Données astronomiques de Strasbourg):** SIMBAD, Sesame e HiPS2FITS (`DSS2`, `2MASS`, `AllWISE`, `NVSS`)
@@ -237,6 +260,13 @@ As imagens astronômicas e metadados provêm de arquivos científicos abertos:
 
 ---
 
-## Autoria
+<a id="licenca"></a>
+## 📄 Licença
 
-Desenvolvido por **franzoca** · [@franboisefran](https://github.com/franboisefran)
+Distribuído sob a licença **MIT**. Consulte o arquivo [`LICENSE`](LICENSE) para mais informações.
+
+---
+
+<p align="center">
+  Feito com ☕ e poeira estelar por <a href="https://franboisefran.github.io/thats_that_me_fran/">Fran</a> • <a href="https://www.linkedin.com/in/francieleferrari/">LinkedIn</a>
+</p>
