@@ -2,6 +2,7 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import EvidenceSchematic from '../Components/Orbits/EvidenceSchematic';
 import HubbleZoomViewer from '../Components/Orbits/HubbleZoomViewer';
+import ObservationGallery from '../Components/Orbits/ObservationGallery';
 import OrbitsCanvas from '../Components/Orbits/OrbitsCanvas';
 import TheoryNotePanel from '../Components/Orbits/TheoryNotePanel';
 import AppLayout from '../Layouts/AppLayout';
@@ -419,7 +420,7 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                         </div>
                     )}
 
-                   {/* Grade principal */}
+                    {/* Grade principal: Palco (8 cols na simulação / 12 cols na segunda aba) */}
                     <div
                         ref={stageRef}
                         className="mt-5 scroll-mt-4 grid gap-5 lg:grid-cols-12"
@@ -617,7 +618,13 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                                             {preset.evidence.summary[locale]}
                                         </p>
 
-                                        {preset.evidence.imageUrl && (
+                                        {preset.evidence.gallery && preset.evidence.gallery.length > 0 ? (
+                                            <ObservationGallery
+                                                key={preset.id}
+                                                photos={preset.evidence.gallery}
+                                                locale={locale}
+                                            />
+                                        ) : preset.evidence.imageUrl ? (
                                             <div className="mt-6">
                                                 <HubbleZoomViewer
                                                     key={preset.evidence.imageUrl}
@@ -626,12 +633,15 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                                                     locale={locale}
                                                 />
                                             </div>
-                                        )}
+                                        ) : null}
 
                                         <EvidenceSchematic
                                             presetId={preset.id}
                                             title={preset.evidence.title[locale]}
-                                            hasPhoto={Boolean(preset.evidence.imageUrl)}
+                                            hasPhoto={Boolean(
+                                                preset.evidence.imageUrl ||
+                                                    preset.evidence.gallery?.length,
+                                            )}
                                             locale={locale}
                                         />
                                     </div>
@@ -641,13 +651,25 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                                             {locale === 'pt' ? 'Referência:' : 'Source:'}{' '}
                                             {preset.evidence.credit}
                                         </span>
-                                        <button
-                                            type="button"
-                                            onClick={handleBackToSimulation}
-                                            className="cursor-pointer border border-emerald px-3 py-1.5 font-bold text-emerald transition-colors hover:bg-emerald hover:text-chamber"
-                                        >
-                                            ← {locale === 'pt' ? 'Voltar à simulação' : 'Back to simulation'}
-                                        </button>
+                                        <div className="flex flex-wrap items-center gap-2.5">
+                                            {preset.evidence.atlasSlug && (
+                                                <Link
+                                                    href={`/atlas/${preset.evidence.atlasSlug}`}
+                                                    className="border border-amber px-3 py-1.5 font-bold text-amber transition-colors hover:bg-amber hover:text-chamber"
+                                                >
+                                                    {locale === 'pt'
+                                                        ? 'Ver no Atlas →'
+                                                        : 'View in Atlas →'}
+                                                </Link>
+                                            )}
+                                            <button
+                                                type="button"
+                                                onClick={handleBackToSimulation}
+                                                className="cursor-pointer border border-emerald px-3 py-1.5 font-bold text-emerald transition-colors hover:bg-emerald hover:text-chamber"
+                                            >
+                                                ← {locale === 'pt' ? 'Voltar à simulação' : 'Back to simulation'}
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             ) : null}

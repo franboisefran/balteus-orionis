@@ -40,12 +40,36 @@ export interface SymmetryBreakAction {
     label: LocalizedCopy;
 }
 
+export interface EvidenceAnnotation {
+    x: number;
+    y: number;
+    align?: 'left' | 'right';
+    color: 'amber' | 'sky' | 'emerald' | 'raspberry';
+    label: LocalizedCopy;
+}
+
+export interface EvidencePhoto {
+    id: string;
+    imageUrl: string;
+    alt: LocalizedCopy;
+    instrumentBadge: string;
+    caption: LocalizedCopy;
+    focusX: number;
+    focusY: number;
+    zoomScale: number;
+    wideLabel?: LocalizedCopy;
+    zoomLabel?: LocalizedCopy;
+    targetLabel?: LocalizedCopy;
+    annotations?: readonly EvidenceAnnotation[];
+}
+
 export interface RealEvidence {
     kind?: 'observation' | 'theory';
     title: LocalizedCopy;
     summary: LocalizedCopy;
     credit: string;
     imageUrl?: string;
+    gallery?: readonly EvidencePhoto[];
     atlasSlug?: string;
     year: number;
     timeline?: readonly TheoryTimelineItem[];
@@ -152,6 +176,7 @@ export const NBODY_PRESETS: readonly NBodyPreset[] = [
         timeScaleYears: threeBhScales.timeScaleYears,
         ejectionDistanceFactor: 2.6,
         evidence: {
+            kind: 'observation',
             title: {
                 pt: 'O rastro real, como o Hubble viu',
                 en: 'The real trail, as Hubble saw it',
@@ -239,8 +264,8 @@ export const NBODY_PRESETS: readonly NBodyPreset[] = [
                 en: 'Why have we never photographed a figure-eight orbit?',
             },
             summary: {
-                pt: 'Diferente dos buracos negros fugitivos, nenhuma órbita em oito foi observada até hoje no universo - ela é uma ilha estreita de estabilidade descoberta na matemática — exige uma sintonia tão precisa que o cosmos quase nunca consegue montá-la por acaso',
-                en: 'Unlike runaway black holes, no figure-eight star system has ever been observed in the universe - It is a narrow island of stability discovered in mathematics — demanding such extreme fine-tuning that nature almost never assembles it by chance',
+                pt: 'Diferente dos buracos negros fugitivos, nenhuma órbita em oito foi observada até hoje no universo. Ela é uma ilha estreita de estabilidade descoberta na matemática — exige uma sintonia tão precisa que o cosmos quase nunca consegue montá-la por acaso',
+                en: 'Unlike runaway black holes, no figure-eight star system has ever been observed in the universe. It is a narrow island of stability discovered in mathematics — demanding such extreme fine-tuning that nature almost never assembles it by chance',
             },
             credit: 'C. Moore (1993) · A. Chenciner & R. Montgomery (2000) · C. Simó & D. Heggie (2000)',
             year: 2000,
@@ -380,16 +405,104 @@ export const NBODY_PRESETS: readonly NBodyPreset[] = [
         timeScaleYears: sgrAScales.timeScaleYears,
         ejectionDistanceFactor: 2.5,
         evidence: {
+            kind: 'observation',
             title: {
-                pt: 'Estrelas que escapam da própria galáxia',
-                en: 'Stars escaping their own galaxy',
+                pt: 'O motor no centro da Via Láctea e as estrelas que escapam',
+                en: 'The engine at the Milky Way’s core and the stars that escape it',
             },
             summary: {
-                pt: 'Estrelas como a S5-HVS1 foram observadas cruzando a Via Láctea a mais de 1.700 km/s — rápidas demais para permanecerem presas à gravidade galáctica após interagirem com Sagitário A*',
-                en: 'Hypervelocity stars like S5-HVS1 have been observed crossing the Milky Way at over 1,700 km/s — fast enough to escape galactic gravity after interacting with Sagittarius A*',
+                pt: 'Estrelas como a S5-HVS1 foram medidas cruzando a Via Láctea a mais de 1.700 km/s — rápidas demais para permanecerem presas à galáxia após um encontro com Sagitário A*. Abaixo, o enxame de estrelas-S vigiado pelo VLT e o próprio horizonte de eventos fotografado pelo EHT',
+                en: 'Hypervelocity stars like S5-HVS1 have been clocked crossing the Milky Way at over 1,700 km/s — too fast to stay bound to the galaxy after encountering Sagittarius A*. Below: the S-star cluster tracked by the VLT alongside the event horizon imaged by the EHT',
             },
-            credit: 'Koposov et al. (2019) · S5 Collaboration / Gaia DR2',
-            year: 2019,
+            atlasSlug: 'sagittarius-a-star',
+            credit: 'ESO / GRAVITY Collaboration (2021) · EHT Collaboration (2022) · Koposov et al. / S5 & Gaia (2019)',
+            year: 2022,
+            gallery: [
+                {
+                    id: 'sgr-a-vlt',
+                    imageUrl: '/images/orbits/sgr-a-vlt.webp',
+                    alt: {
+                        pt: 'Estrelas orbitando Sagitário A* observadas pelo interferômetro VLTI/GRAVITY da ESO',
+                        en: 'Stars orbiting Sagittarius A* observed by ESO’s VLTI/GRAVITY interferometer',
+                    },
+                    instrumentBadge: 'ESO VLTI · GRAVITY',
+                    caption: {
+                        pt: 'Enxame de estrelas-S orbitando o ponto invisível de 4,3 milhões de massas solares no coração da Via Láctea — é desse berçário extremo que nascem as ejeções pelo Mecanismo de Hills',
+                        en: 'The S-star cluster whipping around an invisible 4.3-million-solar-mass anchor at the Milky Way’s heart — the extreme arena where Hills ejections happen',
+                    },
+                    focusX: 50,
+                    focusY: 50,
+                    zoomScale: 1.6,
+                    targetLabel: {
+                        pt: 'NÚCLEO · ESTRELAS-S',
+                        en: 'CORE · S-STARS',
+                    },
+                    annotations: [
+                    {
+                            x: 49.8,
+                            y: 49.8,
+                            align: 'left',
+                            color: 'amber',
+                            label: {
+                                pt: 'Posição de Sgr A*',
+                                en: 'Sgr A* position',
+                            },
+                        },
+                        {
+                            x: 60,
+                            y: 34.2,
+                            align: 'right',
+                            color: 'sky',
+                            label: {
+                                pt: 'Estrelas-S em órbita',
+                                en: 'Orbiting S-stars',
+                            },
+                        },
+                    ],
+                },
+                {
+                    id: 'sgr-a-eht',
+                    imageUrl: '/images/orbits/sgr-a-eht.webp',
+                    alt: {
+                        pt: 'Primeira imagem direta da sombra e do anel de plasma de Sagitário A* pelo Event Horizon Telescope',
+                        en: 'First direct image of Sagittarius A*’s shadow and glowing plasma ring by the Event Horizon Telescope',
+                    },
+                    instrumentBadge: 'EHT · 1,3 MM (2022)',
+                    caption: {
+                        pt: 'A própria âncora do estilingue: anel de gás superaquecido contornando a sombra gravitacional de Sgr A*, cujo raio de Schwarzschild (~12,7 milhões de km) cabe dentro da órbita de Mercúrio',
+                        en: 'The slingshot’s anchor itself: a glowing ring of superheated gas framing Sgr A*’s shadow, whose Schwarzschild radius (~12.7 million km) fits inside Mercury’s orbit',
+                    },
+                    focusX: 50,
+                    focusY: 50,
+                    zoomScale: 1.35,
+                    targetLabel: {
+                        pt: 'HORIZONTE · SGR A*',
+                        en: 'HORIZON · SGR A*',
+                    },
+                    annotations: [
+                    {
+                        x: 51,
+                        y: 49,
+                        align: 'right',
+                        color: 'raspberry',
+                        label: {
+                            pt: 'Sombra (rₛ ≈ 12,7 mi km)',
+                            en: 'Shadow (rₛ ≈ 12.7M km)',
+                        },
+                    },
+                    {
+                        x: 59,
+                        y: 30,
+                        align: 'right',
+                        color: 'amber',
+                        label: {
+                            pt: 'Anel de plasma',
+                            en: 'Plasma ring',
+                        },
+                    },
+                ],
+                },
+            ],
         },
         bodies: [
             {
