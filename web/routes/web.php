@@ -78,6 +78,16 @@ Route::controller(AtlasController::class)->group(function (): void {
     Route::get('/notebook', 'notebook')->name('notebook');
 });
 
+Route::controller(AtlasController::class)->group(function (): void {
+    Route::get('/tonight', 'tonight')->name('tonight');
+    Route::get('/sky-map', 'skyMap')->name('sky-map');
+    Route::get('/lightbox', 'lightbox')->name('lightbox');
+    Route::get('/compare', 'compare')->name('compare');
+    Route::get('/light-time', 'lightTime')->name('light-time');
+    Route::get('/notebook', 'notebook')->name('notebook');
+    Route::get('/orbits', 'orbits')->name('orbits');
+});
+
 /* Collections (Atlas, Genesis & Expeditions) */
 
 Route::prefix('atlas')->name('atlas.')->controller(AtlasController::class)->group(function (): void {

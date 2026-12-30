@@ -268,6 +268,13 @@ export default function AppLayout({ children }: PropsWithChildren) {
                                     >
                                         {locale === 'pt' ? 'Carta celeste' : 'Sky map'}
                                     </Link>
+                                    <span aria-hidden="true" className="text-muted/40">·</span>
+                                    <Link
+                                        href="/orbits"
+                                        className="transition-colors hover:text-raspberry"
+                                    >
+                                        {locale === 'pt' ? 'Órbitas' : 'Orbits'}
+                                    </Link>
                                 </nav>
 
                                 <nav

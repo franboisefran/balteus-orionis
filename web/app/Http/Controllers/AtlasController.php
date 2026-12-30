@@ -173,4 +173,30 @@ class AtlasController extends Controller
             'telemetry' => $telemetry,
         ]);
     }
+
+    public function orbits(Request $request): Response
+    {
+        $allowedPresets = [
+            'three-black-holes',
+            'figure-eight',
+            'sgr-a-slingshot',
+            'circumbinary',
+        ];
+
+        $requested = $request->string('preset')->toString();
+        $initialPreset = in_array($requested, $allowedPresets, true) ? $requested : null;
+
+        $relatedObjects = CelestialObject::query()
+            ->published()
+            ->whereIn('object_type', ['black_hole', 'quasar'])
+            ->orderByDesc('is_featured')
+            ->orderBy('id')
+            ->limit(4)
+            ->get(['id', 'slug', 'catalog_id', 'name', 'object_type', 'distance_label', 'hero_image_path']);
+
+        return Inertia::render('Orbits', [
+            'initialPreset' => $initialPreset,
+            'relatedObjects' => $relatedObjects,
+        ]);
+    }
 }

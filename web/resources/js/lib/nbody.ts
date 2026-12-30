@@ -1,0 +1,694 @@
+export interface Vec2 {
+    x: number;
+    y: number;
+}
+
+export interface LocalizedCopy {
+    pt: string;
+    en: string;
+}
+
+export interface NBodyParticle {
+    id: string;
+    label: LocalizedCopy;
+    mass: number; // em unidades de massScaleSolar
+    massLabel: LocalizedCopy;
+    position: Vec2;
+    velocity: Vec2;
+    color: string;
+    glowColor: string;
+    radiusPx: number;
+    isBlackHole?: boolean;
+    trail: Vec2[];
+}
+
+export interface RealEvidence {
+    title: LocalizedCopy;
+    summary: LocalizedCopy;
+    credit: string;
+    imageUrl?: string;
+    atlasSlug?: string;
+    year: number;
+}
+
+export interface NBodyPreset {
+    id: 'three-black-holes' | 'figure-eight' | 'sgr-a-slingshot' | 'circumbinary';
+    title: LocalizedCopy;
+    hook: LocalizedCopy;
+    subtitle: LocalizedCopy;
+    badge: LocalizedCopy;
+    g: number;
+    softening: number;
+    dt: number;
+    substepsPerFrame: number;
+    viewRadius: number;
+    maxTrailPoints: number;
+    /** Conversão exata de unidades adimensionais -> físicas (G_phys = 4.30091727e-3 pc·M☉⁻¹·(km/s)²) */
+    massScaleSolar: number;
+    lengthScalePc: number;
+    timeScaleYears: number;
+    velocityScaleKmS: number;
+    ejectionDistanceFactor: number;
+    evidence?: RealEvidence;
+    bodies: Omit<NBodyParticle, 'trail'>[];
+}
+
+export interface EnergySnapshot {
+    kinetic: number;
+    potential: number;
+    total: number;
+}
+
+export interface EjectionEvent {
+    bodyId: string;
+    bodyLabel: LocalizedCopy;
+    timeYears: number;
+    speedKmS: number;
+}
+
+export interface NBodyTelemetry {
+    elapsedSimTime: number;
+    elapsedYears: number;
+    maxSpeedKmS: number;
+    peakSpeedKmS: number;
+    energyDriftPct: number;
+    ejection: EjectionEvent | null;
+}
+
+export interface NBodySimulationState {
+    preset: NBodyPreset;
+    bodies: NBodyParticle[];
+    initialEnergy: number;
+    telemetry: NBodyTelemetry;
+}
+
+/** Constante gravitacional em pc · M☉⁻¹ · (km/s)² */
+const G_PC_MSUN_KMS2 = 4.30091727e-3;
+/** 1 km/s em pc/ano */
+const KMS_TO_PC_PER_YEAR = 1.022712165e-6;
+
+function computePhysicalScales(massScaleSolar: number, lengthScalePc: number) {
+    const velocityScaleKmS = Math.sqrt((G_PC_MSUN_KMS2 * massScaleSolar) / lengthScalePc);
+    const timeScaleYears = lengthScalePc / (velocityScaleKmS * KMS_TO_PC_PER_YEAR);
+
+    return { velocityScaleKmS, timeScaleYears };
+}
+
+const threeBhScales = computePhysicalScales(1e6, 0.05);
+const figure8Scales = computePhysicalScales(1, 0.00005); // ~10 AU
+const sgrAScales = computePhysicalScales(1e6, 0.02);
+const binaryScales = computePhysicalScales(1, 0.00001); // ~2 AU
+
+export const NBODY_PRESETS: readonly NBodyPreset[] = [
+    {
+        id: 'three-black-holes',
+        title: {
+            pt: 'Três buracos negros',
+            en: 'Three Black Holes',
+        },
+        hook: {
+            pt: 'Três buracos negros se encontraram - um foi expulso',
+            en: 'Three black holes met - one got kicked out',
+        },
+        subtitle: {
+            pt: 'Dois de 13 milhões de sóis e um intruso de 10 milhões em encontro caótico',
+            en: 'Two of 13 million Suns and a 10-million-Sun intruder in a chaotic encounter',
+        },
+        badge: {
+            pt: 'SIMULAÇÃO FÍSICA EM TEMPO REAL · RK4',
+            en: 'REAL-TIME PHYSICS SIMULATION · RK4',
+        },
+        g: 1,
+        softening: 0.06,
+        dt: 0.0018,
+        substepsPerFrame: 6,
+        viewRadius: 4.2,
+        maxTrailPoints: 420,
+        massScaleSolar: 1e6,
+        lengthScalePc: 0.05,
+        velocityScaleKmS: threeBhScales.velocityScaleKmS,
+        timeScaleYears: threeBhScales.timeScaleYears,
+        ejectionDistanceFactor: 2.6,
+        evidence: {
+            title: {
+                pt: 'O rastro real, como o Hubble viu',
+                en: 'The real trail, as Hubble saw it',
+            },
+            summary: {
+                pt: 'Em 2023, Pieter van Dokkum (Yale) identificou em imagens do Hubble uma trilha retilínea de 200 mil anos-luz de estrelas recém-nascidas — possível rastro de um buraco negro supermassivo expulso de uma interação de três corpos',
+                en: 'In 2023, Pieter van Dokkum (Yale) spotted a 200,000-light-year streak of newborn stars in Hubble data — a candidate wake of a supermassive black hole ejected by a three-body encounter',
+            },
+            credit: 'NASA, ESA, P. van Dokkum (Yale) · ApJL 946 L50 (2023)',
+            year: 2023,
+        },
+        bodies: [
+            {
+                id: 'bh-alpha',
+                label: { pt: 'Buraco Negro A', en: 'Black Hole A' },
+                mass: 13,
+                massLabel: { pt: '13 milhões de sóis', en: '13 million Suns' },
+                position: { x: -0.52, y: 0.02 },
+                velocity: { x: 0.05, y: 2.52 },
+                color: '#f472b6',
+                glowColor: 'rgba(244, 114, 182, 0.55)',
+                radiusPx: 12,
+                isBlackHole: true,
+            },
+            {
+                id: 'bh-beta',
+                label: { pt: 'Buraco Negro B', en: 'Black Hole B' },
+                mass: 13,
+                massLabel: { pt: '13 milhões de sóis', en: '13 million Suns' },
+                position: { x: 0.52, y: -0.02 },
+                velocity: { x: -0.05, y: -2.52 },
+                color: '#fbbf24',
+                glowColor: 'rgba(251, 191, 36, 0.55)',
+                radiusPx: 12,
+                isBlackHole: true,
+            },
+            {
+                id: 'bh-intruder',
+                label: { pt: 'Intruso', en: 'Intruder' },
+                mass: 10,
+                massLabel: { pt: '10 milhões de sóis', en: '10 million Suns' },
+                position: { x: 2.55, y: 0.72 },
+                velocity: { x: -3.05, y: -0.58 },
+                color: '#38bdf8',
+                glowColor: 'rgba(56, 189, 248, 0.55)',
+                radiusPx: 10,
+                isBlackHole: true,
+            },
+        ],
+    },
+    {
+        id: 'figure-eight',
+        title: {
+            pt: 'Coreografia em oito',
+            en: 'Figure-Eight Choreography',
+        },
+        hook: {
+            pt: 'Três estrelas idênticas perseguindo a mesma trajetória infinita',
+            en: 'Three identical stars chasing the exact same infinity path',
+        },
+        subtitle: {
+            pt: 'Solução periódica descoberta por Cris Moore (1993) e provada por Chenciner & Montgomery (2000)',
+            en: 'Periodic solution discovered by Cris Moore (1993) and proved by Chenciner & Montgomery (2000)',
+        },
+        badge: {
+            pt: 'SOLUÇÃO PERIÓDICA EXATA · RK4',
+            en: 'EXACT PERIODIC SOLUTION · RK4',
+        },
+        g: 1,
+        softening: 1e-6,
+        dt: 0.004,
+        substepsPerFrame: 5,
+        viewRadius: 1.65,
+        maxTrailPoints: 500,
+        massScaleSolar: 1,
+        lengthScalePc: 0.00005,
+        velocityScaleKmS: figure8Scales.velocityScaleKmS,
+        timeScaleYears: figure8Scales.timeScaleYears,
+        ejectionDistanceFactor: 4.5,
+        bodies: [
+            {
+                id: 'star-1',
+                label: { pt: 'Estrela α', en: 'Star α' },
+                mass: 1,
+                massLabel: { pt: '1,0 M☉', en: '1.0 M☉' },
+                position: { x: -0.97000436, y: 0.24308753 },
+                velocity: { x: 0.466203685, y: 0.43236573 },
+                color: '#f472b6',
+                glowColor: 'rgba(244, 114, 182, 0.45)',
+                radiusPx: 7,
+            },
+            {
+                id: 'star-2',
+                label: { pt: 'Estrela β', en: 'Star β' },
+                mass: 1,
+                massLabel: { pt: '1,0 M☉', en: '1.0 M☉' },
+                position: { x: 0.97000436, y: -0.24308753 },
+                velocity: { x: 0.466203685, y: 0.43236573 },
+                color: '#34d399',
+                glowColor: 'rgba(52, 211, 153, 0.45)',
+                radiusPx: 7,
+            },
+            {
+                id: 'star-3',
+                label: { pt: 'Estrela γ', en: 'Star γ' },
+                mass: 1,
+                massLabel: { pt: '1,0 M☉', en: '1.0 M☉' },
+                position: { x: 0, y: 0 },
+                velocity: { x: -0.93240737, y: -0.86473146 },
+                color: '#fbbf24',
+                glowColor: 'rgba(251, 191, 36, 0.45)',
+                radiusPx: 7,
+            },
+        ],
+    },
+    {
+        id: 'sgr-a-slingshot',
+        title: {
+            pt: 'Estilingue em Sgr A*',
+            en: 'Sgr A* Slingshot',
+        },
+        hook: {
+            pt: 'Uma estrela binária chega perto demais do centro da Via Láctea',
+            en: 'A binary star gets too close to the center of the Milky Way',
+        },
+        subtitle: {
+            pt: 'Mecanismo de Hills: uma companheira é capturada e a outra é arremessada em hipervelocidade',
+            en: 'Hills mechanism: one companion is captured while the other is flung at hypervelocity',
+        },
+        badge: {
+            pt: 'MECANISMO DE HILLS · RK4',
+            en: 'HILLS MECHANISM · RK4',
+        },
+        g: 1,
+        softening: 0.04,
+        dt: 0.0012,
+        substepsPerFrame: 6,
+        viewRadius: 3.8,
+        maxTrailPoints: 420,
+        massScaleSolar: 1e6,
+        lengthScalePc: 0.02,
+        velocityScaleKmS: sgrAScales.velocityScaleKmS,
+        timeScaleYears: sgrAScales.timeScaleYears,
+        ejectionDistanceFactor: 2.5,
+        evidence: {
+            title: {
+                pt: 'Estrelas que escapam da própria galáxia',
+                en: 'Stars escaping their own galaxy',
+            },
+            summary: {
+                pt: 'Estrelas como a S5-HVS1 foram observadas cruzando a Via Láctea a mais de 1.700 km/s — rápidas demais para permanecerem presas à gravidade galáctica após interagirem com Sagitário A*',
+                en: 'Hypervelocity stars like S5-HVS1 have been observed crossing the Milky Way at over 1,700 km/s — fast enough to escape galactic gravity after interacting with Sagittarius A*',
+            },
+            credit: 'Koposov et al. (2019) · S5 Collaboration / Gaia DR2',
+            year: 2019,
+        },
+        bodies: [
+            {
+                id: 'sgr-a',
+                label: { pt: 'Sagitário A*', en: 'Sagittarius A*' },
+                mass: 4.3,
+                massLabel: { pt: '4,3 milhões de sóis', en: '4.3 million Suns' },
+                position: { x: 0, y: 0 },
+                velocity: { x: 0, y: 0 },
+                color: '#fb923c',
+                glowColor: 'rgba(251, 146, 60, 0.65)',
+                radiusPx: 14,
+                isBlackHole: true,
+            },
+            {
+                id: 'star-captured',
+                label: { pt: 'Companheira A', en: 'Companion A' },
+                mass: 0.08,
+                massLabel: { pt: 'Estrela massiva', en: 'Massive star' },
+                position: { x: -2.1, y: 0.42 },
+                velocity: { x: 1.48, y: -0.68 },
+                color: '#38bdf8',
+                glowColor: 'rgba(56, 189, 248, 0.5)',
+                radiusPx: 6,
+            },
+            {
+                id: 'star-ejected',
+                label: { pt: 'Companheira B', en: 'Companion B' },
+                mass: 0.08,
+                massLabel: { pt: 'Estrela massiva', en: 'Massive star' },
+                position: { x: -1.86, y: 0.56 },
+                velocity: { x: 1.62, y: 0.16 },
+                color: '#f472b6',
+                glowColor: 'rgba(244, 114, 182, 0.5)',
+                radiusPx: 6,
+            },
+        ],
+    },
+    {
+        id: 'circumbinary',
+        title: {
+            pt: 'Órbita circumbinária',
+            en: 'Circumbinary Orbit',
+        },
+        hook: {
+            pt: 'Um planeta orbitando dois sóis ao mesmo tempo',
+            en: 'A planet orbiting two suns at the same time',
+        },
+        subtitle: {
+            pt: 'Equilíbrio gravitacional estável semelhante ao sistema Kepler-16b',
+            en: 'Stable gravitational balance similar to the Kepler-16b system',
+        },
+        badge: {
+            pt: 'SISTEMA TIPO KEPLER-16 · RK4',
+            en: 'KEPLER-16 SYSTEM · RK4',
+        },
+        g: 1,
+        softening: 0.015,
+        dt: 0.004,
+        substepsPerFrame: 5,
+        viewRadius: 3.1,
+        maxTrailPoints: 460,
+        massScaleSolar: 1,
+        lengthScalePc: 0.00001,
+        velocityScaleKmS: binaryScales.velocityScaleKmS,
+        timeScaleYears: binaryScales.timeScaleYears,
+        ejectionDistanceFactor: 5.0,
+        bodies: [
+            {
+                id: 'sun-a',
+                label: { pt: 'Estrela primária', en: 'Primary Star' },
+                mass: 1.1,
+                massLabel: { pt: '1,1 M☉', en: '1.1 M☉' },
+                position: { x: -0.35, y: 0 },
+                velocity: { x: 0, y: 0.78 },
+                color: '#fbbf24',
+                glowColor: 'rgba(251, 191, 36, 0.55)',
+                radiusPx: 10,
+            },
+            {
+                id: 'sun-b',
+                label: { pt: 'Estrela secundária', en: 'Secondary Star' },
+                mass: 0.85,
+                massLabel: { pt: '0,85 M☉', en: '0.85 M☉' },
+                position: { x: 0.45, y: 0 },
+                velocity: { x: 0, y: -1.01 },
+                color: '#fb7185',
+                glowColor: 'rgba(251, 113, 133, 0.55)',
+                radiusPx: 8,
+            },
+            {
+                id: 'planet',
+                label: { pt: 'Exoplaneta', en: 'Exoplanet' },
+                mass: 0.002,
+                massLabel: { pt: 'Gigante gasoso', en: 'Gas giant' },
+                position: { x: 0, y: 2.15 },
+                velocity: { x: -0.95, y: 0 },
+                color: '#34d399',
+                glowColor: 'rgba(52, 211, 153, 0.5)',
+                radiusPx: 5,
+            },
+        ],
+    },
+];
+
+export function getPresetById(id: NBodyPreset['id']): NBodyPreset {
+    return NBODY_PRESETS.find((preset) => preset.id === id) ?? NBODY_PRESETS[0];
+}
+
+/** Centraliza posição e momento linear no centro de massa (evita drift na tela). */
+export function zeroCenterOfMass(bodies: NBodyParticle[]): NBodyParticle[] {
+    const totalMass = bodies.reduce((sum, body) => sum + body.mass, 0);
+
+    if (totalMass <= 0) {
+        return bodies;
+    }
+
+    let comX = 0;
+    let comY = 0;
+    let velX = 0;
+    let velY = 0;
+
+    for (const body of bodies) {
+        comX += body.mass * body.position.x;
+        comY += body.mass * body.position.y;
+        velX += body.mass * body.velocity.x;
+        velY += body.mass * body.velocity.y;
+    }
+
+    comX /= totalMass;
+    comY /= totalMass;
+    velX /= totalMass;
+    velY /= totalMass;
+
+    return bodies.map((body) => ({
+        ...body,
+        position: { x: body.position.x - comX, y: body.position.y - comY },
+        velocity: { x: body.velocity.x - velX, y: body.velocity.y - velY },
+        trail: [{ x: body.position.x - comX, y: body.position.y - comY }],
+    }));
+}
+
+function computeAccelerations(
+    positions: readonly Vec2[],
+    masses: readonly number[],
+    g: number,
+    softening: number,
+): Vec2[] {
+    const count = positions.length;
+    const acc: Vec2[] = Array.from({ length: count }, () => ({ x: 0, y: 0 }));
+    const softSq = softening * softening;
+
+    for (let i = 0; i < count; i++) {
+        for (let j = i + 1; j < count; j++) {
+            const dx = positions[j].x - positions[i].x;
+            const dy = positions[j].y - positions[i].y;
+            const distSq = dx * dx + dy * dy + softSq;
+            const invDist3 = g / (distSq * Math.sqrt(distSq));
+
+            const fx = dx * invDist3;
+            const fy = dy * invDist3;
+
+            acc[i].x += fx * masses[j];
+            acc[i].y += fy * masses[j];
+            acc[j].x -= fx * masses[i];
+            acc[j].y -= fy * masses[i];
+        }
+    }
+
+    return acc;
+}
+
+export function computeEnergy(bodies: readonly NBodyParticle[], g: number, softening: number): EnergySnapshot {
+    let kinetic = 0;
+    let potential = 0;
+    const softSq = softening * softening;
+
+    for (let i = 0; i < bodies.length; i++) {
+        const b = bodies[i];
+        const v2 = b.velocity.x * b.velocity.x + b.velocity.y * b.velocity.y;
+        kinetic += 0.5 * b.mass * v2;
+
+        for (let j = i + 1; j < bodies.length; j++) {
+            const dx = bodies[j].position.x - b.position.x;
+            const dy = bodies[j].position.y - b.position.y;
+            const dist = Math.sqrt(dx * dx + dy * dy + softSq);
+            potential -= (g * b.mass * bodies[j].mass) / dist;
+        }
+    }
+
+    return { kinetic, potential, total: kinetic + potential };
+}
+
+export function stepRK4(
+    bodies: readonly NBodyParticle[],
+    dt: number,
+    g: number,
+    softening: number,
+): NBodyParticle[] {
+    const n = bodies.length;
+    const masses = bodies.map((b) => b.mass);
+    const r0 = bodies.map((b) => b.position);
+    const v0 = bodies.map((b) => b.velocity);
+
+    const a1 = computeAccelerations(r0, masses, g, softening);
+
+    const r1 = r0.map((p, i) => ({ x: p.x + 0.5 * dt * v0[i].x, y: p.y + 0.5 * dt * v0[i].y }));
+    const v1 = v0.map((v, i) => ({ x: v.x + 0.5 * dt * a1[i].x, y: v.y + 0.5 * dt * a1[i].y }));
+    const a2 = computeAccelerations(r1, masses, g, softening);
+
+    const r2 = r0.map((p, i) => ({ x: p.x + 0.5 * dt * v1[i].x, y: p.y + 0.5 * dt * v1[i].y }));
+    const v2 = v0.map((v, i) => ({ x: v.x + 0.5 * dt * a2[i].x, y: v.y + 0.5 * dt * a2[i].y }));
+    const a3 = computeAccelerations(r2, masses, g, softening);
+
+    const r3 = r0.map((p, i) => ({ x: p.x + dt * v2[i].x, y: p.y + dt * v2[i].y }));
+    const v3 = v0.map((v, i) => ({ x: v.x + dt * a3[i].x, y: v.y + dt * a3[i].y }));
+    const a4 = computeAccelerations(r3, masses, g, softening);
+
+    const next: NBodyParticle[] = new Array(n);
+
+    for (let i = 0; i < n; i++) {
+        const position: Vec2 = {
+            x: r0[i].x + (dt / 6) * (v0[i].x + 2 * v1[i].x + 2 * v2[i].x + v3[i].x),
+            y: r0[i].y + (dt / 6) * (v0[i].y + 2 * v1[i].y + 2 * v2[i].y + v3[i].y),
+        };
+
+        const velocity: Vec2 = {
+            x: v0[i].x + (dt / 6) * (a1[i].x + 2 * a2[i].x + 2 * a3[i].x + a4[i].x),
+            y: v0[i].y + (dt / 6) * (a1[i].y + 2 * a2[i].y + 2 * a3[i].y + a4[i].y),
+        };
+
+        next[i] = {
+            ...bodies[i],
+            position,
+            velocity,
+        };
+    }
+
+    return next;
+}
+
+export function detectEjection(
+    bodies: readonly NBodyParticle[],
+    g: number,
+    minDistance: number,
+    elapsedYears: number,
+    velocityScaleKmS: number,
+): EjectionEvent | null {
+    if (bodies.length < 3) {
+        return null;
+    }
+
+    for (let i = 0; i < bodies.length; i++) {
+        const candidate = bodies[i];
+        let nearestNeighborDist = Infinity;
+        let otherMass = 0;
+        let otherComX = 0;
+        let otherComY = 0;
+        let otherVelX = 0;
+        let otherVelY = 0;
+
+        for (let j = 0; j < bodies.length; j++) {
+            if (i === j) continue;
+
+            const pairDist = Math.hypot(
+                candidate.position.x - bodies[j].position.x,
+                candidate.position.y - bodies[j].position.y,
+            );
+            if (pairDist < nearestNeighborDist) {
+                nearestNeighborDist = pairDist;
+            }
+
+            otherMass += bodies[j].mass;
+            otherComX += bodies[j].mass * bodies[j].position.x;
+            otherComY += bodies[j].mass * bodies[j].position.y;
+            otherVelX += bodies[j].mass * bodies[j].velocity.x;
+            otherVelY += bodies[j].mass * bodies[j].velocity.y;
+        }
+
+        // Se ainda faz parte de uma binária próxima, não foi o corpo ejetado
+        if (otherMass <= 0 || nearestNeighborDist < minDistance) continue;
+
+        otherComX /= otherMass;
+        otherComY /= otherMass;
+        otherVelX /= otherMass;
+        otherVelY /= otherMass;
+
+        const rx = candidate.position.x - otherComX;
+        const ry = candidate.position.y - otherComY;
+        const dist = Math.hypot(rx, ry);
+
+        if (dist < minDistance) continue;
+
+        const rvx = candidate.velocity.x - otherVelX;
+        const rvy = candidate.velocity.y - otherVelY;
+        const radialDot = rx * rvx + ry * rvy;
+
+        if (radialDot <= 0) continue;
+
+        const relSpeedSq = rvx * rvx + rvy * rvy;
+        const reducedEscapeSq = (2 * g * (otherMass + candidate.mass)) / dist;
+
+        if (relSpeedSq > reducedEscapeSq) {
+            return {
+                bodyId: candidate.id,
+                bodyLabel: candidate.label,
+                timeYears: elapsedYears,
+                speedKmS: Math.hypot(candidate.velocity.x, candidate.velocity.y) * velocityScaleKmS,
+            };
+        }
+    }
+
+    return null;
+}
+
+export function createSimulationState(
+    presetId: NBodyPreset['id'],
+    massScaleOverrides?: Partial<Record<string, number>>,
+): NBodySimulationState {
+    const preset = getPresetById(presetId);
+
+    const rawBodies: NBodyParticle[] = preset.bodies.map((body) => ({
+        ...body,
+        mass: massScaleOverrides?.[body.id] ?? body.mass,
+        position: { ...body.position },
+        velocity: { ...body.velocity },
+        trail: [{ ...body.position }],
+    }));
+
+    const bodies = zeroCenterOfMass(rawBodies);
+    const initialEnergy = computeEnergy(bodies, preset.g, preset.softening).total;
+    const maxSimSpeed = Math.max(...bodies.map((b) => Math.hypot(b.velocity.x, b.velocity.y)));
+    const initialMaxKmS = maxSimSpeed * preset.velocityScaleKmS;
+
+    return {
+        preset,
+        bodies,
+        initialEnergy,
+        telemetry: {
+            elapsedSimTime: 0,
+            elapsedYears: 0,
+            maxSpeedKmS: initialMaxKmS,
+            peakSpeedKmS: initialMaxKmS,
+            energyDriftPct: 0,
+            ejection: null,
+        },
+    };
+}
+
+export function advanceSimulation(
+    state: NBodySimulationState,
+    substeps = state.preset.substepsPerFrame,
+    timeScaleMultiplier = 1,
+): NBodySimulationState {
+    const { preset } = state;
+    const dt = preset.dt * timeScaleMultiplier;
+    let current = state.bodies;
+
+    for (let step = 0; step < substeps; step++) {
+        current = stepRK4(current, dt, preset.g, preset.softening);
+    }
+
+    const updatedBodies = current.map((body) => {
+        const nextTrail = [...body.trail, { x: body.position.x, y: body.position.y }];
+        if (nextTrail.length > preset.maxTrailPoints) {
+            nextTrail.splice(0, nextTrail.length - preset.maxTrailPoints);
+        }
+
+        return {
+            ...body,
+            trail: nextTrail,
+        };
+    });
+
+    const elapsedSimTime = state.telemetry.elapsedSimTime + dt * substeps;
+    const elapsedYears = elapsedSimTime * preset.timeScaleYears;
+    const maxSimSpeed = Math.max(...updatedBodies.map((b) => Math.hypot(b.velocity.x, b.velocity.y)));
+    const maxSpeedKmS = maxSimSpeed * preset.velocityScaleKmS;
+    const peakSpeedKmS = Math.max(state.telemetry.peakSpeedKmS, maxSpeedKmS);
+
+    const energy = computeEnergy(updatedBodies, preset.g, preset.softening).total;
+    const denom = Math.abs(state.initialEnergy) > 1e-9 ? Math.abs(state.initialEnergy) : 1;
+    const energyDriftPct = (Math.abs(energy - state.initialEnergy) / denom) * 100;
+
+    const ejection =
+        state.telemetry.ejection ??
+        detectEjection(
+            updatedBodies,
+            preset.g,
+            preset.ejectionDistanceFactor,
+            elapsedYears,
+            preset.velocityScaleKmS,
+        );
+
+    return {
+        ...state,
+        bodies: updatedBodies,
+        telemetry: {
+            elapsedSimTime,
+            elapsedYears,
+            maxSpeedKmS,
+            peakSpeedKmS,
+            energyDriftPct,
+            ejection,
+        },
+    };
+}
