@@ -21,8 +21,10 @@ class SimbadLookupController extends Controller
         try {
             $result = $simbad->lookup($validated['q']);
         } catch (RuntimeException $e) {
+            report($e);
+
             return response()->json([
-                'message' => $e->getMessage(),
+                'message' => 'Falha ao consultar o serviço SIMBAD no momento',
             ], 502);
         }
 

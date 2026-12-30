@@ -22,6 +22,8 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
 
+/* Public Observatory & Utilities */
+
 Route::get('/', function (): Response {
     $featuredSlugs = [
         'm42-orion-nebula',
@@ -50,59 +52,10 @@ Route::get('/', function (): Response {
 })->name('home');
 
 Route::get('/about', fn (): Response => Inertia::render('About'))->name('about');
-Route::get('/search', SearchController::class)->name('search');
-Route::get('/tonight', [AtlasController::class, 'tonight'])->name('tonight');
-Route::get('/compare', [AtlasController::class, 'compare'])->name('compare');
-Route::get('/light-time', [AtlasController::class, 'lightTime'])->name('light-time');
-Route::get('/lightbox', [AtlasController::class, 'lightbox'])->name('lightbox');
-Route::get('/notebook', [AtlasController::class, 'notebook'])->name('notebook');
-Route::get('/sky-map', [AtlasController::class, 'skyMap'])->name('sky-map');
 
-Route::prefix('atlas')->name('atlas.')->group(function (): void {
-    Route::get('/', [AtlasController::class, 'index'])->name('index');
-    Route::get('/{celestialObject}', [AtlasController::class, 'show'])->name('show');
-});
-
-Route::prefix('genesis')->name('genesis.')->group(function (): void {
-    Route::get('/', [GenesisController::class, 'index'])->name('index');
-    Route::get('/{stellarModel}', [GenesisController::class, 'show'])->name('show');
-});
-
-Route::prefix('expeditions')->name('expeditions.')->group(function (): void {
-    Route::get('/', [ExpeditionController::class, 'index'])->name('index');
-    Route::get('/{expedition}', [ExpeditionController::class, 'show'])->name('show');
-});
-
-Route::prefix('studio')->name('studio.')->group(function (): void {
-    Route::middleware('guest')->group(function (): void {
-        Route::get('/login', [AuthController::class, 'create'])->name('login');
-        Route::post('/login', [AuthController::class, 'store'])->name('login.store');
-    });
-
-    Route::middleware('auth')->group(function (): void {
-        Route::get('/', [StudioController::class, 'index'])->name('index');
-        Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
-
-        Route::get('/simbad/lookup', SimbadLookupController::class)
-            ->name('simbad.lookup');
-
-        Route::get('/objects/create', [CelestialObjectController::class, 'create'])
-            ->name('objects.create');
-        Route::post('/objects', [CelestialObjectController::class, 'store'])
-            ->name('objects.store');
-        Route::get('/objects/{celestialObject}/edit', [CelestialObjectController::class, 'edit'])
-            ->name('objects.edit');
-        Route::put('/objects/{celestialObject}', [CelestialObjectController::class, 'update'])
-            ->name('objects.update');
-        Route::delete('/objects/{celestialObject}', [CelestialObjectController::class, 'destroy'])
-            ->name('objects.destroy');
-
-        Route::patch('/objects/{celestialObject}/layers/{spectralLayer}/default', [CelestialObjectController::class, 'setDefaultLayer'])
-            ->name('layers.default');
-        Route::put('/objects/{celestialObject}/layers/{spectralLayer}', [CelestialObjectController::class, 'updateLayer'])
-            ->name('layers.update');
-    });
-});
+Route::get('/search', SearchController::class)
+    ->middleware('throttle:public-search')
+    ->name('search');
 
 Route::post('/locale', function (Request $request): RedirectResponse {
     $validated = $request->validate([
@@ -112,13 +65,78 @@ Route::post('/locale', function (Request $request): RedirectResponse {
     $request->session()->put('locale', $validated['locale']);
 
     return back();
-})->name('locale.update');
+})->middleware('throttle:locale-switch')->name('locale.update');
 
-Route::prefix('learn')->name('learn.')->group(function (): void {
-    Route::get('/bodies', [LearnController::class, 'bodies'])->name('bodies');
-    Route::get('/spectrum', [LearnController::class, 'spectrum'])->name('spectrum');
-    Route::get('/sources', [LearnController::class, 'sources'])->name('sources');
-    Route::get('/gallery', [LearnController::class, 'gallery'])->name('gallery');
-    Route::get('/gallery/search', [LearnController::class, 'searchGallery'])->name('gallery.search');
-    Route::get('/glossary', [LearnController::class, 'glossary'])->name('glossary');
+/* Interactive Instruments */
+
+Route::controller(AtlasController::class)->group(function (): void {
+    Route::get('/tonight', 'tonight')->name('tonight');
+    Route::get('/sky-map', 'skyMap')->name('sky-map');
+    Route::get('/lightbox', 'lightbox')->name('lightbox');
+    Route::get('/compare', 'compare')->name('compare');
+    Route::get('/light-time', 'lightTime')->name('light-time');
+    Route::get('/notebook', 'notebook')->name('notebook');
+});
+
+/* Collections (Atlas, Genesis & Expeditions) */
+
+Route::prefix('atlas')->name('atlas.')->controller(AtlasController::class)->group(function (): void {
+    Route::get('/', 'index')->name('index');
+    Route::get('/{celestialObject}', 'show')->name('show');
+});
+
+Route::prefix('genesis')->name('genesis.')->controller(GenesisController::class)->group(function (): void {
+    Route::get('/', 'index')->name('index');
+    Route::get('/{stellarModel}', 'show')->name('show');
+});
+
+Route::prefix('expeditions')->name('expeditions.')->controller(ExpeditionController::class)->group(function (): void {
+    Route::get('/', 'index')->name('index');
+    Route::get('/{expedition}', 'show')->name('show');
+});
+
+/* Learn */
+
+Route::prefix('learn')->name('learn.')->controller(LearnController::class)->group(function (): void {
+    Route::get('/bodies', 'bodies')->name('bodies');
+    Route::get('/spectrum', 'spectrum')->name('spectrum');
+    Route::get('/sources', 'sources')->name('sources');
+    Route::get('/gallery', 'gallery')->name('gallery');
+    Route::get('/gallery/search', 'searchGallery')
+        ->middleware('throttle:public-search')
+        ->name('gallery.search');
+    Route::get('/glossary', 'glossary')->name('glossary');
+});
+
+/* Curatorial Studio */
+
+Route::prefix('studio')->name('studio.')->group(function (): void {
+    Route::middleware('guest')->controller(AuthController::class)->group(function (): void {
+        Route::get('/login', 'create')->name('login');
+        Route::post('/login', 'store')
+            ->middleware('throttle:studio-login')
+            ->name('login.store');
+    });
+
+    Route::middleware('auth')->group(function (): void {
+        Route::get('/', [StudioController::class, 'index'])->name('index');
+        Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+
+        Route::get('/simbad/lookup', SimbadLookupController::class)
+            ->middleware('throttle:studio-simbad')
+            ->name('simbad.lookup');
+
+        Route::prefix('objects')->controller(CelestialObjectController::class)->group(function (): void {
+            Route::get('/create', 'create')->name('objects.create');
+            Route::post('/', 'store')->name('objects.store');
+            Route::get('/{celestialObject}/edit', 'edit')->name('objects.edit');
+            Route::put('/{celestialObject}', 'update')->name('objects.update');
+            Route::delete('/{celestialObject}', 'destroy')->name('objects.destroy');
+
+            Route::patch('/{celestialObject}/layers/{spectralLayer}/default', 'setDefaultLayer')
+                ->name('layers.default');
+            Route::put('/{celestialObject}/layers/{spectralLayer}', 'updateLayer')
+                ->name('layers.update');
+        });
+    });
 });

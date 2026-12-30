@@ -57,6 +57,9 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
+      - name: Audit Composer dependencies
+        run: composer audit --locked
+
       - name: Check code style (Laravel Pint)
         run: ./vendor/bin/pint --test
 
@@ -83,6 +86,9 @@ jobs:
 
       - name: Install npm dependencies
         run: npm ci
+
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=high
 
       - name: TypeScript typecheck
         run: npm run typecheck
