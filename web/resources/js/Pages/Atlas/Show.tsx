@@ -217,6 +217,20 @@ export default function AtlasShow({ object, telemetry = null }: AtlasShowProps) 
                             </Link>
                         )}
 
+                        {object.slug === 'sagittarius-a-star' && (
+                            <Link
+                                href="/orbits?preset=sgr-a-slingshot"
+                                className="inline-flex items-center gap-1.5 border-2 border-ink bg-paper px-3 py-1.5 font-semibold text-ink shadow-brutal-sm transition-all hover:-translate-y-0.5 hover:border-amber-ink hover:text-amber-ink"
+                            >
+                                <span className="text-amber-ink">◎</span>
+                                <span>
+                                    {locale === 'pt'
+                                        ? 'Simular estilingue (RK4)'
+                                        : 'Simulate slingshot (RK4)'}
+                                </span>
+                            </Link>
+                        )}
+
                         <button
                             type="button"
                             onClick={() => toggleSavedObject(object.slug)}

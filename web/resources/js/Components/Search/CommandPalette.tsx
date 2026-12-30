@@ -167,6 +167,18 @@ const STATIC_PAGES: StaticPageEntry[] = [
         badgeClass: 'border-raspberry/70 text-raspberry',
     },
     {
+        id: 'page-orbits',
+        href: '/orbits',
+        title: { pt: 'Laboratório de órbitas', en: 'Orbit Lab' },
+        meta: {
+            pt: 'Gravidade N-body em tempo real (RK4) · 3 corpos, Sgr A* e Kepler-16b',
+            en: 'Real-time N-body gravity (RK4) · 3-body, Sgr A*, and Kepler-16b',
+        },
+        keywords: 'orbitas orbits laboratorio nbody gravidade rk4 buracos negros sgr a kepler-16b tres corpos',
+        badge: { pt: 'RK4', en: 'RK4' },
+        badgeClass: 'border-amber/70 text-amber',
+    },
+    {
         id: 'page-bodies',
         href: '/learn/bodies',
         title: { pt: 'Guia de Corpos Celestes', en: 'Celestial Bodies Guide' },
