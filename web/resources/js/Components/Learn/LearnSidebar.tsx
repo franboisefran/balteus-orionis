@@ -12,7 +12,7 @@ interface LearnNavItem {
 }
 
 interface ToolNavItem {
-    id: 'tonight' | 'compare' | 'light-time' | 'lightbox' | 'notebook' | 'sky-map';
+    id: 'tonight' | 'compare' | 'light-time' | 'lightbox' | 'notebook' | 'sky-map' | 'orbits';
     href: string;
     label: Record<Locale, string>;
     subtitle: Record<Locale, string>;
@@ -68,6 +68,14 @@ const TOOL_ITEMS: ToolNavItem[] = [
         subtitle: { pt: 'Mapa J2000 · constelações', en: 'J2000 chart · constellations' },
         accent: 'text-raspberry',
         activeRailClass: 'border-ink bg-raspberry text-paper shadow-brutal-sm',
+    },
+    {
+        id: 'orbits',
+        href: '/orbits',
+        label: { pt: 'Laboratório de órbitas', en: 'Orbit lab' },
+        subtitle: { pt: 'Gravidade N-body · RK4', en: 'N-body gravity · RK4' },
+        accent: 'text-amber-ink',
+        activeRailClass: 'border-ink bg-amber text-ink shadow-brutal-sm',
     },
 ];
 
@@ -210,6 +218,24 @@ function ToolIcon({ id, className }: { id: ToolNavItem['id']; className?: string
                 <circle cx="10" cy="10" r="6.5" />
                 <path d="M3.5 10h13M10 3.5v13" />
                 <circle cx="12.5" cy="7.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+        );
+    }
+    if (id === 'orbits') {
+        return (
+            <svg
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+                className={className ?? 'h-3.5 w-3.5 shrink-0'}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            >
+                <ellipse cx="10" cy="10" rx="7.2" ry="3.8" transform="rotate(-28 10 10)" />
+                <circle cx="10" cy="10" r="2.1" fill="currentColor" stroke="none" />
+                <circle cx="15.8" cy="6.9" r="1.4" fill="currentColor" stroke="none" />
             </svg>
         );
     }
@@ -538,23 +564,19 @@ export default function LearnSidebar() {
                                                         id={tool.id}
                                                         className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${tool.accent}`}
                                                     />
-                                                    <span>
-                                                        <span className="block">
-                                                            {tool.label[locale]}
-                                                        </span>
-                                                        <span className="block text-[10px] font-normal text-muted">
-                                                            {tool.subtitle[locale]}
-                                                        </span>
+                                                    <span className="min-w-0 flex-1">
                                                         <span className="flex items-center justify-between gap-1.5">
                                                             <span className="truncate">
                                                                 {tool.label[locale]}
                                                             </span>
-                                                            {tool.id === 'notebook' &&
-                                                                notebookCount > 0 && (
-                                                                    <span className="shrink-0 border border-ink/40 bg-emerald/25 px-1.5 py-px text-[10px] font-bold text-ink">
-                                                                        {notebookCount}
-                                                                    </span>
-                                                                )}
+                                                            {tool.id === 'notebook' && notebookCount > 0 && (
+                                                                <span className="shrink-0 border border-ink/40 bg-emerald/25 px-1.5 py-px text-[10px] font-bold text-ink">
+                                                                    {notebookCount}
+                                                                </span>
+                                                            )}
+                                                        </span>
+                                                        <span className="block truncate text-[10px] font-normal text-muted">
+                                                            {tool.subtitle[locale]}
                                                         </span>
                                                     </span>
                                                 </Link>
