@@ -1,8 +1,9 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import EvidenceSchematic from '../Components/Orbits/EvidenceSchematic';
 import HubbleZoomViewer from '../Components/Orbits/HubbleZoomViewer';
 import OrbitsCanvas from '../Components/Orbits/OrbitsCanvas';
-import EvidenceSchematic from '../Components/Orbits/EvidenceSchematic';
+import TheoryNotePanel from '../Components/Orbits/TheoryNotePanel';
 import AppLayout from '../Layouts/AppLayout';
 import {
     formatNumber,
@@ -54,6 +55,7 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
     const ejectionTimestampRef = useRef<number | null>(null);
     const [massMultipliers, setMassMultipliers] = useState<Record<string, number>>({});
 
+    const stageRef = useRef<HTMLDivElement | null>(null);
     const canvasWrapperRef = useRef<HTMLDivElement | null>(null);
     const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -83,6 +85,20 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
         [],
     );
 
+    const scrollToStage = useCallback(() => {
+        window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+                const prefersReducedMotion = window.matchMedia(
+                    '(prefers-reduced-motion: reduce)',
+                ).matches;
+                stageRef.current?.scrollIntoView({
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                    block: 'start',
+                });
+            });
+        });
+    }, []);
+
     const handleSelectPreset = (nextId: NBodyPreset['id']) => {
         setPresetId(nextId);
         setMassMultipliers({});
@@ -96,6 +112,20 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
         const next = { ...massMultipliers, [bodyId]: factor };
         setMassMultipliers(next);
         resetSimulation(presetId, next);
+    };
+
+    const handleBackToSimulation = () => {
+        setActiveView('simulation');
+        scrollToStage();
+    };
+
+    const handleBreakSymmetry = (bodyId: string, factor: number) => {
+        const next = { [bodyId]: factor };
+        setMassMultipliers(next);
+        setActiveView('simulation');
+        setPlaying(true);
+        resetSimulation(presetId, next);
+        scrollToStage();
     };
 
     const handleAdvance = useCallback((speed: number) => {
@@ -188,6 +218,7 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
             : formatNumber(Number(telemetry.elapsedYears.toFixed(2)), locale);
 
     const showingSimulation = activeView === 'simulation' || !preset.evidence;
+    const isTheoryEvidence = preset.evidence?.kind === 'theory';
 
     return (
         <AppLayout>
@@ -263,9 +294,13 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                                         }`}
                                     >
                                         {item.evidence
-                                            ? locale === 'pt'
-                                                ? 'Com prova real observada'
-                                                : 'Includes real observation'
+                                            ? item.evidence.kind === 'theory'
+                                                ? locale === 'pt'
+                                                    ? 'Raridade matemática · sem registro no céu'
+                                                    : 'Mathematical rarity · not observed in the sky'
+                                                : locale === 'pt'
+                                                  ? 'Com prova real observada'
+                                                  : 'Includes real observation'
                                             : locale === 'pt'
                                               ? 'Simulação orbital estável'
                                               : 'Stable orbital dynamics'}
@@ -281,7 +316,7 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                     data-surface="darkroom"
                     className="mt-8 border-2 border-ink bg-chamber p-5 text-starlight shadow-brutal-sm sm:p-6"
                 >
-                    {/* Barra superior: badge de autenticidade + gancho + alternador Prova Real */}
+                    {/* Barra superior: badge de autenticidade + gancho + alternador Prova Real / Nota matemática */}
                     <div className="flex flex-col gap-4 border-b border-gridline pb-5 lg:flex-row lg:items-end lg:justify-between">
                         <div>
                             <div className="inline-flex items-center gap-2 border border-emerald/45 bg-emerald/10 px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.14em] text-emerald">
@@ -326,11 +361,19 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                                     onClick={() => setActiveView('evidence')}
                                     className={`cursor-pointer px-3 py-1.5 transition-colors ${
                                         activeView === 'evidence'
-                                            ? 'bg-raspberry font-bold text-paper'
+                                            ? isTheoryEvidence
+                                                ? 'bg-amber font-bold text-chamber'
+                                                : 'bg-raspberry font-bold text-paper'
                                             : 'text-starlight/75 hover:text-starlight'
                                     }`}
                                 >
-                                    {locale === 'pt' ? 'A prova real' : 'Real evidence'}
+                                    {isTheoryEvidence
+                                        ? locale === 'pt'
+                                            ? 'Nota matemática'
+                                            : 'Math note'
+                                        : locale === 'pt'
+                                          ? 'A prova real'
+                                          : 'Real evidence'}
                                 </button>
                             </div>
                         )}
@@ -364,7 +407,7 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                                 )}
                             </div>
 
-                            {preset.evidence && (
+                            {preset.evidence && !isTheoryEvidence && (
                                 <button
                                     type="button"
                                     onClick={() => setActiveView('evidence')}
@@ -376,10 +419,13 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                         </div>
                     )}
 
-                    {/* Grade principal: Palco (8 cols na simulação / 12 cols na prova real) */}
-                    <div className="mt-5 grid gap-5 lg:grid-cols-12">
+                   {/* Grade principal */}
+                    <div
+                        ref={stageRef}
+                        className="mt-5 scroll-mt-4 grid gap-5 lg:grid-cols-12"
+                    >
                         <div className={`space-y-3 ${showingSimulation ? 'lg:col-span-8' : 'lg:col-span-12'}`}>
-                            {activeView === 'simulation' || !preset.evidence ? (
+                            {showingSimulation ? (
                                 <div
                                     ref={canvasWrapperRef}
                                     className={
@@ -545,7 +591,15 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                                         </div>
                                     </div>
                                 </div>
-                            ) : (
+                            ) : isTheoryEvidence && preset.evidence ? (
+                                /* Painel "Nota Matemática" (12 colunas) */
+                                <TheoryNotePanel
+                                    evidence={preset.evidence}
+                                    locale={locale}
+                                    onBackToSimulation={handleBackToSimulation}
+                                    onBreakSymmetry={handleBreakSymmetry}
+                                />
+                            ) : preset.evidence ? (
                                 /* Painel "A Prova Real" (12 colunas) */
                                 <div className="flex min-h-110 flex-col justify-between border border-gridline bg-[#06080D] p-6 sm:min-h-130">
                                     <div>
@@ -574,7 +628,6 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                                             </div>
                                         )}
 
-                                        {/* Representação esquemática (legenda física do rastro) */}
                                         <EvidenceSchematic
                                             presetId={preset.id}
                                             title={preset.evidence.title[locale]}
@@ -590,14 +643,14 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                                         </span>
                                         <button
                                             type="button"
-                                            onClick={() => setActiveView('simulation')}
+                                            onClick={handleBackToSimulation}
                                             className="cursor-pointer border border-emerald px-3 py-1.5 font-bold text-emerald transition-colors hover:bg-emerald hover:text-chamber"
                                         >
                                             ← {locale === 'pt' ? 'Voltar à simulação' : 'Back to simulation'}
                                         </button>
                                     </div>
                                 </div>
-                            )}
+                            ) : null}
                         </div>
 
                         {/* Coluna direita: Telemetria ao vivo + Perturbação de massas (só na simulação) */}

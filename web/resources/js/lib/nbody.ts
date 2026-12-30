@@ -22,13 +22,35 @@ export interface NBodyParticle {
     trail: Vec2[];
 }
 
+export interface TheoryTimelineItem {
+    year: string;
+    author: string;
+    note: LocalizedCopy;
+}
+
+export interface TheoryRequirement {
+    symbol: string;
+    title: LocalizedCopy;
+    detail: LocalizedCopy;
+}
+
+export interface SymmetryBreakAction {
+    bodyId: string;
+    factor: number;
+    label: LocalizedCopy;
+}
+
 export interface RealEvidence {
+    kind?: 'observation' | 'theory';
     title: LocalizedCopy;
     summary: LocalizedCopy;
     credit: string;
     imageUrl?: string;
     atlasSlug?: string;
     year: number;
+    timeline?: readonly TheoryTimelineItem[];
+    requirements?: readonly TheoryRequirement[];
+    symmetryBreak?: SymmetryBreakAction;
 }
 
 export interface NBodyPreset {
@@ -210,6 +232,88 @@ export const NBODY_PRESETS: readonly NBodyPreset[] = [
         velocityScaleKmS: figure8Scales.velocityScaleKmS,
         timeScaleYears: figure8Scales.timeScaleYears,
         ejectionDistanceFactor: 4.5,
+        evidence: {
+            kind: 'theory',
+            title: {
+                pt: 'Por que nunca fotografamos uma coreografia em oito?',
+                en: 'Why have we never photographed a figure-eight orbit?',
+            },
+            summary: {
+                pt: 'Diferente dos buracos negros fugitivos, nenhuma órbita em oito foi observada até hoje no universo - ela é uma ilha estreita de estabilidade descoberta na matemática — exige uma sintonia tão precisa que o cosmos quase nunca consegue montá-la por acaso',
+                en: 'Unlike runaway black holes, no figure-eight star system has ever been observed in the universe - It is a narrow island of stability discovered in mathematics — demanding such extreme fine-tuning that nature almost never assembles it by chance',
+            },
+            credit: 'C. Moore (1993) · A. Chenciner & R. Montgomery (2000) · C. Simó & D. Heggie (2000)',
+            year: 2000,
+            timeline: [
+                {
+                    year: '1993',
+                    author: 'Cris Moore',
+                    note: {
+                        pt: 'Descobre numericamente a primeira solução periódica em formato de 8 para três massas iguais no problema clássico dos 3 corpos',
+                        en: 'Numerically discovers the first periodic figure-eight solution for three equal masses in the classical three-body problem',
+                    },
+                },
+                {
+                    year: '2000',
+                    author: 'Chenciner & Montgomery',
+                    note: {
+                        pt: 'Publicam na Annals of Mathematics a prova rigorosa de existência dessa órbita — confirmando que ela não é um artefato numérico',
+                        en: 'Publish the rigorous existence proof in Annals of Mathematics — confirming the orbit is real mathematics, not a numerical artifact',
+                    },
+                },
+                {
+                    year: '2000',
+                    author: 'Carles Simó & Douglas Heggie',
+                    note: {
+                        pt: 'Simó demonstra que a órbita tolera perturbações minúsculas; Heggie simula encontros estelares reais e estima uma chance ínfima (< 0,01%) de surgir naturalmente',
+                        en: 'Simó proves the orbit survives tiny perturbations; Heggie simulates real stellar encounters and estimates a minuscule chance (< 0.01%) of forming naturally',
+                    },
+                },
+            ],
+            requirements: [
+                {
+                    symbol: 'm₁ = m₂ = m₃',
+                    title: {
+                        pt: 'Massas praticamente idênticas',
+                        en: 'Nearly identical masses',
+                    },
+                    detail: {
+                        pt: 'Uma pequena diferença em uma das estrelas já basta para quebrar a ressonância e devolver o sistema ao caos',
+                        en: 'Even a small mass difference in one star breaks the resonance and sends the system back into chaos',
+                    },
+                },
+                {
+                    symbol: 'z = 0',
+                    title: {
+                        pt: 'Mesmo plano orbital',
+                        en: 'Single orbital plane',
+                    },
+                    detail: {
+                        pt: 'As três estrelas precisam se mover no mesmo plano, sem inclinação fora do eixo',
+                        en: 'All three stars must move strictly in the same plane with no out-of-plane tilt',
+                    },
+                },
+                {
+                    symbol: 'L = 0',
+                    title: {
+                        pt: 'Momento angular total nulo',
+                        en: 'Zero total angular momentum',
+                    },
+                    detail: {
+                        pt: 'O giro nos dois laços do 8 se cancela por completo — condição raríssima em nuvens estelares que nascem girando',
+                        en: 'Rotation in the two loops cancels out completely — exceedingly rare in rotating star-forming clouds',
+                    },
+                },
+            ],
+            symmetryBreak: {
+                bodyId: 'star-1',
+                factor: 1.05,
+                label: {
+                    pt: 'Quebrar a simetria (+5% na Estrela α) →',
+                    en: 'Break symmetry (+5% on Star α) →',
+                },
+            },
+        },
         bodies: [
             {
                 id: 'star-1',
