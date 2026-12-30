@@ -449,7 +449,7 @@ export const NBODY_PRESETS: readonly NBodyPreset[] = [
                             },
                         },
                         {
-                            x: 60,
+                            x: 59,
                             y: 34.2,
                             align: 'right',
                             color: 'sky',
@@ -481,7 +481,7 @@ export const NBODY_PRESETS: readonly NBodyPreset[] = [
                     },
                     annotations: [
                     {
-                        x: 51,
+                        x: 50,
                         y: 49,
                         align: 'right',
                         color: 'raspberry',
@@ -491,8 +491,8 @@ export const NBODY_PRESETS: readonly NBodyPreset[] = [
                         },
                     },
                     {
-                        x: 59,
-                        y: 30,
+                        x: 58,
+                        y: 31,
                         align: 'right',
                         color: 'amber',
                         label: {
@@ -570,6 +570,20 @@ export const NBODY_PRESETS: readonly NBodyPreset[] = [
         velocityScaleKmS: binaryScales.velocityScaleKmS,
         timeScaleYears: binaryScales.timeScaleYears,
         ejectionDistanceFactor: 5.0,
+        evidence: {
+            kind: 'observation',
+            title: {
+                pt: 'Como o telescópio Kepler descobriu um mundo com dois sóis',
+                en: 'How the Kepler telescope discovered a world with two suns',
+            },
+            summary: {
+                pt: 'A 245 anos-luz na constelação de Cisne, Kepler-16b é pequeno e distante demais para ser fotografado diretamente. Em 2011, o telescópio espacial Kepler confirmou sua existência flagrando três assinaturas periódicas na curva de brilho do sistema: os eclipses mútuos dos dois sóis e as micro-quedas causadas pelo trânsito do planeta',
+                en: 'At 245 light-years away in Cygnus, Kepler-16b is far too small and distant for a direct photograph. In 2011, NASA’s Kepler space telescope proved its existence by catching three repeating dips in the system’s brightness: the two stars eclipsing each other and tiny transits from the planet itself',
+            },
+            imageUrl: '/images/orbits/kepler-16b-nasa.webp',
+            credit: 'NASA / Ames / Kepler · L. Doyle et al., Science 333, 1602 (2011) · Ilustração: NASA/JPL-Caltech/T. Pyle (PIA14726)',
+            year: 2011,
+        },
         bodies: [
             {
                 id: 'sun-a',

@@ -6,6 +6,7 @@ import ObservationGallery from '../Components/Orbits/ObservationGallery';
 import OrbitsCanvas from '../Components/Orbits/OrbitsCanvas';
 import TheoryNotePanel from '../Components/Orbits/TheoryNotePanel';
 import AppLayout from '../Layouts/AppLayout';
+import KeplerEvidenceSection from '../Components/Orbits/KeplerEvidenceSection';
 import {
     formatNumber,
     OBJECT_TYPE_LABELS,
@@ -618,32 +619,43 @@ export default function Orbits({ initialPreset, relatedObjects }: OrbitsPageProp
                                             {preset.evidence.summary[locale]}
                                         </p>
 
-                                        {preset.evidence.gallery && preset.evidence.gallery.length > 0 ? (
-                                            <ObservationGallery
+                                        {preset.id === 'circumbinary' ? (
+                                            <KeplerEvidenceSection
                                                 key={preset.id}
-                                                photos={preset.evidence.gallery}
+                                                imageUrl={preset.evidence.imageUrl}
+                                                title={preset.evidence.title[locale]}
                                                 locale={locale}
                                             />
-                                        ) : preset.evidence.imageUrl ? (
-                                            <div className="mt-6">
-                                                <HubbleZoomViewer
-                                                    key={preset.evidence.imageUrl}
-                                                    imageUrl={preset.evidence.imageUrl}
-                                                    alt={preset.evidence.title[locale]}
+                                        ) : (
+                                            <>
+                                                {preset.evidence.gallery && preset.evidence.gallery.length > 0 ? (
+                                                    <ObservationGallery
+                                                        key={preset.id}
+                                                        photos={preset.evidence.gallery}
+                                                        locale={locale}
+                                                    />
+                                                ) : preset.evidence.imageUrl ? (
+                                                    <div className="mt-6">
+                                                        <HubbleZoomViewer
+                                                            key={preset.evidence.imageUrl}
+                                                            imageUrl={preset.evidence.imageUrl}
+                                                            alt={preset.evidence.title[locale]}
+                                                            locale={locale}
+                                                        />
+                                                    </div>
+                                                ) : null}
+
+                                                <EvidenceSchematic
+                                                    presetId={preset.id}
+                                                    title={preset.evidence.title[locale]}
+                                                    hasPhoto={Boolean(
+                                                        preset.evidence.imageUrl ||
+                                                            preset.evidence.gallery?.length,
+                                                    )}
                                                     locale={locale}
                                                 />
-                                            </div>
-                                        ) : null}
-
-                                        <EvidenceSchematic
-                                            presetId={preset.id}
-                                            title={preset.evidence.title[locale]}
-                                            hasPhoto={Boolean(
-                                                preset.evidence.imageUrl ||
-                                                    preset.evidence.gallery?.length,
-                                            )}
-                                            locale={locale}
-                                        />
+                                            </>
+                                        )}
                                     </div>
 
                                     <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gridline pt-4 font-mono text-xs">
