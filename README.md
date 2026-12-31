@@ -16,12 +16,12 @@
 
 <p>
   <a href="#overview">✨ overview</a> •
-  <a href="#visual-tour">📸 visual tour</a> •
-  <a href="#architecture">🏗️ architecture</a> •
-  <a href="#setup">🚀 setup</a> •
-  <a href="#pipeline">🛰️ pipeline</a> •
-  <a href="#testing">🧪 testing</a> •
-  <a href="#credits">🌌 credits</a>
+  <a href="#visual-tour"> visual tour</a> •
+  <a href="#architecture"> architecture</a> •
+  <a href="#setup"> setup</a> •
+  <a href="#pipeline"> pipeline</a> •
+  <a href="#testing"> testing</a> •
+  <a href="#credits"> credits 🌌</a>
 </p>
 
 <p>
